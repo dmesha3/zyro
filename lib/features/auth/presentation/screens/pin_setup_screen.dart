@@ -38,7 +38,7 @@ class _PinSetupScreenState extends ConsumerState<PinSetupScreen> {
             const SizedBox(height: 8),
             const Text(
               'Use a 4-digit PIN for fast, secure access to Zyro.',
-              style: TextStyle(color: AppColors.muted, fontSize: 16),
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 16),
             ),
             const SizedBox(height: 34),
             AppTextField(

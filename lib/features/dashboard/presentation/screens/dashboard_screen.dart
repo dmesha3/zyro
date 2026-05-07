@@ -107,7 +107,7 @@ class _DashboardHeader extends StatelessWidget {
       children: [
         const CircleAvatar(
           radius: 24,
-          backgroundColor: AppColors.navy,
+          backgroundColor: AppColors.primary,
           child: Text('MN',
               style:
                   TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
@@ -118,7 +118,7 @@ class _DashboardHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text('Good morning',
-                  style: TextStyle(color: AppColors.muted)),
+                  style: TextStyle(color: AppColors.textSecondary)),
               Text('Meshack', style: Theme.of(context).textTheme.titleLarge),
             ],
           ),
@@ -127,7 +127,7 @@ class _DashboardHeader extends StatelessWidget {
           onPressed: () {},
           style: IconButton.styleFrom(
             backgroundColor: Colors.white,
-            foregroundColor: AppColors.navy,
+            foregroundColor: AppColors.primary,
           ),
           icon: const Icon(Icons.notifications_none_rounded),
         ),
@@ -167,8 +167,8 @@ class _TransactionTile extends StatelessWidget {
     return Row(
       children: [
         CircleAvatar(
-          backgroundColor: AppColors.electricBlue.withAlpha(26),
-          child: Icon(icon, color: AppColors.electricBlue),
+          backgroundColor: AppColors.secondary.withAlpha(26),
+          child: Icon(icon, color: AppColors.secondary),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -177,14 +177,14 @@ class _TransactionTile extends StatelessWidget {
             children: [
               Text(title, style: const TextStyle(fontWeight: FontWeight.w800)),
               Text(subtitle,
-                  style: const TextStyle(color: AppColors.muted, fontSize: 12)),
+                  style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
             ],
           ),
         ),
         Text(
           amount,
           style: TextStyle(
-            color: isCredit ? AppColors.success : AppColors.ink,
+            color: isCredit ? AppColors.success : AppColors.textPrimary,
             fontWeight: FontWeight.w900,
           ),
         ),

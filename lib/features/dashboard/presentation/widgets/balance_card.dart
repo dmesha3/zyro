@@ -10,11 +10,11 @@ class BalanceCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: AppColors.navy,
+        color: AppColors.primary,
         borderRadius: BorderRadius.circular(28),
         boxShadow: [
           BoxShadow(
-            color: AppColors.navy.withAlpha(56),
+            color: AppColors.primary.withAlpha(56),
             blurRadius: 30,
             offset: const Offset(0, 18),
           ),
@@ -85,7 +85,7 @@ class _Chip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: AppColors.electricBlue.withAlpha(46),
+        color: AppColors.secondary.withAlpha(46),
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(

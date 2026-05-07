@@ -40,7 +40,7 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
             const SizedBox(height: 8),
             Text(
               'We sent a 6-digit code to ${phoneNumber.isEmpty ? 'your phone' : phoneNumber}.',
-              style: const TextStyle(color: AppColors.muted, fontSize: 16),
+              style: const TextStyle(color: AppColors.textSecondary, fontSize: 16),
             ),
             const SizedBox(height: 34),
             AppTextField(

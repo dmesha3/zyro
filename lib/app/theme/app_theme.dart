@@ -6,58 +6,81 @@ class AppTheme {
 
   static ThemeData get light {
     final colorScheme = ColorScheme.fromSeed(
-      seedColor: AppColors.electricBlue,
-      primary: AppColors.navy,
-      secondary: AppColors.electricBlue,
-      surface: Colors.white,
+      seedColor: AppColors.primary,
+      primary: AppColors.primary,
+      secondary: AppColors.secondary,
+      tertiary: AppColors.accent,
+      surface: AppColors.surface,
+      error: AppColors.error,
       brightness: Brightness.light,
     );
 
     return ThemeData(
       useMaterial3: true,
+      fontFamily: 'Outfit',
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: AppColors.softGray,
+      scaffoldBackgroundColor: AppColors.background,
+
       textTheme: const TextTheme(
         headlineLarge: TextStyle(
           fontSize: 34,
           fontWeight: FontWeight.w800,
-          color: AppColors.ink,
+          color: AppColors.textPrimary,
+          height: 1.12,
         ),
         headlineMedium: TextStyle(
           fontSize: 28,
           fontWeight: FontWeight.w800,
-          color: AppColors.ink,
+          color: AppColors.textPrimary,
+          height: 1.15,
         ),
         titleLarge: TextStyle(
           fontSize: 20,
           fontWeight: FontWeight.w700,
-          color: AppColors.ink,
+          color: AppColors.textPrimary,
         ),
         titleMedium: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.w700,
-          color: AppColors.ink,
+          color: AppColors.textPrimary,
         ),
-        bodyLarge: TextStyle(fontSize: 16, color: AppColors.ink, height: 1.45),
-        bodyMedium:
-            TextStyle(fontSize: 14, color: AppColors.muted, height: 1.45),
+        bodyLarge: TextStyle(
+          fontSize: 16,
+          color: AppColors.textPrimary,
+          height: 1.45,
+        ),
+        bodyMedium: TextStyle(
+          fontSize: 14,
+          color: AppColors.textSecondary,
+          height: 1.45,
+        ),
       ),
+
       appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.softGray,
-        foregroundColor: AppColors.ink,
+        backgroundColor: AppColors.background,
+        foregroundColor: AppColors.textPrimary,
+        surfaceTintColor: Colors.transparent,
         centerTitle: false,
         elevation: 0,
         titleTextStyle: TextStyle(
-          color: AppColors.ink,
+          color: AppColors.textPrimary,
           fontSize: 20,
           fontWeight: FontWeight.w800,
         ),
       ),
+
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: Colors.white,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
+        fillColor: AppColors.surface,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 18,
+          vertical: 18,
+        ),
+        hintStyle: const TextStyle(
+          color: AppColors.textSecondary,
+          fontSize: 14,
+          fontWeight: FontWeight.w500,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
           borderSide: const BorderSide(color: AppColors.border),
@@ -68,8 +91,37 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
-          borderSide:
-              const BorderSide(color: AppColors.electricBlue, width: 1.4),
+          borderSide: const BorderSide(
+            color: AppColors.secondary,
+            width: 1.5,
+          ),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(18),
+          borderSide: const BorderSide(color: AppColors.error),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(18),
+          borderSide: const BorderSide(
+            color: AppColors.error,
+            width: 1.5,
+          ),
+        ),
+      ),
+
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.primary,
+          foregroundColor: AppColors.white,
+          elevation: 0,
+          minimumSize: const Size.fromHeight(56),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+          ),
+          textStyle: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+          ),
         ),
       ),
     );

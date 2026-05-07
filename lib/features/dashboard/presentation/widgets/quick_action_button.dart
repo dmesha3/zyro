@@ -32,17 +32,17 @@ class QuickActionButton extends StatelessWidget {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: AppColors.electricBlue.withAlpha(26),
+                color: AppColors.secondary.withAlpha(26),
                 borderRadius: BorderRadius.circular(15),
               ),
-              child: Icon(icon, color: AppColors.electricBlue),
+              child: Icon(icon, color: AppColors.secondary),
             ),
             const SizedBox(height: 10),
             Text(
               label,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                color: AppColors.ink,
+                color: AppColors.textPrimary,
                 fontSize: 12,
                 fontWeight: FontWeight.w800,
               ),

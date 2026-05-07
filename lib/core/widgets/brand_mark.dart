@@ -14,7 +14,7 @@ class BrandMark extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(size * 0.32),
         gradient: const LinearGradient(
-          colors: [AppColors.electricBlue, AppColors.cyan],
+          colors: [AppColors.primary, AppColors.secondary],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),

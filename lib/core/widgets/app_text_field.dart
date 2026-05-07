@@ -35,7 +35,7 @@ class AppTextField extends StatelessWidget {
         counterText: '',
         prefixIcon: prefixIcon == null
             ? null
-            : Icon(prefixIcon, color: AppColors.muted),
+            : Icon(prefixIcon, color: AppColors.textSecondary),
       ),
     );
   }

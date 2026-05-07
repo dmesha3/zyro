@@ -39,7 +39,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             const SizedBox(height: 8),
             const Text(
               'Enter your mobile number to continue securely.',
-              style: TextStyle(color: AppColors.muted, fontSize: 16),
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 16),
             ),
             const SizedBox(height: 34),
             AppTextField(
@@ -66,7 +66,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 'Protected with device encryption and one-time verification.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                    color: AppColors.muted, fontWeight: FontWeight.w600),
+                    color: AppColors.textSecondary, fontWeight: FontWeight.w600),
               ),
             ),
           ],

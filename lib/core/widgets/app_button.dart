@@ -17,8 +17,8 @@ class AppButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final background = isSecondary ? Colors.white : AppColors.electricBlue;
-    final foreground = isSecondary ? AppColors.navy : Colors.white;
+    final background = isSecondary ? AppColors.surface : AppColors.primary;
+    final foreground = isSecondary ? AppColors.primary : AppColors.white;
 
     return SizedBox(
       width: double.infinity,
@@ -31,7 +31,7 @@ class AppButton extends StatelessWidget {
           backgroundColor: background,
           foregroundColor: foreground,
           disabledBackgroundColor: AppColors.border,
-          disabledForegroundColor: AppColors.muted,
+          disabledForegroundColor: AppColors.textSecondary,
           textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),

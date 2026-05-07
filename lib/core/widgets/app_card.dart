@@ -20,12 +20,12 @@ class AppCard extends StatelessWidget {
       margin: margin,
       padding: padding,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
-            color: AppColors.navy.withAlpha(13),
+            color: AppColors.primary.withAlpha(13),
             blurRadius: 24,
             offset: const Offset(0, 12),
           ),

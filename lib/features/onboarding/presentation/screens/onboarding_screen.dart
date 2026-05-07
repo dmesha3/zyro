@@ -41,7 +41,7 @@ class OnboardingScreen extends StatelessWidget {
                 'Send, save, pay, and track every shilling with secure '
                 'mobile-first banking built for daily life.',
                 style: TextStyle(
-                    color: AppColors.muted, fontSize: 16, height: 1.5),
+                    color: AppColors.textSecondary, fontSize: 16, height: 1.5),
               ),
               const SizedBox(height: 28),
               AppButton(
@@ -70,7 +70,7 @@ class _PhonePreview extends StatelessWidget {
           const Row(
             children: [
               CircleAvatar(
-                backgroundColor: AppColors.navy,
+                backgroundColor: AppColors.primary,
                 child: Icon(Icons.lock, color: Colors.white),
               ),
               SizedBox(width: 12),
@@ -86,7 +86,7 @@ class _PhonePreview extends StatelessWidget {
           Container(
             height: 118,
             decoration: BoxDecoration(
-              color: AppColors.navy,
+              color: AppColors.primary,
               borderRadius: BorderRadius.circular(22),
             ),
             padding: const EdgeInsets.all(18),

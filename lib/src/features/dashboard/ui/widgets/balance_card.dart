@@ -3,6 +3,8 @@ import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/utils/currency_formatter.dart';
 
+// ignore_for_file: deprecated_member_use
+
 class BalanceCard extends StatelessWidget {
   const BalanceCard({
     required this.balance,
@@ -65,7 +67,7 @@ class _BalanceMetric extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.12),
+        color: Colors.white.withOpacity(0.12),
         borderRadius: BorderRadius.circular(AppSizes.radiusMd),
       ),
       child: Padding(

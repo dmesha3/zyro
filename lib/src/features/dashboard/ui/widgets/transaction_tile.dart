@@ -5,6 +5,8 @@ import 'package:zyro/src/core/utils/currency_formatter.dart';
 import 'package:zyro/src/core/utils/date_formatter.dart';
 import 'package:zyro/src/features/dashboard/domain/entities/finance_entities.dart';
 
+// ignore_for_file: deprecated_member_use
+
 class TransactionTile extends StatelessWidget {
   const TransactionTile({required this.transaction, super.key});
 
@@ -16,7 +18,7 @@ class TransactionTile extends StatelessWidget {
       children: [
         CircleAvatar(
           backgroundColor: transaction.isCredit
-              ? AppColors.drySage.withValues(alpha: 0.25)
+              ? AppColors.drySage.withOpacity(0.25)
               : AppColors.softSurface,
           child: Icon(transaction.icon, color: AppColors.primary),
         ),

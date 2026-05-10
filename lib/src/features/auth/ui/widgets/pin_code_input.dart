@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 
+// ignore_for_file: deprecated_member_use
+
 class PinCodeInput extends StatelessWidget {
   const PinCodeInput({
     required this.value,
@@ -25,12 +27,11 @@ class PinCodeInput extends StatelessWidget {
           height: 52,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.04),
+            color: Colors.white.withOpacity(0.04),
             borderRadius: BorderRadius.circular(AppSizes.radiusMd),
             border: Border.all(
-              color: hasValue
-                  ? AppColors.drySage
-                  : Colors.white.withValues(alpha: 0.16),
+              color:
+                  hasValue ? AppColors.drySage : Colors.white.withOpacity(0.16),
             ),
           ),
           child: Text(

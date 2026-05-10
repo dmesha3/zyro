@@ -6,6 +6,8 @@ import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/primary_button.dart';
 import 'package:zyro/src/features/auth/ui/controllers/auth_flow_controller.dart';
 
+// ignore_for_file: deprecated_member_use
+
 class OnboardingScreen extends ConsumerWidget {
   const OnboardingScreen({super.key});
 
@@ -49,10 +51,10 @@ class OnboardingScreen extends ConsumerWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(AppSizes.xl),
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.08),
+                  color: Colors.white.withOpacity(0.08),
                   borderRadius: BorderRadius.circular(32),
                   border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.12),
+                    color: Colors.white.withOpacity(0.12),
                   ),
                 ),
                 child: Stack(
@@ -67,7 +69,7 @@ class OnboardingScreen extends ConsumerWidget {
                       right: 0,
                       top: 58,
                       child: _MiniCard(
-                        color: AppColors.fern.withValues(alpha: 0.9),
+                        color: AppColors.fern.withOpacity(0.9),
                       ),
                     ),
                     const Positioned(

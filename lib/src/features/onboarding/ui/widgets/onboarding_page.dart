@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 
-class OnboardingPageWidget extends StatelessWidget {
-  const OnboardingPageWidget({
+class OnboardingPage extends StatelessWidget {
+  const OnboardingPage({
     required this.title,
     required this.description,
     required this.image,

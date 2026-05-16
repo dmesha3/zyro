@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:zyro/src/features/auth/ui/screens/create_password_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/otp_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/phone_number_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/pin_login_screen.dart';
@@ -49,6 +50,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           );
         },
       ),
+      GoRoute(
+          path: '/create-password',
+          builder: (context, state) => const CreatePasswordScreen()),
       GoRoute(
           path: '/setup-pin',
           builder: (context, state) => const PinSetupScreen()),

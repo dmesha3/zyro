@@ -75,7 +75,10 @@ class _RegisterEmailPhoneScreenState extends State<RegisterEmailPhoneScreen> {
                 children: [
                   Text(
                     fieldLabel,
-                    style: Theme.of(context).textTheme.bodyMedium,
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyMedium
+                        ?.copyWith(color: AppColors.black),
                   ),
                   TextButton(
                     onPressed: _toggleRegisterOption,

@@ -1,0 +1,115 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:zyro/src/core/constants/app_colors.dart';
+import 'package:zyro/src/core/constants/app_sizes.dart';
+import 'package:zyro/src/core/widgets/app_text_field.dart';
+import 'package:zyro/src/core/widgets/custom_app_bar.dart';
+import 'package:zyro/src/core/widgets/primary_button.dart';
+
+class CreatePasswordScreen extends StatefulWidget {
+  const CreatePasswordScreen({super.key});
+
+  @override
+  State<CreatePasswordScreen> createState() => _CreatePasswordScreenState();
+}
+
+class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
+  late final TextEditingController _passwordController;
+  late final TextEditingController _confirmPasswordController;
+
+  @override
+  void initState() {
+    super.initState();
+    _passwordController = TextEditingController();
+    _confirmPasswordController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: const CustomAppBar(
+        leadingType: CustomAppBarLeading.close,
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(AppSizes.screenPadding),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Create your password',
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+              ),
+              const SizedBox(height: AppSizes.md),
+              Text(
+                'Choose a password',
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: AppColors.black,
+                    ),
+              ),
+              const SizedBox(height: AppSizes.xs),
+              AppTextField(
+                label: '',
+                controller: _passwordController,
+                obscureText: true,
+                keyboardType: TextInputType.visiblePassword,
+              ),
+              const SizedBox(height: AppSizes.md),
+              Text.rich(TextSpan(
+                  style: Theme.of(context).textTheme.bodyMedium,
+                  children: [
+                    const TextSpan(
+                      text: 'At least ',
+                    ),
+                    TextSpan(
+                      text: '9 characters, ',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.black,
+                          ),
+                    ),
+                    const TextSpan(
+                      text: 'containing ',
+                    ),
+                    TextSpan(
+                      text: 'a letter ',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.black,
+                          ),
+                    ),
+                    const TextSpan(
+                      text: 'and ',
+                    ),
+                    TextSpan(
+                      text: 'a number.',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.black,
+                          ),
+                    ),
+                  ])),
+              const SizedBox(height: AppSizes.lg),
+              const Spacer(),
+              PrimaryButton(
+                label: 'Done',
+                onPressed: () {
+                  context.push('/setup-pin');
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

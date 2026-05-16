@@ -138,6 +138,6 @@ class _OtpScreenState extends State<OtpScreen> {
   }
 
   void _continue() {
-    context.push('/setup-pin');
+    context.push('/create-password');
   }
 }

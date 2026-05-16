@@ -55,7 +55,7 @@ class AppTextField extends StatelessWidget {
         isDense: true,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 14,
-          vertical: 14,
+          vertical: 12,
         ),
         labelStyle: const TextStyle(color: AppColors.black),
         floatingLabelStyle: const TextStyle(color: AppColors.black),

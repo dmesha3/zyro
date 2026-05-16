@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/app_text_field.dart';
@@ -16,6 +17,7 @@ class CreatePasswordScreen extends StatefulWidget {
 class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
   late final TextEditingController _passwordController;
   late final TextEditingController _confirmPasswordController;
+  bool _obscurePassword = true;
 
   @override
   void initState() {
@@ -60,8 +62,19 @@ class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
               AppTextField(
                 label: '',
                 controller: _passwordController,
-                obscureText: true,
+                obscureText: _obscurePassword,
                 keyboardType: TextInputType.visiblePassword,
+                suffix: IconButton(
+                  onPressed: _togglePasswordVisibility,
+                  tooltip: _obscurePassword ? 'Show password' : 'Hide password',
+                  icon: HugeIcon(
+                    icon: _obscurePassword
+                        ? HugeIcons.strokeRoundedView
+                        : HugeIcons.strokeRoundedViewOff,
+                    color: AppColors.black,
+                    size: 22,
+                  ),
+                ),
               ),
               const SizedBox(height: AppSizes.md),
               Text.rich(TextSpan(
@@ -111,5 +124,9 @@ class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
         ),
       ),
     );
+  }
+
+  void _togglePasswordVisibility() {
+    setState(() => _obscurePassword = !_obscurePassword);
   }
 }

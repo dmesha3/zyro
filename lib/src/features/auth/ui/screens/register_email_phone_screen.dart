@@ -37,13 +37,12 @@ class RegisterEmailPhoneScreen extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
 
-              const SizedBox(height: AppSizes.sm),
+              const SizedBox(height: AppSizes.xs),
 
               AppTextField(
-                label: 'Mobile number',
+                label: '',
                 controller: _emailController,
-                keyboardType: TextInputType.phone,
-                prefixIcon: Icons.phone_rounded,
+                keyboardType: TextInputType.emailAddress,
               ),
               
             ],

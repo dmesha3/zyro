@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/app_text_field.dart';
@@ -43,84 +44,79 @@ class _RegisterEmailPhoneScreenState extends State<RegisterEmailPhoneScreen> {
       ),
       body: SafeArea(
         child: Padding(
-            padding: const EdgeInsets.all(AppSizes.screenPadding),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Enter your email address',
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                ),
-                const SizedBox(height: AppSizes.sm),
-                Text(
-                  'Your email',
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-                const SizedBox(height: AppSizes.xs),
-                AppTextField(
-                  label: '',
-                  controller: _emailController,
-                  keyboardType: TextInputType.emailAddress,
-                ),
-                const Spacer(),
-                Center(
-                  child: Text.rich(
-                    TextSpan(
-                      style: Theme.of(context).textTheme.bodyMedium,
-                      children: [
-                        const TextSpan(
-                          text: 'By registering, you accept our ',
-                        ),
-                        TextSpan(
-                          text: 'Terms of Use',
-                          recognizer: _termsRecognizer,
-                          style:
-                              Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                    color: AppColors.black,
-                                    decoration: TextDecoration.underline,
-                                    decorationColor: AppColors.black,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                        ),
-                        const TextSpan(text: ' and \n'),
-                        TextSpan(
-                          text: 'Privacy Policy',
-                          recognizer: _privacyRecognizer,
-                          style:
-                              Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                    color: AppColors.black,
-                                    decoration: TextDecoration.underline,
-                                    decorationColor: AppColors.black,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                        ),
-                      ],
+          padding: const EdgeInsets.all(AppSizes.screenPadding),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Enter your email address',
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w600,
                     ),
-                    textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: AppSizes.sm),
+              Text(
+                'Your email',
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+              const SizedBox(height: AppSizes.xs),
+              AppTextField(
+                label: '',
+                controller: _emailController,
+                keyboardType: TextInputType.emailAddress,
+              ),
+              const Spacer(),
+              Center(
+                child: Text.rich(
+                  TextSpan(
+                    style: Theme.of(context).textTheme.bodyMedium,
+                    children: [
+                      const TextSpan(
+                        text: 'By registering, you accept our ',
+                      ),
+                      TextSpan(
+                        text: 'Terms of Use',
+                        recognizer: _termsRecognizer,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              color: AppColors.black,
+                              decoration: TextDecoration.underline,
+                              decorationColor: AppColors.black,
+                              fontWeight: FontWeight.w600,
+                            ),
+                      ),
+                      const TextSpan(text: ' and \n'),
+                      TextSpan(
+                        text: 'Privacy Policy',
+                        recognizer: _privacyRecognizer,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              color: AppColors.black,
+                              decoration: TextDecoration.underline,
+                              decorationColor: AppColors.black,
+                              fontWeight: FontWeight.w600,
+                            ),
+                      ),
+                    ],
                   ),
+                  textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: AppSizes.sm),
-                PrimaryButton(
-                  label: 'Continue',
-                  onPressed: () {},
-                ),
-              ],
-            )),
+              ),
+              const SizedBox(height: AppSizes.sm),
+              PrimaryButton(
+                label: 'Continue',
+                onPressed: () {},
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
 
   void _openTermsOfUse() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Terms of Use tapped')),
-    );
+    context.push('/terms');
   }
 
   void _openPrivacyPolicy() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Privacy Policy tapped')),
-    );
+    context.push('/privacy');
   }
 }

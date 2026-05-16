@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/features/auth/data/repositories/mock_auth_repository.dart';
 import 'package:zyro/src/features/auth/domain/repositories/auth_repository.dart';
 
@@ -10,10 +11,10 @@ final authFlowControllerProvider =
 final initialAuthRouteProvider = FutureProvider<String>((ref) async {
   final repository = ref.watch(authRepositoryProvider);
   final hasPin = await repository.hasPin();
-  if (hasPin) return '/pin-login';
+  if (hasPin) return AppRoutes.pinLogin;
   final completedOnboarding = await repository.hasCompletedOnboarding();
   // final completedOnboarding = false;
-  return completedOnboarding ? '/register' : '/onboarding';
+  return completedOnboarding ? AppRoutes.register : AppRoutes.onboarding;
 });
 
 class AuthFlowController extends StateNotifier<AsyncValue<void>> {

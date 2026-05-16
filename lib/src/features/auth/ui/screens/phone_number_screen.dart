@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/app_text_field.dart';
@@ -67,7 +68,13 @@ class _PhoneNumberScreenState extends ConsumerState<PhoneNumberScreen> {
                             .read(authFlowControllerProvider.notifier)
                             .requestOtp(_phoneController.text);
                         if (context.mounted) {
-                          context.go('/otp', extra: _phoneController.text);
+                          context.go(
+                            AppRoutes.otp,
+                            extra: {
+                              'contact': _phoneController.text.trim(),
+                              'method': 'phone',
+                            },
+                          );
                         }
                       },
               ),

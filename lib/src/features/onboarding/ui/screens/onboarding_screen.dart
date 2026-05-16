@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/primary_button.dart';
@@ -82,7 +83,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     await ref
                         .read(authFlowControllerProvider.notifier)
                         .completeOnboarding();
-                    if (context.mounted) context.go('/phone');
+                    if (context.mounted) context.go(AppRoutes.phone);
                   },
                 ),
               } else ...{
@@ -98,7 +99,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                   .read(authFlowControllerProvider.notifier)
                                   .completeOnboarding();
 
-                              if (context.mounted) context.go('/pin');
+                              if (context.mounted) {
+                                context.go(AppRoutes.pinLogin);
+                              }
                             },
                           ),
                         ),
@@ -111,7 +114,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                   .read(authFlowControllerProvider.notifier)
                                   .completeOnboarding();
 
-                              if (context.mounted) context.go('/register');
+                              if (context.mounted) {
+                                context.go(AppRoutes.register);
+                              }
                             },
                           ),
                         ),

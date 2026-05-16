@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 
 class AppBottomNavigation extends StatelessWidget {
@@ -8,11 +9,11 @@ class AppBottomNavigation extends StatelessWidget {
   final int currentIndex;
 
   static const _routes = [
-    '/dashboard',
-    '/wallet',
-    '/statistics',
-    '/transactions',
-    '/profile'
+    AppRoutes.dashboard,
+    AppRoutes.wallet,
+    AppRoutes.statistics,
+    AppRoutes.transactions,
+    AppRoutes.profile,
   ];
 
   @override

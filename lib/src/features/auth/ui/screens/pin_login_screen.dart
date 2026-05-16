@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/features/auth/data/services/biometric_auth_service.dart';
@@ -20,7 +21,7 @@ class _PinLoginScreenState extends ConsumerState<PinLoginScreen> {
 
   Future<void> _submit() async {
     await ref.read(authFlowControllerProvider.notifier).loginWithPin(_pin);
-    if (mounted) context.go('/dashboard');
+    if (mounted) context.go(AppRoutes.dashboard);
   }
 
   @override
@@ -59,7 +60,7 @@ class _PinLoginScreenState extends ConsumerState<PinLoginScreen> {
                           .read(authFlowControllerProvider.notifier)
                           .loginWithPin('biometric');
                       if (!context.mounted) return;
-                      context.go('/dashboard');
+                      context.go(AppRoutes.dashboard);
                     }
                   },
                   icon: const Icon(Icons.fingerprint_rounded),

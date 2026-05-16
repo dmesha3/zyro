@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/features/auth/ui/screens/create_password_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/otp_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/phone_number_screen.dart';
@@ -19,27 +20,29 @@ import 'package:zyro/src/features/wallet/ui/screens/wallet_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: '/',
+    initialLocation: AppRoutes.splash,
     routes: [
-      GoRoute(path: '/', builder: (context, state) => const SplashScreen()),
       GoRoute(
-        path: '/onboarding',
+          path: AppRoutes.splash,
+          builder: (context, state) => const SplashScreen()),
+      GoRoute(
+        path: AppRoutes.onboarding,
         builder: (context, state) => const OnboardingScreen(),
       ),
       GoRoute(
-          path: '/register',
+          path: AppRoutes.register,
           builder: (context, state) => const RegisterEmailPhoneScreen()),
       GoRoute(
-          path: '/phone',
+          path: AppRoutes.phone,
           builder: (context, state) => const PhoneNumberScreen()),
       GoRoute(
-          path: '/terms',
+          path: AppRoutes.terms,
           builder: (context, state) => const TermsOfUseScreen()),
       GoRoute(
-          path: '/privacy',
+          path: AppRoutes.privacy,
           builder: (context, state) => const PrivacyPolicyScreen()),
       GoRoute(
-        path: '/otp',
+        path: AppRoutes.otp,
         builder: (context, state) {
           final extra = state.extra;
           final data = extra is Map ? extra : const {};
@@ -51,35 +54,38 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         },
       ),
       GoRoute(
-          path: '/create-password',
+          path: AppRoutes.createPassword,
           builder: (context, state) => const CreatePasswordScreen()),
       GoRoute(
-          path: '/setup-pin',
+          path: AppRoutes.setupPin,
           builder: (context, state) => const PinSetupScreen()),
       GoRoute(
-          path: '/pin-login',
+          path: AppRoutes.pinLogin,
           builder: (context, state) => const PinLoginScreen()),
       GoRoute(
-          path: '/dashboard',
+          path: AppRoutes.dashboard,
           builder: (context, state) => const DashboardScreen()),
       GoRoute(
-          path: '/wallet', builder: (context, state) => const WalletScreen()),
+          path: AppRoutes.wallet,
+          builder: (context, state) => const WalletScreen()),
       GoRoute(
-          path: '/cards', builder: (context, state) => const WalletScreen()),
+          path: AppRoutes.cards,
+          builder: (context, state) => const WalletScreen()),
       GoRoute(
-          path: '/transfer',
+          path: AppRoutes.transfer,
           builder: (context, state) => const TransferScreen()),
       GoRoute(
-          path: '/payment',
+          path: AppRoutes.payment,
           builder: (context, state) => const SinglePaymentScreen()),
       GoRoute(
-          path: '/statistics',
+          path: AppRoutes.statistics,
           builder: (context, state) => const StatisticsScreen()),
       GoRoute(
-          path: '/transactions',
+          path: AppRoutes.transactions,
           builder: (context, state) => const TransactionsScreen()),
       GoRoute(
-          path: '/profile', builder: (context, state) => const ProfileScreen()),
+          path: AppRoutes.profile,
+          builder: (context, state) => const ProfileScreen()),
     ],
   );
 });

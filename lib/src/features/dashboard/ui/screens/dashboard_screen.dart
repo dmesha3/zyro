@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/app_card.dart';
@@ -64,7 +65,7 @@ class DashboardScreen extends ConsumerWidget {
                   QuickActionButton(
                     icon: Icons.swap_horiz_rounded,
                     label: 'Transfer',
-                    onTap: () => context.go('/transfer'),
+                    onTap: () => context.go(AppRoutes.transfer),
                   ),
                   QuickActionButton(
                     icon: Icons.add_card_rounded,
@@ -74,7 +75,7 @@ class DashboardScreen extends ConsumerWidget {
                   QuickActionButton(
                     icon: Icons.receipt_long_rounded,
                     label: 'Pay bills',
-                    onTap: () => context.go('/payment'),
+                    onTap: () => context.go(AppRoutes.payment),
                   ),
                   QuickActionButton(
                     icon: Icons.call_received_rounded,
@@ -87,7 +88,7 @@ class DashboardScreen extends ConsumerWidget {
               SectionHeader(
                 title: 'Recent transactions',
                 actionLabel: 'See all',
-                onAction: () => context.go('/transactions'),
+                onAction: () => context.go(AppRoutes.transactions),
               ),
               AppCard(
                 child: Column(

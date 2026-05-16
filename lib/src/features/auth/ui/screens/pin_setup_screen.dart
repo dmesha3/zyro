@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/features/auth/ui/controllers/auth_flow_controller.dart';
@@ -19,7 +20,7 @@ class _PinSetupScreenState extends ConsumerState<PinSetupScreen> {
 
   Future<void> _submit() async {
     await ref.read(authFlowControllerProvider.notifier).setupPin(_pin);
-    if (mounted) context.go('/dashboard');
+    if (mounted) context.go(AppRoutes.dashboard);
   }
 
   @override

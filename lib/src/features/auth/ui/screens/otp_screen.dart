@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
+import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
@@ -138,6 +139,6 @@ class _OtpScreenState extends State<OtpScreen> {
   }
 
   void _continue() {
-    context.push('/create-password');
+    context.push(AppRoutes.createPassword);
   }
 }

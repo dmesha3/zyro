@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/app_text_field.dart';
@@ -147,7 +148,7 @@ class _RegisterEmailPhoneScreenState extends State<RegisterEmailPhoneScreen> {
                 label: 'Continue',
                 onPressed: () {
                   context.push(
-                    '/otp',
+                    AppRoutes.otp,
                     extra: {
                       'contact': controller.text.trim(),
                       'method': isEmail ? 'email' : 'phone',
@@ -163,11 +164,11 @@ class _RegisterEmailPhoneScreenState extends State<RegisterEmailPhoneScreen> {
   }
 
   void _openTermsOfUse() {
-    context.push('/terms');
+    context.push(AppRoutes.terms);
   }
 
   void _openPrivacyPolicy() {
-    context.push('/privacy');
+    context.push(AppRoutes.privacy);
   }
 
   void _toggleRegisterOption() {

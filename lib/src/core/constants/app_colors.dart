@@ -4,6 +4,7 @@ class AppColors {
   const AppColors._();
 
   static const dustGrey = Color(0xFFDAD7CD);
+  static const bgGray100 = Color(0xFFF3f4f6);
   static const drySage = Color(0xFFA3B18A);
   static const fern = Color(0xFF588157);
   static const hunterGreen = Color(0xFF3A5A40);

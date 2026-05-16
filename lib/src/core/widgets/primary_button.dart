@@ -39,7 +39,7 @@ class PrimaryButton extends StatelessWidget {
           disabledBackgroundColor: AppColors.border,
           disabledForegroundColor: AppColors.textSecondary,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSizes.radiusMd),
+            borderRadius: BorderRadius.circular(AppSizes.radius2xl),
           ),
           textStyle: const TextStyle(fontWeight: FontWeight.w800),
         ),

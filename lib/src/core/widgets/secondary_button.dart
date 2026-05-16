@@ -27,7 +27,7 @@ class SecondaryButton extends StatelessWidget {
           foregroundColor: AppColors.primary,
           side: const BorderSide(color: AppColors.border),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSizes.radiusMd),
+            borderRadius: BorderRadius.circular(AppSizes.radius2xl),
           ),
           textStyle: const TextStyle(fontWeight: FontWeight.w800),
         ),

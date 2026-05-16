@@ -120,6 +120,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     const SizedBox(height: 12),
                     SecondaryButton(
                       label: 'Sign in with Google',
+                      prefix: Image.asset(
+                          'assets/images/sign_with_google.png',
+                          width: 20,
+                          height: 20,
+                        ),
                       onPressed: () async {
                         await ref
                             .read(authFlowControllerProvider.notifier)

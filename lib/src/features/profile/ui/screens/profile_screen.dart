@@ -27,13 +27,13 @@ class ProfileScreen extends StatelessWidget {
                     fit: BoxFit.cover,
                     placeholder: (context, url) => const CircleAvatar(
                       radius: 28,
-                      backgroundColor: AppColors.pineTeal,
+                      backgroundColor: AppColors.secondary,
                       child:
                           Text('MN', style: TextStyle(color: AppColors.white)),
                     ),
                     errorWidget: (context, url, error) => const CircleAvatar(
                       radius: 28,
-                      backgroundColor: AppColors.pineTeal,
+                      backgroundColor: AppColors.secondary,
                       child:
                           Text('MN', style: TextStyle(color: AppColors.white)),
                     ),

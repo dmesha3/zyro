@@ -14,7 +14,7 @@ class SplashScreen extends ConsumerWidget {
     });
 
     return const Scaffold(
-      backgroundColor: AppColors.pineTeal,
+      backgroundColor: AppColors.secondary,
       body: Center(
         child: Text(
           'Zyro',

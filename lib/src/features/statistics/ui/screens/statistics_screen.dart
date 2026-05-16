@@ -48,7 +48,7 @@ class StatisticsScreen extends ConsumerWidget {
                           for (final point in data.cashflow)
                             FlSpot(point.day.toDouble(), point.inflow),
                         ],
-                        color: AppColors.fern,
+                        color: AppColors.primary,
                         barWidth: 4,
                         dotData: const FlDotData(show: false),
                       ),

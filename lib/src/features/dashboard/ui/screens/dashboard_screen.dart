@@ -30,7 +30,7 @@ class DashboardScreen extends ConsumerWidget {
               Row(
                 children: [
                   const CircleAvatar(
-                    backgroundColor: AppColors.pineTeal,
+                    backgroundColor: AppColors.secondary,
                     child: Text('MN', style: TextStyle(color: AppColors.white)),
                   ),
                   const SizedBox(width: AppSizes.md),

@@ -30,9 +30,9 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.pineTeal,
+      backgroundColor: AppColors.secondary,
       appBar: AppBar(
-          backgroundColor: AppColors.pineTeal,
+          backgroundColor: AppColors.secondary,
           foregroundColor: AppColors.white),
       body: SafeArea(
         child: Padding(

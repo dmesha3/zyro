@@ -18,7 +18,7 @@ class TransactionTile extends StatelessWidget {
       children: [
         CircleAvatar(
           backgroundColor: transaction.isCredit
-              ? AppColors.drySage.withOpacity(0.25)
+              ? AppColors.primary.withOpacity(0.25)
               : AppColors.softSurface,
           child: Icon(transaction.icon, color: AppColors.primary),
         ),

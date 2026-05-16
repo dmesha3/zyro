@@ -30,7 +30,7 @@ class SinglePaymentScreen extends StatelessWidget {
                 Row(
                   children: [
                     CircleAvatar(
-                      backgroundColor: AppColors.pineTeal,
+                      backgroundColor: AppColors.secondary,
                       child: Icon(Icons.credit_card_rounded,
                           color: AppColors.white),
                     ),

@@ -42,20 +42,20 @@ class MockDashboardRepository implements DashboardRepository {
       ],
       cards: const [
         PaymentCard(
-          id: 'visa-green',
+          id: 'visa-primary',
           holderName: 'Meshack N.',
           maskedNumber: '3342 .... 1283',
           balance: 20432050,
           brand: 'VISA',
-          color: AppColors.pineTeal,
+          color: AppColors.secondary,
         ),
         PaymentCard(
-          id: 'virtual-sage',
+          id: 'virtual-secondary',
           holderName: 'Zyro Virtual',
           maskedNumber: '4891 .... 7742',
           balance: 7420000,
           brand: 'VIRTUAL',
-          color: AppColors.fern,
+          color: AppColors.primary,
         ),
       ],
       transactions: [
@@ -96,7 +96,7 @@ class MockDashboardRepository implements DashboardRepository {
       contacts: const [
         QuickContact(
             name: 'Jennifer', initials: 'JM', color: Color(0xFFF2B8A2)),
-        QuickContact(name: 'Sam', initials: 'SA', color: AppColors.drySage),
+        QuickContact(name: 'Sam', initials: 'SA', color: AppColors.primary),
         QuickContact(name: 'Joe', initials: 'JO', color: Color(0xFFD97757)),
         QuickContact(name: 'Mia', initials: 'MI', color: Color(0xFFC7A7D9)),
         QuickContact(name: 'Kevin', initials: 'KV', color: Color(0xFFE4D27C)),
@@ -106,19 +106,19 @@ class MockDashboardRepository implements DashboardRepository {
           name: 'Daily essentials',
           amount: 28022000,
           percent: 65,
-          color: AppColors.pineTeal,
+          color: AppColors.secondary,
         ),
         SpendingCategory(
           name: 'Electricity',
           amount: 8622000,
           percent: 20,
-          color: Color(0xFF5BA7B3),
+          color: AppColors.warning,
         ),
         SpendingCategory(
           name: 'Others',
           amount: 6467000,
           percent: 15,
-          color: AppColors.fern,
+          color: AppColors.primary,
         ),
       ],
       cashflow: const [

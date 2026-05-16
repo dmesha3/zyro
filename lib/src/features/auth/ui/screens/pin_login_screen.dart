@@ -26,7 +26,7 @@ class _PinLoginScreenState extends ConsumerState<PinLoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.pineTeal,
+      backgroundColor: AppColors.secondary,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(AppSizes.screenPadding),

@@ -26,9 +26,9 @@ class StepProgressBar extends StatelessWidget {
           value: animatedValue,
           minHeight: 6,
           borderRadius: BorderRadius.circular(100),
-          backgroundColor: Colors.black.withOpacity(0.05),
+          backgroundColor: AppColors.black.withAlpha((0.05 * 255).toInt()),
           valueColor: const AlwaysStoppedAnimation(
-            AppColors.primary,
+            AppColors.black,
           ),
         );
       },

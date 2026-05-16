@@ -19,7 +19,7 @@ class AppBottomNavigation extends StatelessWidget {
   Widget build(BuildContext context) {
     return NavigationBar(
       selectedIndex: currentIndex,
-      indicatorColor: AppColors.pineTeal,
+      indicatorColor: AppColors.secondary,
       backgroundColor: AppColors.surface,
       onDestinationSelected: (index) => context.go(_routes[index]),
       destinations: const [

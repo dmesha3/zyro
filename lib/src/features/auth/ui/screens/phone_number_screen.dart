@@ -27,9 +27,9 @@ class _PhoneNumberScreenState extends ConsumerState<PhoneNumberScreen> {
   Widget build(BuildContext context) {
     final state = ref.watch(authFlowControllerProvider);
     return Scaffold(
-      backgroundColor: AppColors.pineTeal,
+      backgroundColor: AppColors.secondary,
       appBar: AppBar(
-          backgroundColor: AppColors.pineTeal,
+          backgroundColor: AppColors.secondary,
           foregroundColor: AppColors.white),
       body: SafeArea(
         child: Padding(

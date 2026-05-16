@@ -31,7 +31,7 @@ class PinCodeInput extends StatelessWidget {
             borderRadius: BorderRadius.circular(AppSizes.radiusMd),
             border: Border.all(
               color:
-                  hasValue ? AppColors.drySage : Colors.white.withOpacity(0.16),
+                  hasValue ? AppColors.primary : Colors.white.withOpacity(0.16),
             ),
           ),
           child: Text(

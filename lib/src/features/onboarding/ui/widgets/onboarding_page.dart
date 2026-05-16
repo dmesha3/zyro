@@ -27,18 +27,15 @@ class OnboardingPage extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 24),
-        Text(
-          title.toUpperCase(),
-           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.headlineLarge
-        ),
+        Text(title.toUpperCase(),
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.headlineLarge),
         const SizedBox(height: 16),
-        Text(
-          description,
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-            decoration: TextDecoration.underline
-          )
-        ),
+        Text(description,
+            style: Theme.of(context)
+                .textTheme
+                .bodyLarge
+                ?.copyWith(decoration: TextDecoration.underline)),
       ],
     );
   }

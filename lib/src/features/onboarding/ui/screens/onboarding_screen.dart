@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/primary_button.dart';
+import 'package:zyro/src/core/widgets/secondary_button.dart';
 import 'package:zyro/src/features/auth/ui/controllers/auth_flow_controller.dart';
 import 'package:zyro/src/features/onboarding/ui/widgets/onboarding_page.dart';
 import 'package:zyro/src/features/onboarding/ui/widgets/step_progress_bar.dart';
@@ -67,22 +68,69 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       children: pages,
                     )),
               ),
-              PrimaryButton(
-                label: 'Get Started',
-                onPressed: () async {
-                  if (!isLastStep) {
-                    _pageController.nextPage(
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.ease,
-                    );
-                    return;
-                  }
-                  await ref
-                      .read(authFlowControllerProvider.notifier)
-                      .completeOnboarding();
-                  if (context.mounted) context.go('/phone');
-                },
-              ),
+              if (!isLastStep) ...{
+                PrimaryButton(
+                  label: 'Get Started',
+                  onPressed: () async {
+                    if (!isLastStep) {
+                      _pageController.nextPage(
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.ease,
+                      );
+                      return;
+                    }
+                    await ref
+                        .read(authFlowControllerProvider.notifier)
+                        .completeOnboarding();
+                    if (context.mounted) context.go('/phone');
+                  },
+                ),
+              } else ...{
+                Column(
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: PrimaryButton(
+                            label: 'Log in',
+                            onPressed: () async {
+                              await ref
+                                  .read(authFlowControllerProvider.notifier)
+                                  .completeOnboarding();
+
+                              if (context.mounted) context.go('/pin');
+                            },
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: PrimaryButton(
+                            label: 'Register',
+                            onPressed: () async {
+                              await ref
+                                  .read(authFlowControllerProvider.notifier)
+                                  .completeOnboarding();
+
+                              if (context.mounted) context.go('/phone');
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    SecondaryButton(
+                      label: 'Sign in with Google',
+                      onPressed: () async {
+                        await ref
+                            .read(authFlowControllerProvider.notifier)
+                            .completeOnboarding();
+
+                        // TODO: implement google sign in
+                      },
+                    ),
+                  ],
+                )
+              }
             ],
           ),
         ),

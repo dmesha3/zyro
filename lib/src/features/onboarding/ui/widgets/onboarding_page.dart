@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 
 class OnboardingPage extends StatelessWidget {
   const OnboardingPage({
@@ -16,23 +17,27 @@ class OnboardingPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Image.asset(
-          image,
-          width: 300,
-          height: 300,
-        ),
-        Text(
-          title,
-          style: const TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
+        Expanded(
+          flex: 7,
+          child: Center(
+            child: Image.asset(
+              image,
+              fit: BoxFit.contain,
+            ),
           ),
         ),
+        const SizedBox(height: 24),
+        Text(
+          title.toUpperCase(),
+           textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.headlineLarge
+        ),
+        const SizedBox(height: 16),
         Text(
           description,
-          style: const TextStyle(
-            fontSize: 16,
-          ),
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+            decoration: TextDecoration.underline
+          )
         ),
       ],
     );

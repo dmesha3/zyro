@@ -15,7 +15,7 @@ class StepProgressBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final progress = (currentStep + 1) / totalSteps;
     return TweenAnimationBuilder<double>(
-      tween: Tween<double> (
+      tween: Tween<double>(
         begin: 0,
         end: progress,
       ),

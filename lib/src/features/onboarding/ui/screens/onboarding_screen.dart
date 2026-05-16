@@ -22,17 +22,17 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   final pages = const [
     OnboardingPage(
-        title: "Page 1",
-        description: "Description 1",
+        title: "160 Countries, 40 Currencies. One Account",
+        description: "Check our rates",
         image: "assets/images/onboarding_1.png"),
     OnboardingPage(
-        title: "Page 2",
-        description: "Description 2",
-        image: "assets/images/onboarding_1.png"),
+        title: "Disappoint Thieves",
+        description: "",
+        image: "assets/images/onboarding_2.png"),
     OnboardingPage(
-        title: "Page 3",
-        description: "Description 3",
-        image: "assets/images/onboarding_1.png"),
+        title: "One Account for the all Money in the World",
+        description: "",
+        image: "assets/images/onboarding_3.png"),
   ];
 
   @override
@@ -55,25 +55,18 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               const SizedBox(
                 height: AppSizes.lg,
               ),
-              Container(
-                  height: 310,
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(AppSizes.xl),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.08),
-                    borderRadius: BorderRadius.circular(32),
-                    border: Border.all(
-                      color: Colors.white.withOpacity(0.12),
-                    ),
-                  ),
-                  child: PageView(
-                    controller: _pageController,
-                    onPageChanged: (index) {
-                      ref.read(onboardingStepProvider.notifier).state = index;
-                    },
-                    children: pages,
-                  )),
-              const Spacer(),
+              Expanded(
+                child: Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(vertical: AppSizes.xl),
+                    child: PageView(
+                      controller: _pageController,
+                      onPageChanged: (index) {
+                        ref.read(onboardingStepProvider.notifier).state = index;
+                      },
+                      children: pages,
+                    )),
+              ),
               PrimaryButton(
                 label: 'Get Started',
                 onPressed: () async {

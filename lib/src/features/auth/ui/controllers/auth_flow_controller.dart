@@ -11,9 +11,9 @@ final initialAuthRouteProvider = FutureProvider<String>((ref) async {
   final repository = ref.watch(authRepositoryProvider);
   final hasPin = await repository.hasPin();
   if (hasPin) return '/pin-login';
-  // final completedOnboarding = await repository.hasCompletedOnboarding();
-  final completedOnboarding = false;
-  return completedOnboarding ? '/phone' : '/onboarding';
+  final completedOnboarding = await repository.hasCompletedOnboarding();
+  // final completedOnboarding = false;
+  return completedOnboarding ? '/register' : '/onboarding';
 });
 
 class AuthFlowController extends StateNotifier<AsyncValue<void>> {

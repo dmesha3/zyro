@@ -111,7 +111,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                   .read(authFlowControllerProvider.notifier)
                                   .completeOnboarding();
 
-                              if (context.mounted) context.go('/phone');
+                              if (context.mounted) context.go('/register');
                             },
                           ),
                         ),
@@ -121,10 +121,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     SecondaryButton(
                       label: 'Sign in with Google',
                       prefix: Image.asset(
-                          'assets/images/sign_with_google.png',
-                          width: 20,
-                          height: 20,
-                        ),
+                        'assets/images/sign_with_google.png',
+                        width: 20,
+                        height: 20,
+                      ),
                       onPressed: () async {
                         await ref
                             .read(authFlowControllerProvider.notifier)

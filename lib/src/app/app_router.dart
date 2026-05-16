@@ -4,6 +4,7 @@ import 'package:zyro/src/features/auth/ui/screens/otp_verification_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/phone_number_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/pin_login_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/pin_setup_screen.dart';
+import 'package:zyro/src/features/auth/ui/screens/register_email_phone_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/splash_screen.dart';
 import 'package:zyro/src/features/dashboard/ui/screens/dashboard_screen.dart';
 import 'package:zyro/src/features/onboarding/ui/screens/onboarding_screen.dart';
@@ -24,8 +25,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const OnboardingScreen(),
       ),
       GoRoute(
-          path: '/phone',
-          builder: (context, state) => const PhoneNumberScreen()),
+          path: '/register',
+          builder: (context, state) => const RegisterEmailPhoneScreen()),
       GoRoute(
         path: '/otp',
         builder: (context, state) => OtpVerificationScreen(

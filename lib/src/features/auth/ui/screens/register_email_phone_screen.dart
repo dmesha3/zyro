@@ -142,7 +142,15 @@ class _RegisterEmailPhoneScreenState extends State<RegisterEmailPhoneScreen> {
               const SizedBox(height: AppSizes.sm),
               PrimaryButton(
                 label: 'Continue',
-                onPressed: () {},
+                onPressed: () {
+                  context.push(
+                    '/otp',
+                    extra: {
+                      'contact': controller.text.trim(),
+                      'method': isEmail ? 'email' : 'phone',
+                    },
+                  );
+                },
               ),
             ],
           ),

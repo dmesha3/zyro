@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:zyro/src/features/auth/ui/screens/otp_verification_screen.dart';
+import 'package:zyro/src/features/auth/ui/screens/otp_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/phone_number_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/pin_login_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/pin_setup_screen.dart';
@@ -39,9 +39,15 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           builder: (context, state) => const PrivacyPolicyScreen()),
       GoRoute(
         path: '/otp',
-        builder: (context, state) => OtpVerificationScreen(
-          phoneNumber: state.extra as String? ?? '+255 700 000 000',
-        ),
+        builder: (context, state) {
+          final extra = state.extra;
+          final data = extra is Map ? extra : const {};
+
+          return OtpScreen(
+            contact: data['contact']?.toString() ?? '',
+            method: data['method']?.toString() ?? 'email',
+          );
+        },
       ),
       GoRoute(
           path: '/setup-pin',

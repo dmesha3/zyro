@@ -7,6 +7,8 @@ import 'package:zyro/src/core/widgets/app_text_field.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
 import 'package:zyro/src/core/widgets/primary_button.dart';
 
+enum _RegisterOption { email, phone }
+
 class RegisterEmailPhoneScreen extends StatefulWidget {
   const RegisterEmailPhoneScreen({super.key});
 
@@ -17,13 +19,16 @@ class RegisterEmailPhoneScreen extends StatefulWidget {
 
 class _RegisterEmailPhoneScreenState extends State<RegisterEmailPhoneScreen> {
   late final TextEditingController _emailController;
+  late final TextEditingController _phoneController;
   late final TapGestureRecognizer _termsRecognizer;
   late final TapGestureRecognizer _privacyRecognizer;
+  _RegisterOption _registerOption = _RegisterOption.email;
 
   @override
   void initState() {
     super.initState();
     _emailController = TextEditingController();
+    _phoneController = TextEditingController();
     _termsRecognizer = TapGestureRecognizer()..onTap = _openTermsOfUse;
     _privacyRecognizer = TapGestureRecognizer()..onTap = _openPrivacyPolicy;
   }
@@ -31,6 +36,7 @@ class _RegisterEmailPhoneScreenState extends State<RegisterEmailPhoneScreen> {
   @override
   void dispose() {
     _emailController.dispose();
+    _phoneController.dispose();
     _termsRecognizer.dispose();
     _privacyRecognizer.dispose();
     super.dispose();
@@ -38,6 +44,15 @@ class _RegisterEmailPhoneScreenState extends State<RegisterEmailPhoneScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isEmail = _registerOption == _RegisterOption.email;
+    final title =
+        isEmail ? 'Enter your email address' : 'Enter your phone number';
+    final fieldLabel = isEmail ? 'Your email' : 'Your phone number';
+    final controller = isEmail ? _emailController : _phoneController;
+    final keyboardType =
+        isEmail ? TextInputType.emailAddress : TextInputType.phone;
+    final alternateLabel = isEmail ? 'Use phone instead' : 'Use email instead';
+
     return Scaffold(
       appBar: const CustomAppBar(
         leadingType: CustomAppBarLeading.close,
@@ -49,21 +64,45 @@ class _RegisterEmailPhoneScreenState extends State<RegisterEmailPhoneScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Enter your email address',
+                title,
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
               ),
               const SizedBox(height: AppSizes.sm),
-              Text(
-                'Your email',
-                style: Theme.of(context).textTheme.bodyMedium,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    fieldLabel,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                  TextButton(
+                    onPressed: _toggleRegisterOption,
+                    style: TextButton.styleFrom(
+                      foregroundColor: AppColors.black,
+                      padding: EdgeInsets.zero,
+                      minimumSize: Size.zero,
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      textStyle: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                    child: Text(
+                      alternateLabel,
+                      style: const TextStyle(
+                        decoration: TextDecoration.underline,
+                        decorationColor: AppColors.black,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: AppSizes.xs),
               AppTextField(
+                key: ValueKey(_registerOption),
                 label: '',
-                controller: _emailController,
-                keyboardType: TextInputType.emailAddress,
+                controller: controller,
+                keyboardType: keyboardType,
               ),
               const Spacer(),
               Center(
@@ -118,5 +157,14 @@ class _RegisterEmailPhoneScreenState extends State<RegisterEmailPhoneScreen> {
 
   void _openPrivacyPolicy() {
     context.push('/privacy');
+  }
+
+  void _toggleRegisterOption() {
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _registerOption = _registerOption == _RegisterOption.email
+          ? _RegisterOption.phone
+          : _RegisterOption.email;
+    });
   }
 }

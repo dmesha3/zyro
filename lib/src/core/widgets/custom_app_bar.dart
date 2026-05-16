@@ -143,9 +143,9 @@ class _HugeIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const double internalPadding = 24.0;
+    const double internalPadding = 18.0;
     final double totalSize = size + internalPadding;
-    
+
     return Center(
       child: Container(
         height: totalSize,
@@ -157,10 +157,10 @@ class _HugeIconButton extends StatelessWidget {
         child: IconButton(
           onPressed: onPressed,
           tooltip: tooltip,
-          padding: EdgeInsets.zero,  
+          padding: EdgeInsets.zero,
           icon: HugeIcon(
             icon: icon,
-            color: color,
+            color: color.withAlpha((0.8 * 255).toInt()),
             size: size,
           ),
         ),

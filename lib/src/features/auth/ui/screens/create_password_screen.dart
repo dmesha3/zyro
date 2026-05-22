@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
-import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
+import 'package:zyro/src/core/constants/app_status_type.dart';
+import 'package:zyro/src/core/widgets/app_status_page.dart';
 import 'package:zyro/src/core/widgets/app_text_field.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
 import 'package:zyro/src/core/widgets/primary_button.dart';
@@ -117,7 +117,18 @@ class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
               PrimaryButton(
                 label: 'Done',
                 onPressed: () {
-                  context.push(AppRoutes.setupPin);
+                  // context.push(AppRoutes.setupPin);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => AppStatusPage(
+                          type: AppStatusType.success,
+                          title: "Password set",
+                          message:
+                              "Use this password next time you need to unlock this app",
+                          onConfirm: () {}),
+                    ),
+                  );
                 },
               ),
             ],

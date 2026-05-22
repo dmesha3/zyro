@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/constants/app_status_type.dart';
@@ -78,7 +80,8 @@ class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
                 ),
               ),
               const SizedBox(height: AppSizes.md),
-              Text.rich(TextSpan(
+              Text.rich(
+                TextSpan(
                   style: Theme.of(context).textTheme.bodyMedium,
                   children: [
                     const TextSpan(
@@ -111,7 +114,9 @@ class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
                             color: AppColors.black,
                           ),
                     ),
-                  ])),
+                  ],
+                ),
+              ),
               const SizedBox(height: AppSizes.lg),
               const Spacer(),
               PrimaryButton(
@@ -126,7 +131,9 @@ class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
                           title: "Password set",
                           message:
                               "Use this password next time you need to unlock this app",
-                          onConfirm: () {}),
+                          onConfirm: () {
+                            context.push(AppRoutes.personalInfoRegistration);
+                          }),
                     ),
                   );
                 },

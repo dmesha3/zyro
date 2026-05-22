@@ -1,0 +1,136 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:zyro/src/app/app_routes.dart';
+import 'package:zyro/src/core/constants/app_colors.dart';
+import 'package:zyro/src/core/constants/app_sizes.dart';
+import 'package:zyro/src/core/constants/app_status_type.dart';
+import 'package:zyro/src/core/widgets/app_status_page.dart';
+import 'package:zyro/src/core/widgets/app_text_field.dart';
+import 'package:zyro/src/core/widgets/custom_app_bar.dart';
+import 'package:zyro/src/core/widgets/primary_button.dart';
+
+class PersonalInfoRegistration extends StatefulWidget {
+  const PersonalInfoRegistration({super.key});
+
+  @override
+  State<PersonalInfoRegistration> createState() =>
+      _PersonalInfoRegistrationState();
+}
+
+class _PersonalInfoRegistrationState extends State<PersonalInfoRegistration> {
+  late final TextEditingController _passwordController;
+  late final TextEditingController _confirmPasswordController;
+
+  @override
+  void initState() {
+    super.initState();
+    _passwordController = TextEditingController();
+    _confirmPasswordController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: const CustomAppBar(
+        leadingType: CustomAppBarLeading.close,
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(AppSizes.screenPadding),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Tell us about yourself',
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+              ),
+              const SizedBox(height: AppSizes.md),
+              Text(
+                'Country of residence',
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: AppColors.black,
+                    ),
+              ),
+              const SizedBox(height: AppSizes.xs),
+              AppTextField(
+                label: '',
+                controller: _passwordController,
+                keyboardType: TextInputType.text,
+              ),
+              const SizedBox(height: AppSizes.md),
+              Text(
+                'Full legal first and middle name(s)',
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: AppColors.black,
+                    ),
+              ),
+              const SizedBox(height: AppSizes.xs),
+              AppTextField(
+                label: '',
+                controller: _passwordController,
+                keyboardType: TextInputType.text,
+              ),
+              const SizedBox(height: AppSizes.md),
+              Text(
+                'Full legal last name(s)',
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: AppColors.black,
+                    ),
+              ),
+              const SizedBox(height: AppSizes.xs),
+              AppTextField(
+                label: '',
+                controller: _passwordController,
+                keyboardType: TextInputType.text,
+              ),
+              const SizedBox(height: AppSizes.md),
+              Text(
+                'Phone number',
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: AppColors.black,
+                    ),
+              ),
+              const SizedBox(height: AppSizes.xs),
+              AppTextField(
+                label: '',
+                controller: _passwordController,
+                keyboardType: TextInputType.phone,
+              ),
+              const SizedBox(height: AppSizes.md),
+              const SizedBox(height: AppSizes.lg),
+              const Spacer(),
+              PrimaryButton(
+                label: 'Done',
+                onPressed: () {
+                  // context.push(AppRoutes.setupPin);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => AppStatusPage(
+                          type: AppStatusType.success,
+                          title: "Password set",
+                          message:
+                              "Use this password next time you need to unlock this app",
+                          onConfirm: () {
+                            context.push(AppRoutes.personalInfoRegistration);
+                          }),
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

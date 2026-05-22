@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/features/auth/ui/screens/create_password_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/otp_screen.dart';
+import 'package:zyro/src/features/auth/ui/screens/personal_info_registration.dart';
 import 'package:zyro/src/features/auth/ui/screens/phone_number_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/pin_login_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/pin_setup_screen.dart';
@@ -56,6 +57,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
           path: AppRoutes.createPassword,
           builder: (context, state) => const CreatePasswordScreen()),
+      GoRoute(
+          path: AppRoutes.personalInfoRegistration,
+          builder: (context, state) => const PersonalInfoRegistration()),
       GoRoute(
           path: AppRoutes.setupPin,
           builder: (context, state) => const PinSetupScreen()),

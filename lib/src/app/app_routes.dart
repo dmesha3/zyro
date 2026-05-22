@@ -9,6 +9,7 @@ class AppRoutes {
   static const privacy = '/privacy';
   static const otp = '/otp';
   static const createPassword = '/create-password';
+  static const personalInfoRegistration = '/personal-info-registration';
   static const setupPin = '/setup-pin';
   static const pinLogin = '/pin-login';
   static const dashboard = '/dashboard';

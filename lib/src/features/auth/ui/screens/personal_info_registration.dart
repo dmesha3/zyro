@@ -9,6 +9,7 @@ import 'package:zyro/src/core/widgets/app_status_page.dart';
 import 'package:zyro/src/core/widgets/app_text_field.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
 import 'package:zyro/src/core/widgets/primary_button.dart';
+import 'package:zyro/src/features/auth/ui/widgets/date_of_birth_field.dart';
 
 class PersonalInfoRegistration extends StatefulWidget {
   const PersonalInfoRegistration({super.key});
@@ -88,6 +89,8 @@ class _PersonalInfoRegistrationState extends State<PersonalInfoRegistration> {
               const SizedBox(height: AppSizes.md),
               const AppLabelField('Date of birth'),
               const SizedBox(height: AppSizes.xs),
+              const DateOfBirthField(),
+              const SizedBox(height: AppSizes.md),
               const AppLabelField('Phone number'),
               const SizedBox(height: AppSizes.xs),
               AppTextField(

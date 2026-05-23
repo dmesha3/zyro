@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
@@ -29,26 +30,46 @@ class DashboardScreen extends ConsumerWidget {
             padding: const EdgeInsets.all(AppSizes.screenPadding),
             children: [
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const CircleAvatar(
-                    backgroundColor: AppColors.secondary,
-                    child: Text('MN', style: TextStyle(color: AppColors.white)),
-                  ),
-                  const SizedBox(width: AppSizes.md),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text('Good morning',
-                            style: TextStyle(color: AppColors.textSecondary)),
-                        Text(data.userName,
-                            style: Theme.of(context).textTheme.titleLarge),
-                      ],
+                  CircleAvatar(
+                    maxRadius: 24,
+                    backgroundColor: AppColors.gray,
+                    child: Text(
+                      'MN',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
                     ),
                   ),
-                  IconButton.filledTonal(
-                    onPressed: () {},
-                    icon: const Icon(Icons.notifications_none_rounded),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      ElevatedButton(
+                        onPressed: () {},
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          foregroundColor: AppColors.black,
+                          elevation: 0,
+                          shape: const StadiumBorder(),
+                        ),
+                        child: const Text("Earn SGD 100"),
+                      ),
+                      const SizedBox(width: AppSizes.sm),
+                      Container(
+                        decoration: const BoxDecoration(
+                          color: AppColors.gray,
+                          shape: BoxShape.circle,
+                        ),
+                        child: IconButton(
+                          onPressed: () {},
+                          icon: const HugeIcon(
+                            icon: HugeIcons.strokeRoundedViewOff,
+                            size: 18,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),

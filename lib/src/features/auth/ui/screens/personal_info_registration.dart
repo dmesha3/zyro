@@ -68,6 +68,7 @@ class _PersonalInfoRegistrationState extends State<PersonalInfoRegistration> {
               const SizedBox(height: AppSizes.xs),
               AppSelectField<String>(
                 label: '',
+                title: 'Country of residence',
                 value: _selectedCountry,
                 items: const ['Kenya', 'Uganda', 'Tanzania'],
                 displayItem: (country) => country,

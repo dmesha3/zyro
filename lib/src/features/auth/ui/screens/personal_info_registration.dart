@@ -4,6 +4,7 @@ import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/constants/app_status_type.dart';
+import 'package:zyro/src/core/widgets/app_select_field.dart';
 import 'package:zyro/src/core/widgets/app_status_page.dart';
 import 'package:zyro/src/core/widgets/app_text_field.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
@@ -18,20 +19,24 @@ class PersonalInfoRegistration extends StatefulWidget {
 }
 
 class _PersonalInfoRegistrationState extends State<PersonalInfoRegistration> {
-  late final TextEditingController _passwordController;
-  late final TextEditingController _confirmPasswordController;
+  String? _selectedCountry;
+  late final TextEditingController _firstNameController;
+  late final TextEditingController _lastNameController;
+  late final TextEditingController _phoneController;
 
   @override
   void initState() {
     super.initState();
-    _passwordController = TextEditingController();
-    _confirmPasswordController = TextEditingController();
+    _firstNameController = TextEditingController();
+    _lastNameController = TextEditingController();
+    _phoneController = TextEditingController();
   }
 
   @override
   void dispose() {
-    _passwordController.dispose();
-    _confirmPasswordController.dispose();
+    _firstNameController.dispose();
+    _lastNameController.dispose();
+    _phoneController.dispose();
     super.dispose();
   }
 
@@ -61,10 +66,12 @@ class _PersonalInfoRegistrationState extends State<PersonalInfoRegistration> {
                     ),
               ),
               const SizedBox(height: AppSizes.xs),
-              AppTextField(
+              AppSelectField<String>(
                 label: '',
-                controller: _passwordController,
-                keyboardType: TextInputType.text,
+                value: _selectedCountry,
+                items: const ['Kenya', 'Uganda', 'Tanzania'],
+                displayItem: (country) => country,
+                onChanged: (value) => setState(() => _selectedCountry = value),
               ),
               const SizedBox(height: AppSizes.md),
               Text(
@@ -76,7 +83,7 @@ class _PersonalInfoRegistrationState extends State<PersonalInfoRegistration> {
               const SizedBox(height: AppSizes.xs),
               AppTextField(
                 label: '',
-                controller: _passwordController,
+                controller: _firstNameController,
                 keyboardType: TextInputType.text,
               ),
               const SizedBox(height: AppSizes.md),
@@ -89,7 +96,7 @@ class _PersonalInfoRegistrationState extends State<PersonalInfoRegistration> {
               const SizedBox(height: AppSizes.xs),
               AppTextField(
                 label: '',
-                controller: _passwordController,
+                controller: _lastNameController,
                 keyboardType: TextInputType.text,
               ),
               const SizedBox(height: AppSizes.md),
@@ -102,7 +109,7 @@ class _PersonalInfoRegistrationState extends State<PersonalInfoRegistration> {
               const SizedBox(height: AppSizes.xs),
               AppTextField(
                 label: '',
-                controller: _passwordController,
+                controller: _phoneController,
                 keyboardType: TextInputType.phone,
               ),
               const SizedBox(height: AppSizes.md),

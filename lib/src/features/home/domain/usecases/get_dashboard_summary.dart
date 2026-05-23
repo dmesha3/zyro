@@ -1,5 +1,5 @@
-import 'package:zyro/src/features/dashboard/domain/entities/finance_entities.dart';
-import 'package:zyro/src/features/dashboard/domain/repositories/dashboard_repository.dart';
+import 'package:zyro/src/features/home/domain/entities/finance_entities.dart';
+import 'package:zyro/src/features/home/domain/repositories/dashboard_repository.dart';
 
 class GetDashboardSummary {
   const GetDashboardSummary(this._repository);

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
@@ -33,15 +34,63 @@ class _DateOfBirthFieldState extends State<DateOfBirthField> {
     'December',
   ];
 
+  int get _monthIndex => _months.indexOf(_selectedMonth ?? ''); // 0-based
+
+  int _maxDays() {
+    final mi = _monthIndex;
+    if (mi < 0) return 31;
+    if (mi == 1) {
+      final y = int.tryParse(_yearController.text);
+      if (y != null) {
+        final isLeap = (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0);
+        return isLeap ? 29 : 28;
+      }
+      return 29;
+    }
+    if (mi == 3 || mi == 5 || mi == 8 || mi == 10) return 30;
+    return 31;
+  }
+
+  void _validateDay() {
+    final text = _dayController.text;
+    if (text.isEmpty) return;
+    final day = int.tryParse(text);
+    if (day != null) {
+      final max = _maxDays();
+      if (day < 1 || day > max) {
+        _dayController.text = '';
+      }
+    }
+  }
+
+  void _validateYear() {
+    final text = _yearController.text;
+    if (text.length != 4) return;
+    final y = int.tryParse(text);
+    if (y != null) {
+      final currentYear = DateTime.now().year;
+      if (y < 1900 || y > currentYear) {
+        _yearController.text = '';
+      }
+    }
+  }
+
+  void _onYearChanged() {
+    _validateYear();
+    _validateDay();
+  }
+
   @override
   void initState() {
     super.initState();
     _dayController = TextEditingController();
     _yearController = TextEditingController();
+    _yearController.addListener(_onYearChanged);
   }
 
   @override
   void dispose() {
+    _yearController.removeListener(_onYearChanged);
     _dayController.dispose();
     _yearController.dispose();
     super.dispose();
@@ -110,7 +159,10 @@ class _DateOfBirthFieldState extends State<DateOfBirthField> {
                                 : null,
                             onTap: () {
                               Navigator.pop(sheetContext);
-                              setState(() => _selectedMonth = month);
+                              setState(() {
+                                _selectedMonth = month;
+                                _validateDay();
+                              });
                             },
                           );
                         },
@@ -162,6 +214,10 @@ class _DateOfBirthFieldState extends State<DateOfBirthField> {
                 label: '',
                 controller: _dayController,
                 keyboardType: TextInputType.number,
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly,
+                  LengthLimitingTextInputFormatter(2),
+                ],
               ),
             ],
           ),
@@ -224,6 +280,10 @@ class _DateOfBirthFieldState extends State<DateOfBirthField> {
                 label: '',
                 controller: _yearController,
                 keyboardType: TextInputType.number,
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly,
+                  LengthLimitingTextInputFormatter(4),
+                ],
               ),
             ],
           ),

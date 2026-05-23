@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 
@@ -13,6 +14,7 @@ class AppTextField extends StatelessWidget {
     this.prefix,
     this.suffixIcon,
     this.suffix,
+    this.inputFormatters,
     this.maxLines = 1,
     super.key,
   });
@@ -26,6 +28,7 @@ class AppTextField extends StatelessWidget {
   final Widget? prefix;
   final IconData? suffixIcon;
   final Widget? suffix;
+  final List<TextInputFormatter>? inputFormatters;
   final int maxLines;
 
   @override
@@ -53,6 +56,7 @@ class AppTextField extends StatelessWidget {
       keyboardType: keyboardType,
       obscureText: obscureText,
       maxLines: maxLines,
+      inputFormatters: inputFormatters,
       style: const TextStyle(color: AppColors.black),
       cursorColor: AppColors.black,
       decoration: InputDecoration(

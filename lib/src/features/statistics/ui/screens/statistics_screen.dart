@@ -6,8 +6,8 @@ import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/utils/currency_formatter.dart';
 import 'package:zyro/src/core/widgets/app_card.dart';
 import 'package:zyro/src/core/widgets/loading_view.dart';
-import 'package:zyro/src/features/dashboard/ui/controllers/dashboard_controller.dart';
-import 'package:zyro/src/features/dashboard/ui/widgets/app_bottom_navigation.dart';
+import 'package:zyro/src/features/home/ui/controllers/dashboard_controller.dart';
+import 'package:zyro/src/features/home/ui/widgets/app_bottom_navigation.dart';
 import 'package:zyro/src/features/statistics/ui/widgets/statistics_card.dart';
 
 class StatisticsScreen extends ConsumerWidget {

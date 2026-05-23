@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
-import 'package:zyro/src/features/dashboard/domain/entities/finance_entities.dart';
-import 'package:zyro/src/features/dashboard/domain/repositories/dashboard_repository.dart';
-import 'package:zyro/src/features/dashboard/domain/usecases/get_dashboard_summary.dart';
+import 'package:zyro/src/features/home/domain/entities/finance_entities.dart';
+import 'package:zyro/src/features/home/domain/repositories/dashboard_repository.dart';
+import 'package:zyro/src/features/home/domain/usecases/get_dashboard_summary.dart';
 
 final dashboardRepositoryProvider = Provider<DashboardRepository>((ref) {
   return const MockDashboardRepository();

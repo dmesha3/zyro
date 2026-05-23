@@ -9,7 +9,7 @@ import 'package:zyro/src/features/auth/ui/screens/pin_login_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/pin_setup_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/register_email_phone_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/splash_screen.dart';
-import 'package:zyro/src/features/dashboard/ui/screens/dashboard_screen.dart';
+import 'package:zyro/src/features/home/ui/screens/dashboard_screen.dart';
 import 'package:zyro/src/features/legal/ui/screens/terms_of_use_screen.dart';
 import 'package:zyro/src/features/onboarding/ui/screens/onboarding_screen.dart';
 import 'package:zyro/src/features/payments/ui/screens/single_payment_screen.dart';

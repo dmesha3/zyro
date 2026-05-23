@@ -3,7 +3,7 @@ import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/utils/currency_formatter.dart';
 import 'package:zyro/src/core/utils/date_formatter.dart';
-import 'package:zyro/src/features/dashboard/domain/entities/finance_entities.dart';
+import 'package:zyro/src/features/home/domain/entities/finance_entities.dart';
 
 // ignore_for_file: deprecated_member_use
 

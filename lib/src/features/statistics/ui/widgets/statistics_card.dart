@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/app_card.dart';
-import 'package:zyro/src/features/dashboard/domain/entities/finance_entities.dart';
+import 'package:zyro/src/features/home/domain/entities/finance_entities.dart';
 
 class StatisticsCard extends StatelessWidget {
   const StatisticsCard({required this.categories, super.key});

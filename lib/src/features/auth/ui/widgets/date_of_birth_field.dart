@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/app_label_field.dart';
 import 'package:zyro/src/core/widgets/app_text_field.dart';
+import 'package:zyro/src/core/widgets/hugeicon_close_button.dart';
 
 class DateOfBirthField extends StatefulWidget {
   const DateOfBirthField({super.key});
@@ -14,6 +16,22 @@ class DateOfBirthField extends StatefulWidget {
 class _DateOfBirthFieldState extends State<DateOfBirthField> {
   late final TextEditingController _dayController;
   late final TextEditingController _yearController;
+  String? _selectedMonth;
+
+  static const _months = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ];
 
   @override
   void initState() {
@@ -29,8 +47,105 @@ class _DateOfBirthFieldState extends State<DateOfBirthField> {
     super.dispose();
   }
 
+  void _showMonthPicker(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.background,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppSizes.radiusSm),
+        ),
+      ),
+      builder: (sheetContext) {
+        return DraggableScrollableSheet(
+          initialChildSize: 0.4,
+          minChildSize: 0.2,
+          maxChildSize: 0.95,
+          expand: false,
+          builder: (_, scrollController) {
+            return SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSizes.screenPadding,
+                  vertical: AppSizes.md,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Align(
+                      alignment: Alignment.topRight,
+                      child: HugeIconCloseButton(
+                        icon: HugeIcons.strokeRoundedCancel01,
+                        tooltip: MaterialLocalizations.of(context)
+                            .closeButtonTooltip,
+                        color: AppColors.textPrimary,
+                        size: 22,
+                        strokeWidth: 2,
+                        onPressed: () => Navigator.maybePop(context),
+                      ),
+                    ),
+                    const SizedBox(height: AppSizes.lg),
+                    Text(
+                      'Month',
+                      textAlign: TextAlign.start,
+                      style: Theme.of(context)
+                          .textTheme
+                          .headlineMedium
+                          ?.copyWith(fontWeight: FontWeight.w500),
+                    ),
+                    const SizedBox(height: AppSizes.sm),
+                    Expanded(
+                      child: ListView.builder(
+                        controller: scrollController,
+                        itemCount: _months.length,
+                        itemBuilder: (_, i) {
+                          final month = _months[i];
+                          final selected = month == _selectedMonth;
+                          return ListTile(
+                            contentPadding: EdgeInsets.zero,
+                            title: Text(month),
+                            trailing: selected
+                                ? const Icon(Icons.check, size: 20)
+                                : null,
+                            onTap: () {
+                              Navigator.pop(sheetContext);
+                              setState(() => _selectedMonth = month);
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    const borderRadius = BorderRadius.all(
+      Radius.circular(AppSizes.radiusSm),
+    );
+    const inactiveBorder = OutlineInputBorder(
+      borderRadius: borderRadius,
+      borderSide: BorderSide(
+        color: AppColors.black,
+        width: 0.6,
+      ),
+    );
+    const activeBorder = OutlineInputBorder(
+      borderRadius: borderRadius,
+      borderSide: BorderSide(
+        color: AppColors.black,
+        width: 1.4,
+      ),
+    );
+
     return Row(
       children: [
         Expanded(
@@ -63,10 +178,33 @@ class _DateOfBirthFieldState extends State<DateOfBirthField> {
                 fontWeight: FontWeight.w400,
               ),
               const SizedBox(height: AppSizes.xs),
-              AppTextField(
-                label: '',
-                controller: _yearController,
-                keyboardType: TextInputType.number,
+              GestureDetector(
+                onTap: () => _showMonthPicker(context),
+                child: InputDecorator(
+                  decoration: InputDecoration(
+                    labelText: '',
+                    isDense: true,
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 12,
+                    ),
+                    labelStyle: const TextStyle(color: AppColors.black),
+                    floatingLabelStyle: const TextStyle(color: AppColors.black),
+                    filled: false,
+                    enabledBorder: inactiveBorder,
+                    disabledBorder: inactiveBorder,
+                    border: inactiveBorder,
+                    focusedBorder: activeBorder,
+                    suffixIcon: const Icon(
+                      Icons.keyboard_arrow_down,
+                      color: AppColors.black,
+                    ),
+                  ),
+                  child: Text(
+                    _selectedMonth ?? '',
+                    style: const TextStyle(color: AppColors.black),
+                  ),
+                ),
               ),
             ],
           ),

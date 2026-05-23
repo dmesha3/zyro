@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
+import 'package:zyro/src/core/widgets/app_label_field.dart';
 import 'package:zyro/src/core/widgets/app_text_field.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
 import 'package:zyro/src/core/widgets/primary_button.dart';
@@ -74,13 +75,7 @@ class _RegisterEmailPhoneScreenState extends State<RegisterEmailPhoneScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    fieldLabel,
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodyMedium
-                        ?.copyWith(color: AppColors.black),
-                  ),
+                  AppLabelField(fieldLabel),
                   TextButton(
                     onPressed: _toggleRegisterOption,
                     style: TextButton.styleFrom(

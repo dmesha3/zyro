@@ -5,6 +5,7 @@ import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/constants/app_status_type.dart';
+import 'package:zyro/src/core/widgets/app_label_field.dart';
 import 'package:zyro/src/core/widgets/app_status_page.dart';
 import 'package:zyro/src/core/widgets/app_text_field.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
@@ -55,12 +56,7 @@ class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
                     ),
               ),
               const SizedBox(height: AppSizes.md),
-              Text(
-                'Choose a password',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.black,
-                    ),
-              ),
+              const AppLabelField('Choose a password'),
               const SizedBox(height: AppSizes.xs),
               AppTextField(
                 label: '',

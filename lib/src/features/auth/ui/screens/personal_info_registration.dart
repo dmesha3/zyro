@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zyro/src/app/app_routes.dart';
-import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/constants/app_status_type.dart';
+import 'package:zyro/src/core/widgets/app_label_field.dart';
 import 'package:zyro/src/core/widgets/app_select_field.dart';
 import 'package:zyro/src/core/widgets/app_status_page.dart';
 import 'package:zyro/src/core/widgets/app_text_field.dart';
@@ -59,12 +59,7 @@ class _PersonalInfoRegistrationState extends State<PersonalInfoRegistration> {
                     ),
               ),
               const SizedBox(height: AppSizes.md),
-              Text(
-                'Country of residence',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.black,
-                    ),
-              ),
+              const AppLabelField('Country of residence'),
               const SizedBox(height: AppSizes.xs),
               AppSelectField<String>(
                 label: '',
@@ -75,12 +70,7 @@ class _PersonalInfoRegistrationState extends State<PersonalInfoRegistration> {
                 onChanged: (value) => setState(() => _selectedCountry = value),
               ),
               const SizedBox(height: AppSizes.md),
-              Text(
-                'Full legal first and middle name(s)',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.black,
-                    ),
-              ),
+              const AppLabelField('Full legal first and middle name(s)'),
               const SizedBox(height: AppSizes.xs),
               AppTextField(
                 label: '',
@@ -88,12 +78,7 @@ class _PersonalInfoRegistrationState extends State<PersonalInfoRegistration> {
                 keyboardType: TextInputType.text,
               ),
               const SizedBox(height: AppSizes.md),
-              Text(
-                'Full legal last name(s)',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.black,
-                    ),
-              ),
+              const AppLabelField('Full legal last name(s)'),
               const SizedBox(height: AppSizes.xs),
               AppTextField(
                 label: '',
@@ -101,12 +86,9 @@ class _PersonalInfoRegistrationState extends State<PersonalInfoRegistration> {
                 keyboardType: TextInputType.text,
               ),
               const SizedBox(height: AppSizes.md),
-              Text(
-                'Phone number',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.black,
-                    ),
-              ),
+              const AppLabelField('Date of birth'),
+              const SizedBox(height: AppSizes.xs),
+              const AppLabelField('Phone number'),
               const SizedBox(height: AppSizes.xs),
               AppTextField(
                 label: '',

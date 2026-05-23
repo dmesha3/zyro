@@ -20,7 +20,7 @@ class _PinSetupScreenState extends ConsumerState<PinSetupScreen> {
 
   Future<void> _submit() async {
     await ref.read(authFlowControllerProvider.notifier).setupPin(_pin);
-    if (mounted) context.go(AppRoutes.dashboard);
+    if (mounted) context.go(AppRoutes.home);
   }
 
   @override

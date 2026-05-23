@@ -21,7 +21,7 @@ import 'package:zyro/src/features/wallet/ui/screens/wallet_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: AppRoutes.splash,
+    initialLocation: AppRoutes.home,
     routes: [
       GoRoute(
           path: AppRoutes.splash,
@@ -67,7 +67,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           path: AppRoutes.pinLogin,
           builder: (context, state) => const PinLoginScreen()),
       GoRoute(
-          path: AppRoutes.dashboard,
+          path: AppRoutes.home,
           builder: (context, state) => const DashboardScreen()),
       GoRoute(
           path: AppRoutes.wallet,

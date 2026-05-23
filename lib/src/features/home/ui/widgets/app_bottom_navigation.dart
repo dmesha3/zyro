@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 
@@ -9,31 +10,66 @@ class AppBottomNavigation extends StatelessWidget {
   final int currentIndex;
 
   static const _routes = [
-    AppRoutes.dashboard,
-    AppRoutes.wallet,
-    AppRoutes.statistics,
-    AppRoutes.transactions,
-    AppRoutes.profile,
+    AppRoutes.home,
+    AppRoutes.cards,
+    AppRoutes.transfer,
+    AppRoutes.payment,
   ];
 
   @override
   Widget build(BuildContext context) {
-    return NavigationBar(
-      selectedIndex: currentIndex,
-      indicatorColor: AppColors.secondary,
-      backgroundColor: AppColors.surface,
-      onDestinationSelected: (index) => context.go(_routes[index]),
-      destinations: const [
-        NavigationDestination(icon: Icon(Icons.home_rounded), label: 'Home'),
-        NavigationDestination(
-            icon: Icon(Icons.credit_card_rounded), label: 'Cards'),
-        NavigationDestination(
-            icon: Icon(Icons.pie_chart_rounded), label: 'Stats'),
-        NavigationDestination(
-            icon: Icon(Icons.receipt_long_rounded), label: 'History'),
-        NavigationDestination(
-            icon: Icon(Icons.person_rounded), label: 'Profile'),
-      ],
+    Color iconColor(int index) =>
+        index == currentIndex ? AppColors.black : AppColors.bgGray400;
+
+    return NavigationBarTheme(
+      data: NavigationBarThemeData(
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return const TextStyle(color: AppColors.black);
+          }
+          return const TextStyle(color: AppColors.bgGray400);
+        }),
+      ),
+      child: NavigationBar(
+        selectedIndex: currentIndex,
+        indicatorColor: Colors.transparent,
+        backgroundColor: AppColors.surface,
+        onDestinationSelected: (index) => context.go(_routes[index]),
+        destinations: [
+          NavigationDestination(
+            icon: HugeIcon(
+              icon: HugeIcons.strokeRoundedHome01,
+              color: iconColor(0),
+              size: 24,
+            ),
+            label: 'Home',
+          ),
+          NavigationDestination(
+            icon: HugeIcon(
+              icon: HugeIcons.strokeRoundedCreditCard,
+              color: iconColor(1),
+              size: 24,
+            ),
+            label: 'Card',
+          ),
+          NavigationDestination(
+            icon: HugeIcon(
+              icon: HugeIcons.strokeRoundedUserMultiple,
+              color: iconColor(2),
+              size: 24,
+            ),
+            label: 'Recipients',
+          ),
+          NavigationDestination(
+            icon: HugeIcon(
+              icon: HugeIcons.strokeRoundedArrowDataTransferDiagonal,
+              color: iconColor(3),
+              size: 24,
+            ),
+            label: 'Payments',
+          ),
+        ],
+      ),
     );
   }
 }

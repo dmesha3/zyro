@@ -12,7 +12,7 @@ class AppRoutes {
   static const personalInfoRegistration = '/personal-info-registration';
   static const setupPin = '/setup-pin';
   static const pinLogin = '/pin-login';
-  static const dashboard = '/dashboard';
+  static const home = '/home';
   static const wallet = '/wallet';
   static const cards = '/cards';
   static const transfer = '/transfer';

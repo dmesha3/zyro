@@ -9,6 +9,8 @@ class AppColors {
   static const black = Color(0xFF000000);
 
   static const bgGray100 = Color(0xFFF3F4F6);
+  static const bgGray400 = Color(0xFF9ca3af);
+  static const bgGray500 = Color(0xFF6b7280);
   static const background = Color(0xFFF9FAFB);
   static const darkBackground = secondary;
   static const surface = white;

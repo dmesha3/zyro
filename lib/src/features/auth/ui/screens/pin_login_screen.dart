@@ -21,7 +21,7 @@ class _PinLoginScreenState extends ConsumerState<PinLoginScreen> {
 
   Future<void> _submit() async {
     await ref.read(authFlowControllerProvider.notifier).loginWithPin(_pin);
-    if (mounted) context.go(AppRoutes.dashboard);
+    if (mounted) context.go(AppRoutes.home);
   }
 
   @override
@@ -60,7 +60,7 @@ class _PinLoginScreenState extends ConsumerState<PinLoginScreen> {
                           .read(authFlowControllerProvider.notifier)
                           .loginWithPin('biometric');
                       if (!context.mounted) return;
-                      context.go(AppRoutes.dashboard);
+                      context.go(AppRoutes.home);
                     }
                   },
                   icon: const Icon(Icons.fingerprint_rounded),

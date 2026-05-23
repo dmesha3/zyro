@@ -51,56 +51,66 @@ class _PersonalInfoRegistrationState extends State<PersonalInfoRegistration> {
         child: Padding(
           padding: const EdgeInsets.all(AppSizes.screenPadding),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Tell us about yourself',
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Tell us about yourself',
+                        style:
+                            Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                ),
+                      ),
+                      const SizedBox(height: AppSizes.md),
+                      const AppLabelField('Country of residence'),
+                      const SizedBox(height: AppSizes.xs),
+                      AppSelectField<String>(
+                        label: '',
+                        title: 'Country of residence',
+                        value: _selectedCountry,
+                        items: const ['Kenya', 'Uganda', 'Tanzania'],
+                        displayItem: (country) => country,
+                        onChanged: (value) =>
+                            setState(() => _selectedCountry = value),
+                      ),
+                      const SizedBox(height: AppSizes.md),
+                      const AppLabelField(
+                          'Full legal first and middle name(s)'),
+                      const SizedBox(height: AppSizes.xs),
+                      AppTextField(
+                        label: '',
+                        controller: _firstNameController,
+                        keyboardType: TextInputType.text,
+                      ),
+                      const SizedBox(height: AppSizes.md),
+                      const AppLabelField('Full legal last name(s)'),
+                      const SizedBox(height: AppSizes.xs),
+                      AppTextField(
+                        label: '',
+                        controller: _lastNameController,
+                        keyboardType: TextInputType.text,
+                      ),
+                      const SizedBox(height: AppSizes.md),
+                      const AppLabelField('Date of birth'),
+                      const SizedBox(height: AppSizes.xs),
+                      const DateOfBirthField(),
+                      const SizedBox(height: AppSizes.md),
+                      const AppLabelField('Phone number'),
+                      const SizedBox(height: AppSizes.xs),
+                      AppTextField(
+                        label: '',
+                        controller: _phoneController,
+                        keyboardType: TextInputType.phone,
+                      ),
+                      const SizedBox(height: AppSizes.md),
+                      const SizedBox(height: AppSizes.lg),
+                    ],
+                  ),
+                ),
               ),
-              const SizedBox(height: AppSizes.md),
-              const AppLabelField('Country of residence'),
-              const SizedBox(height: AppSizes.xs),
-              AppSelectField<String>(
-                label: '',
-                title: 'Country of residence',
-                value: _selectedCountry,
-                items: const ['Kenya', 'Uganda', 'Tanzania'],
-                displayItem: (country) => country,
-                onChanged: (value) => setState(() => _selectedCountry = value),
-              ),
-              const SizedBox(height: AppSizes.md),
-              const AppLabelField('Full legal first and middle name(s)'),
-              const SizedBox(height: AppSizes.xs),
-              AppTextField(
-                label: '',
-                controller: _firstNameController,
-                keyboardType: TextInputType.text,
-              ),
-              const SizedBox(height: AppSizes.md),
-              const AppLabelField('Full legal last name(s)'),
-              const SizedBox(height: AppSizes.xs),
-              AppTextField(
-                label: '',
-                controller: _lastNameController,
-                keyboardType: TextInputType.text,
-              ),
-              const SizedBox(height: AppSizes.md),
-              const AppLabelField('Date of birth'),
-              const SizedBox(height: AppSizes.xs),
-              const DateOfBirthField(),
-              const SizedBox(height: AppSizes.md),
-              const AppLabelField('Phone number'),
-              const SizedBox(height: AppSizes.xs),
-              AppTextField(
-                label: '',
-                controller: _phoneController,
-                keyboardType: TextInputType.phone,
-              ),
-              const SizedBox(height: AppSizes.md),
-              const SizedBox(height: AppSizes.lg),
-              const Spacer(),
               PrimaryButton(
                 label: 'Done',
                 onPressed: () {

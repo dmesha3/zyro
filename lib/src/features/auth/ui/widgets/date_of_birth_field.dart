@@ -53,6 +53,26 @@ class _DateOfBirthFieldState extends State<DateOfBirthField> {
         ),
         const SizedBox(width: AppSizes.md),
         Expanded(
+          flex: 2,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const AppLabelField(
+                'Month',
+                color: AppColors.darkBackground,
+                fontWeight: FontWeight.w400,
+              ),
+              const SizedBox(height: AppSizes.xs),
+              AppTextField(
+                label: '',
+                controller: _yearController,
+                keyboardType: TextInputType.number,
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: AppSizes.md),
+        Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

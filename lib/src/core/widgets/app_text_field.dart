@@ -10,6 +10,7 @@ class AppTextField extends StatelessWidget {
     this.keyboardType,
     this.obscureText = false,
     this.prefixIcon,
+    this.prefix,
     this.suffixIcon,
     this.suffix,
     this.maxLines = 1,
@@ -22,6 +23,7 @@ class AppTextField extends StatelessWidget {
   final TextInputType? keyboardType;
   final bool obscureText;
   final IconData? prefixIcon;
+  final Widget? prefix;
   final IconData? suffixIcon;
   final Widget? suffix;
   final int maxLines;
@@ -64,12 +66,13 @@ class AppTextField extends StatelessWidget {
         labelStyle: const TextStyle(color: AppColors.black),
         floatingLabelStyle: const TextStyle(color: AppColors.black),
         hintStyle: const TextStyle(color: AppColors.black),
-        prefixIcon: prefixIcon == null
-            ? null
-            : Icon(
-                prefixIcon,
-                color: AppColors.black,
-              ),
+        prefixIcon: prefix ??
+            (prefixIcon == null
+                ? null
+                : Icon(
+                    prefixIcon,
+                    color: AppColors.black,
+                  )),
         suffixIcon: suffix ??
             (suffixIcon == null
                 ? null

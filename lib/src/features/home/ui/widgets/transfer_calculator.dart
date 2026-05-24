@@ -144,32 +144,46 @@ class _TransferCalculatorState extends State<TransferCalculator> {
           border: InputBorder.none,
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 14,
-            vertical: 16,
+            vertical:
+                18, // Adjusted slightly for better alignment with the icon
           ),
           hintText: '0.00',
           hintStyle: const TextStyle(color: AppColors.textSecondary),
-          suffix: GestureDetector(
+
+          // 1. Change 'suffix' to 'suffixIcon'
+          suffixIcon: GestureDetector(
             onTap: () => _pickCurrency(isFrom),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Image.asset(_flag(currency), width: 24, height: 24),
-                const SizedBox(width: AppSizes.xs),
-                Text(
-                  currency,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
+            child: Padding(
+              // 2. Add padding here to keep the icon away from the edges
+              padding: const EdgeInsets.only(right: 12),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Image.asset(_flag(currency), width: 24, height: 24),
+                  const SizedBox(width: AppSizes.xs),
+                  Text(
+                    currency,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textPrimary,
+                      fontSize: 14,
+                    ),
                   ),
-                ),
-                const SizedBox(width: 4),
-                const HugeIcon(
-                  icon: HugeIcons.strokeRoundedArrowDown01,
-                  size: 16,
-                  color: AppColors.textSecondary,
-                ),
-              ],
+                  const SizedBox(width: 4),
+                  const HugeIcon(
+                    icon: HugeIcons.strokeRoundedArrowDown01,
+                    size: 16,
+                    color: AppColors.textSecondary,
+                  ),
+                ],
+              ),
             ),
+          ),
+          // 3. This ensures the suffixIcon doesn't take more space than needed
+          suffixIconConstraints: const BoxConstraints(
+            minWidth: 0,
+            minHeight: 0,
           ),
         ),
       ),

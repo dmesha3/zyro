@@ -202,7 +202,7 @@ class DashboardScreen extends ConsumerWidget {
               const SizedBox(height: AppSizes.xl),
               const SectionHeader(title: 'Transfer calculator'),
               const SizedBox(height: AppSizes.xs),
-              TransferCalculator(),
+              const TransferCalculator(),
             ],
           ),
         ),

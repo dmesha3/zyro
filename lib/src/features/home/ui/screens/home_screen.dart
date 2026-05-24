@@ -14,8 +14,8 @@ import 'package:zyro/src/features/home/ui/widgets/section_header.dart';
 import 'package:zyro/src/features/home/ui/widgets/transaction_tile.dart';
 import 'package:zyro/src/features/home/ui/widgets/transfer_calculator.dart';
 
-class DashboardScreen extends ConsumerWidget {
-  const DashboardScreen({super.key});
+class HomeScreen extends ConsumerWidget {
+  const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

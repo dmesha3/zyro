@@ -10,7 +10,7 @@ import 'package:zyro/src/features/auth/ui/screens/pin_setup_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/register_email_phone_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/splash_screen.dart';
 import 'package:zyro/src/features/cards/ui/screens/card_screen.dart';
-import 'package:zyro/src/features/home/ui/screens/dashboard_screen.dart';
+import 'package:zyro/src/features/home/ui/screens/home_screen.dart';
 import 'package:zyro/src/features/legal/ui/screens/terms_of_use_screen.dart';
 import 'package:zyro/src/features/main/ui/screens/main_screen.dart';
 import 'package:zyro/src/features/onboarding/ui/screens/onboarding_screen.dart';
@@ -83,7 +83,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.home,
-        builder: (context, state) => const DashboardScreen(),
+        builder: (context, state) => const HomeScreen()
       ),
       GoRoute(
         path: AppRoutes.wallet,

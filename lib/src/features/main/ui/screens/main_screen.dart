@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:zyro/src/features/cards/ui/screens/card_screen.dart';
-import 'package:zyro/src/features/home/ui/screens/dashboard_screen.dart';
+import 'package:zyro/src/features/home/ui/screens/home_screen.dart';
 import 'package:zyro/src/features/main/ui/widgets/app_bottom_navigation.dart';
 import 'package:zyro/src/features/payments/ui/screens/single_payment_screen.dart';
 import 'package:zyro/src/features/transfers/ui/screens/transfer_screen.dart';
@@ -16,7 +16,7 @@ class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
 
   final _screens = const [
-    DashboardScreen(),
+    HomeScreen(),
     CardScreen(),
     TransferScreen(),
     SinglePaymentScreen(),

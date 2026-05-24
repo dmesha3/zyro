@@ -1,3 +1,4 @@
+import 'package:custom_refresh_indicator/custom_refresh_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -95,144 +96,179 @@ class DashboardScreen extends ConsumerWidget {
                 ),
               ),
               Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSizes.screenPadding,
-                    0,
-                    AppSizes.screenPadding,
-                    AppSizes.screenPadding,
-                  ),
-                  children: [
-                    const SizedBox(height: AppSizes.md),
-                    Row(
+                child: CustomRefreshIndicator(
+                  onRefresh: () async {
+                    ref.refresh(dashboardControllerProvider.future);
+                  },
+                  builder: (context, child, controller) {
+                    return Stack(
                       children: [
-                        Text(
-                          "Welcome to Zyro",
-                          style: Theme.of(context)
-                              .textTheme
-                              .headlineMedium
-                              ?.copyWith(fontWeight: FontWeight.w600),
-                        ),
-                        const SizedBox(width: AppSizes.md),
-                        SizedBox(
-                          width: 36,
-                          height: 36,
-                          child: Container(
-                            decoration: const BoxDecoration(
-                              color: AppColors.gray,
-                              shape: BoxShape.circle,
-                            ),
-                            child: IconButton(
-                              onPressed: () {},
-                              padding: EdgeInsets.zero,
-                              icon: const HugeIcon(
-                                icon: HugeIcons.strokeRoundedAnalytics03,
-                                size: 18,
+                        if (!controller.isIdle)
+                          Positioned(
+                            top: 35.0 * controller.value,
+                            left: 0,
+                            right: 0,
+                            child: Center(
+                              child: Opacity(
+                                opacity: controller.value.clamp(0.0, 1.0),
+                                child: Transform.rotate(
+                                  angle: controller.value *
+                                      6.28, // Rotates 360 deg
+                                  child: const HugeIcon(
+                                    icon: HugeIcons.strokeRoundedLoading03,
+                                    color: AppColors.textPrimary,
+                                    size: 30,
+                                  ),
+                                ),
                               ),
                             ),
                           ),
+                        Transform.translate(
+                          offset: Offset(0, 80.0 * controller.value),
+                          child: child,
                         ),
                       ],
+                    );
+                  },
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSizes.screenPadding,
+                      0,
+                      AppSizes.screenPadding,
+                      AppSizes.screenPadding,
                     ),
-                    const SizedBox(height: AppSizes.md),
-                    Row(
-                      children: [
-                        ElevatedButton(
-                          onPressed: () => context.go(AppRoutes.transfer),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primary,
-                            foregroundColor: AppColors.black,
-                            elevation: 0,
-                            shape: const StadiumBorder(),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: AppSizes.md,
-                              vertical: 0,
-                            ),
-                          ),
-                          child: Text(
-                            'Send',
+                    children: [
+                      const SizedBox(height: AppSizes.md),
+                      Row(
+                        children: [
+                          Text(
+                            "Welcome to Zyro",
                             style: Theme.of(context)
                                 .textTheme
-                                .bodyMedium
-                                ?.copyWith(
-                                  color: AppColors.black,
-                                  fontWeight: FontWeight.w500,
-                                ),
+                                .headlineMedium
+                                ?.copyWith(fontWeight: FontWeight.w600),
                           ),
-                        ),
-                        const SizedBox(width: AppSizes.md),
-                        ElevatedButton(
-                          onPressed: () {},
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.gray,
-                            foregroundColor: AppColors.black,
-                            elevation: 0,
-                            shape: const StadiumBorder(),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: AppSizes.md,
-                              vertical: 0,
+                          const SizedBox(width: AppSizes.md),
+                          SizedBox(
+                            width: 36,
+                            height: 36,
+                            child: Container(
+                              decoration: const BoxDecoration(
+                                color: AppColors.gray,
+                                shape: BoxShape.circle,
+                              ),
+                              child: IconButton(
+                                onPressed: () {},
+                                padding: EdgeInsets.zero,
+                                icon: const HugeIcon(
+                                  icon: HugeIcons.strokeRoundedAnalytics03,
+                                  size: 18,
+                                ),
+                              ),
                             ),
                           ),
-                          child: Text(
-                            'Add Money',
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(
-                                  color: AppColors.black,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                          ),
-                        ),
-                        const SizedBox(width: AppSizes.md),
-                        ElevatedButton(
-                          onPressed: () => context.go(AppRoutes.payment),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.gray,
-                            foregroundColor: AppColors.black,
-                            elevation: 0,
-                            shape: const StadiumBorder(),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: AppSizes.md,
-                              vertical: 0,
-                            ),
-                          ),
-                          child: Text(
-                            'Request',
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(
-                                  color: AppColors.black,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: AppSizes.md),
-                    const BankAccountCard(),
-                    const SizedBox(height: AppSizes.md),
-                    SectionHeader(
-                      title: 'Transactions',
-                      actionLabel: 'See all',
-                      onAction: () => context.go(AppRoutes.transactions),
-                    ),
-                    Column(
-                      children: [
-                        for (final transaction
-                            in data.transactions.take(3)) ...[
-                          TransactionTile(transaction: transaction),
-                          if (transaction != data.transactions.take(3).last)
-                            const SizedBox(height: AppSizes.md),
                         ],
-                      ],
-                    ),
-                    const SizedBox(height: AppSizes.xl),
-                    const SectionHeader(title: 'Transfer calculator'),
-                    const SizedBox(height: AppSizes.xs),
-                    const TransferCalculator(),
-                  ],
+                      ),
+                      const SizedBox(height: AppSizes.md),
+                      Row(
+                        children: [
+                          ElevatedButton(
+                            onPressed: () => context.go(AppRoutes.transfer),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.primary,
+                              foregroundColor: AppColors.black,
+                              elevation: 0,
+                              shape: const StadiumBorder(),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: AppSizes.md,
+                                vertical: 0,
+                              ),
+                            ),
+                            child: Text(
+                              'Send',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    color: AppColors.black,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                            ),
+                          ),
+                          const SizedBox(width: AppSizes.md),
+                          ElevatedButton(
+                            onPressed: () {},
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.gray,
+                              foregroundColor: AppColors.black,
+                              elevation: 0,
+                              shape: const StadiumBorder(),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: AppSizes.md,
+                                vertical: 0,
+                              ),
+                            ),
+                            child: Text(
+                              'Add Money',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    color: AppColors.black,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                            ),
+                          ),
+                          const SizedBox(width: AppSizes.md),
+                          ElevatedButton(
+                            onPressed: () => context.go(AppRoutes.payment),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.gray,
+                              foregroundColor: AppColors.black,
+                              elevation: 0,
+                              shape: const StadiumBorder(),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: AppSizes.md,
+                                vertical: 0,
+                              ),
+                            ),
+                            child: Text(
+                              'Request',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    color: AppColors.black,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: AppSizes.md),
+                      const BankAccountCard(),
+                      const SizedBox(height: AppSizes.md),
+                      SectionHeader(
+                        title: 'Transactions',
+                        actionLabel: 'See all',
+                        onAction: () => context.go(AppRoutes.transactions),
+                      ),
+                      Column(
+                        children: [
+                          for (final transaction
+                              in data.transactions.take(3)) ...[
+                            TransactionTile(transaction: transaction),
+                            if (transaction != data.transactions.take(3).last)
+                              const SizedBox(height: AppSizes.md),
+                          ],
+                        ],
+                      ),
+                      const SizedBox(height: AppSizes.xl),
+                      const SectionHeader(title: 'Transfer calculator'),
+                      const SizedBox(height: AppSizes.xs),
+                      const TransferCalculator(),
+                    ],
+                  ),
                 ),
               ),
             ],

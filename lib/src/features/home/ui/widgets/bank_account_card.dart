@@ -78,7 +78,7 @@ Widget _buildAccountCard(
               children: [
                 const HugeIcon(icon: HugeIcons.strokeRoundedBank, size: 16),
                 const SizedBox(width: AppSizes.sm),
-                Text("•• ${account.bankAccount}",
+                Text("· · ${account.bankAccount}",
                     style: Theme.of(context).textTheme.bodyMedium),
               ],
             ),

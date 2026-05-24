@@ -11,6 +11,7 @@ import 'package:zyro/src/features/home/ui/widgets/app_bottom_navigation.dart';
 import 'package:zyro/src/features/home/ui/widgets/bank_account_card.dart';
 import 'package:zyro/src/features/home/ui/widgets/section_header.dart';
 import 'package:zyro/src/features/home/ui/widgets/transaction_tile.dart';
+import 'package:zyro/src/features/home/ui/widgets/transfer_calculator.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -199,7 +200,9 @@ class DashboardScreen extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: AppSizes.xl),
-              const SectionHeader(title: 'Quick transfer'),
+              const SectionHeader(title: 'Transfer calculator'),
+              const SizedBox(height: AppSizes.xs),
+              TransferCalculator(),
             ],
           ),
         ),

@@ -25,8 +25,8 @@ class AppBottomNavigation extends StatelessWidget {
       decoration: const BoxDecoration(
         border: Border(
           top: BorderSide(
-            color: AppColors.gray,
-            width: 1,
+            color: AppColors.bgGray200,
+            width: 0.8,
           ),
         ),
       ),

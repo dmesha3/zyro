@@ -13,6 +13,7 @@ class AppRoutes {
   static const setupPin = '/setup-pin';
   static const pinLogin = '/pin-login';
   static const home = '/home';
+  static const main = '/main';
   static const wallet = '/wallet';
   static const cards = '/cards';
   static const transfer = '/transfer';

@@ -1,21 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
-import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 
 class AppBottomNavigation extends StatelessWidget {
-  const AppBottomNavigation({required this.currentIndex, super.key});
+  const AppBottomNavigation({
+    required this.currentIndex,
+    required this.onTap,
+    super.key,
+  });
 
   final int currentIndex;
-
-  static const _routes = [
-    AppRoutes.home,
-    AppRoutes.cards,
-    AppRoutes.transfer,
-    AppRoutes.payment,
-  ];
+  final ValueChanged<int> onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -33,20 +29,25 @@ class AppBottomNavigation extends StatelessWidget {
       ),
       child: NavigationBarTheme(
         data: NavigationBarThemeData(
+          indicatorColor: Colors.transparent,
+          overlayColor: WidgetStateProperty.all(Colors.transparent),
           labelTextStyle: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.selected)) {
-              return const TextStyle(color: AppColors.black);
+              return const TextStyle(
+                color: AppColors.black,
+              );
             }
-            return const TextStyle(color: AppColors.bgGray400);
+            return const TextStyle(
+              color: AppColors.bgGray400,
+            );
           }),
         ),
         child: NavigationBar(
           selectedIndex: currentIndex,
-          indicatorColor: Colors.transparent,
           backgroundColor: AppColors.background,
           height: AppSizes.radius6xl,
           elevation: 0,
-          onDestinationSelected: (index) => context.go(_routes[index]),
+          onDestinationSelected: onTap,
           destinations: [
             NavigationDestination(
               icon: HugeIcon(

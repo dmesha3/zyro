@@ -8,7 +8,7 @@ import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/loading_view.dart';
 import 'package:zyro/src/features/home/ui/controllers/dashboard_controller.dart';
-import 'package:zyro/src/features/home/ui/widgets/app_bottom_navigation.dart';
+
 import 'package:zyro/src/features/home/ui/widgets/bank_account_card.dart';
 import 'package:zyro/src/features/home/ui/widgets/section_header.dart';
 import 'package:zyro/src/features/home/ui/widgets/transaction_tile.dart';
@@ -275,7 +275,6 @@ class DashboardScreen extends ConsumerWidget {
           ),
         ),
       ),
-      bottomNavigationBar: const AppBottomNavigation(currentIndex: 0),
     );
   }
 }

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/app_card.dart';
-import 'package:zyro/src/features/home/ui/widgets/app_bottom_navigation.dart';
+
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -64,7 +64,8 @@ class ProfileScreen extends StatelessWidget {
               icon: Icons.help_outline_rounded, title: 'Help center'),
         ],
       ),
-      bottomNavigationBar: const AppBottomNavigation(currentIndex: 4),
+
+
     );
   }
 }

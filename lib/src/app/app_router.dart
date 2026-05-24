@@ -9,8 +9,10 @@ import 'package:zyro/src/features/auth/ui/screens/pin_login_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/pin_setup_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/register_email_phone_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/splash_screen.dart';
+import 'package:zyro/src/features/cards/ui/screens/card_screen.dart';
 import 'package:zyro/src/features/home/ui/screens/dashboard_screen.dart';
 import 'package:zyro/src/features/legal/ui/screens/terms_of_use_screen.dart';
+import 'package:zyro/src/features/main/ui/screens/main_screen.dart';
 import 'package:zyro/src/features/onboarding/ui/screens/onboarding_screen.dart';
 import 'package:zyro/src/features/payments/ui/screens/single_payment_screen.dart';
 import 'package:zyro/src/features/profile/ui/screens/profile_screen.dart';
@@ -21,27 +23,32 @@ import 'package:zyro/src/features/wallet/ui/screens/wallet_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: AppRoutes.home,
+    initialLocation: AppRoutes.main,
     routes: [
       GoRoute(
-          path: AppRoutes.splash,
-          builder: (context, state) => const SplashScreen()),
+        path: AppRoutes.splash,
+        builder: (context, state) => const SplashScreen(),
+      ),
       GoRoute(
         path: AppRoutes.onboarding,
         builder: (context, state) => const OnboardingScreen(),
       ),
       GoRoute(
-          path: AppRoutes.register,
-          builder: (context, state) => const RegisterEmailPhoneScreen()),
+        path: AppRoutes.register,
+        builder: (context, state) => const RegisterEmailPhoneScreen(),
+      ),
       GoRoute(
-          path: AppRoutes.phone,
-          builder: (context, state) => const PhoneNumberScreen()),
+        path: AppRoutes.phone,
+        builder: (context, state) => const PhoneNumberScreen(),
+      ),
       GoRoute(
-          path: AppRoutes.terms,
-          builder: (context, state) => const TermsOfUseScreen()),
+        path: AppRoutes.terms,
+        builder: (context, state) => const TermsOfUseScreen(),
+      ),
       GoRoute(
-          path: AppRoutes.privacy,
-          builder: (context, state) => const PrivacyPolicyScreen()),
+        path: AppRoutes.privacy,
+        builder: (context, state) => const PrivacyPolicyScreen(),
+      ),
       GoRoute(
         path: AppRoutes.otp,
         builder: (context, state) {
@@ -55,41 +62,57 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         },
       ),
       GoRoute(
-          path: AppRoutes.createPassword,
-          builder: (context, state) => const CreatePasswordScreen()),
+        path: AppRoutes.createPassword,
+        builder: (context, state) => const CreatePasswordScreen(),
+      ),
       GoRoute(
-          path: AppRoutes.personalInfoRegistration,
-          builder: (context, state) => const PersonalInfoRegistration()),
+        path: AppRoutes.personalInfoRegistration,
+        builder: (context, state) => const PersonalInfoRegistration(),
+      ),
       GoRoute(
-          path: AppRoutes.setupPin,
-          builder: (context, state) => const PinSetupScreen()),
+        path: AppRoutes.setupPin,
+        builder: (context, state) => const PinSetupScreen(),
+      ),
       GoRoute(
-          path: AppRoutes.pinLogin,
-          builder: (context, state) => const PinLoginScreen()),
+        path: AppRoutes.pinLogin,
+        builder: (context, state) => const PinLoginScreen(),
+      ),
       GoRoute(
-          path: AppRoutes.home,
-          builder: (context, state) => const DashboardScreen()),
+        path: AppRoutes.main,
+        builder: (context, state) => const MainScreen(),
+      ),
       GoRoute(
-          path: AppRoutes.wallet,
-          builder: (context, state) => const WalletScreen()),
+        path: AppRoutes.home,
+        builder: (context, state) => const DashboardScreen(),
+      ),
       GoRoute(
-          path: AppRoutes.cards,
-          builder: (context, state) => const WalletScreen()),
+        path: AppRoutes.wallet,
+        builder: (context, state) => const WalletScreen(),
+      ),
       GoRoute(
-          path: AppRoutes.transfer,
-          builder: (context, state) => const TransferScreen()),
+        path: AppRoutes.cards,
+        builder: (context, state) => const CardScreen(),
+      ),
       GoRoute(
-          path: AppRoutes.payment,
-          builder: (context, state) => const SinglePaymentScreen()),
+        path: AppRoutes.transfer,
+        builder: (context, state) => const TransferScreen(),
+      ),
       GoRoute(
-          path: AppRoutes.statistics,
-          builder: (context, state) => const StatisticsScreen()),
+        path: AppRoutes.payment,
+        builder: (context, state) => const SinglePaymentScreen(),
+      ),
       GoRoute(
-          path: AppRoutes.transactions,
-          builder: (context, state) => const TransactionsScreen()),
+        path: AppRoutes.statistics,
+        builder: (context, state) => const StatisticsScreen(),
+      ),
       GoRoute(
-          path: AppRoutes.profile,
-          builder: (context, state) => const ProfileScreen()),
+        path: AppRoutes.transactions,
+        builder: (context, state) => const TransactionsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.profile,
+        builder: (context, state) => const ProfileScreen(),
+      ),
     ],
   );
 });

@@ -124,7 +124,7 @@ class _PersonalInfoRegistrationState extends State<PersonalInfoRegistration> {
                           message:
                               "Use this password next time you need to unlock this app",
                           onConfirm: () {
-                            context.push(AppRoutes.home);
+                            context.push(AppRoutes.main);
                           }),
                     ),
                   );

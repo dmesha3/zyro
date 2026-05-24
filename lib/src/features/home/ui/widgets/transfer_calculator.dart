@@ -5,6 +5,8 @@ import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/primary_button.dart';
 
+// TODO: Opening modal
+
 class TransferCalculator extends StatefulWidget {
   const TransferCalculator({super.key});
 

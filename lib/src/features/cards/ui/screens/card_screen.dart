@@ -6,8 +6,6 @@ import 'package:zyro/src/core/widgets/loading_view.dart';
 import 'package:zyro/src/core/widgets/primary_button.dart';
 import 'package:zyro/src/features/home/ui/controllers/dashboard_controller.dart';
 
-
-
 class CardScreen extends ConsumerWidget {
   const CardScreen({super.key});
 

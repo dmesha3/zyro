@@ -82,9 +82,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const MainScreen(),
       ),
       GoRoute(
-        path: AppRoutes.home,
-        builder: (context, state) => const HomeScreen()
-      ),
+          path: AppRoutes.home,
+          builder: (context, state) => const HomeScreen()),
       GoRoute(
         path: AppRoutes.wallet,
         builder: (context, state) => const WalletScreen(),

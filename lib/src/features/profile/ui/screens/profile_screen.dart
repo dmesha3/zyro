@@ -4,7 +4,6 @@ import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/app_card.dart';
 
-
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -64,8 +63,6 @@ class ProfileScreen extends StatelessWidget {
               icon: Icons.help_outline_rounded, title: 'Help center'),
         ],
       ),
-
-
     );
   }
 }

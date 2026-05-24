@@ -46,8 +46,6 @@ class WalletScreen extends ConsumerWidget {
           ],
         ),
       ),
-
-
     );
   }
 }

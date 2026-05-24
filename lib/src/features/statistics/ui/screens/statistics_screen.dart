@@ -69,8 +69,6 @@ class StatisticsScreen extends ConsumerWidget {
           ],
         ),
       ),
-
-
     );
   }
 }

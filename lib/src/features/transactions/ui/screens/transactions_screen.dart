@@ -26,8 +26,6 @@ class TransactionsScreen extends ConsumerWidget {
           ),
         ),
       ),
-
-
     );
   }
 }

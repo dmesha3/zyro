@@ -9,8 +9,6 @@ import 'package:zyro/src/core/widgets/app_card.dart';
 import 'package:zyro/src/core/widgets/loading_view.dart';
 import 'package:zyro/src/features/home/ui/controllers/dashboard_controller.dart';
 import 'package:zyro/src/features/home/ui/widgets/app_bottom_navigation.dart';
-import 'package:zyro/src/features/home/ui/widgets/balance_card.dart';
-import 'package:zyro/src/features/home/ui/widgets/quick_action_button.dart';
 import 'package:zyro/src/features/home/ui/widgets/section_header.dart';
 import 'package:zyro/src/features/home/ui/widgets/transaction_tile.dart';
 import 'package:zyro/src/features/statistics/ui/widgets/statistics_card.dart';
@@ -52,11 +50,24 @@ class DashboardScreen extends ConsumerWidget {
                           foregroundColor: AppColors.black,
                           elevation: 0,
                           shape: const StadiumBorder(),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSizes.md,
+                            vertical: 0,
+                          ),
                         ),
-                        child: const Text("Earn SGD 100"),
+                        child: Text(
+                          "Earn SGD 100",
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    color: AppColors.black,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                        ),
                       ),
                       const SizedBox(width: AppSizes.sm),
                       Container(
+                        width: 36,
+                        height: 36,
                         decoration: const BoxDecoration(
                           color: AppColors.gray,
                           shape: BoxShape.circle,
@@ -74,34 +85,100 @@ class DashboardScreen extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: AppSizes.xl),
-              BalanceCard(
-                balance: data.totalBalance,
-                income: data.monthlyIncome,
-                expense: data.monthlyExpense,
-              ),
-              const SizedBox(height: AppSizes.xl),
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  QuickActionButton(
-                    icon: Icons.swap_horiz_rounded,
-                    label: 'Transfer',
-                    onTap: () => context.go(AppRoutes.transfer),
+                  Text(
+                    "Welcome to Zyro",
+                    style: Theme.of(context)
+                        .textTheme
+                        .headlineMedium
+                        ?.copyWith(fontWeight: FontWeight.w600),
                   ),
-                  QuickActionButton(
-                    icon: Icons.add_card_rounded,
-                    label: 'Top up',
-                    onTap: () {},
+                  const SizedBox(width: AppSizes.md),
+                  SizedBox(
+                    width: 36,
+                    height: 36,
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        color: AppColors.gray,
+                        shape: BoxShape.circle,
+                      ),
+                      child: IconButton(
+                        onPressed: () {},
+                        padding: EdgeInsets.zero,
+                        icon: const HugeIcon(
+                          icon: HugeIcons.strokeRoundedAnalytics03,
+                          size: 18,
+                        ),
+                      ),
+                    ),
                   ),
-                  QuickActionButton(
-                    icon: Icons.receipt_long_rounded,
-                    label: 'Pay bills',
-                    onTap: () => context.go(AppRoutes.payment),
+                ],
+              ),
+              const SizedBox(height: AppSizes.md),
+              Row(
+                children: [
+                  ElevatedButton(
+                    onPressed: () => context.go(AppRoutes.transfer),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                      foregroundColor: AppColors.black,
+                      elevation: 0,
+                      shape: const StadiumBorder(),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSizes.md,
+                        vertical: 0,
+                      ),
+                    ),
+                    child: Text(
+                      'Send',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: AppColors.black,
+                            fontWeight: FontWeight.w500,
+                          ),
+                    ),
                   ),
-                  QuickActionButton(
-                    icon: Icons.call_received_rounded,
-                    label: 'Request',
-                    onTap: () {},
+                  const SizedBox(width: AppSizes.md),
+                  ElevatedButton(
+                    onPressed: () {},
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.gray,
+                      foregroundColor: AppColors.black,
+                      elevation: 0,
+                      shape: const StadiumBorder(),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSizes.md,
+                        vertical: 0,
+                      ),
+                    ),
+                    child: Text(
+                      'Add Money',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: AppColors.black,
+                            fontWeight: FontWeight.w500,
+                          ),
+                    ),
+                  ),
+                  const SizedBox(width: AppSizes.md),
+                  ElevatedButton(
+                    onPressed: () => context.go(AppRoutes.payment),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.gray,
+                      foregroundColor: AppColors.black,
+                      elevation: 0,
+                      shape: const StadiumBorder(),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSizes.md,
+                        vertical: 0,
+                      ),
+                    ),
+                    child: Text(
+                      'Request',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: AppColors.black,
+                            fontWeight: FontWeight.w500,
+                          ),
+                    ),
                   ),
                 ],
               ),

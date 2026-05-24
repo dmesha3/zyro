@@ -175,4 +175,3 @@ class AppSelectField<T> extends StatelessWidget {
     );
   }
 }
-

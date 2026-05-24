@@ -4,7 +4,6 @@ import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/loading_view.dart';
 import 'package:zyro/src/features/home/ui/controllers/dashboard_controller.dart';
 import 'package:zyro/src/features/home/ui/widgets/app_bottom_navigation.dart';
-import 'package:zyro/src/features/home/ui/widgets/quick_action_button.dart';
 import 'package:zyro/src/features/home/ui/widgets/section_header.dart';
 import 'package:zyro/src/features/home/ui/widgets/transaction_tile.dart';
 import 'package:zyro/src/features/wallet/ui/widgets/wallet_card.dart';
@@ -37,23 +36,6 @@ class WalletScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: AppSizes.xl),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                QuickActionButton(
-                    icon: Icons.swap_horiz_rounded,
-                    label: 'Transfer',
-                    onTap: () {}),
-                QuickActionButton(
-                    icon: Icons.add_rounded, label: 'Topup', onTap: () {}),
-                QuickActionButton(
-                    icon: Icons.lock_rounded, label: 'Freeze', onTap: () {}),
-                QuickActionButton(
-                    icon: Icons.settings_rounded,
-                    label: 'Setting',
-                    onTap: () {}),
-              ],
-            ),
             const SizedBox(height: AppSizes.xl),
             const SectionHeader(title: 'Today transactions'),
             for (final transaction in data.transactions)

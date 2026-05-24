@@ -27,9 +27,12 @@ class DashboardScreen extends ConsumerWidget {
           data: (data) => Column(
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: AppSizes.screenPadding,
-                    vertical: AppSizes.radiusMd),
+                padding: const EdgeInsets.fromLTRB(
+                  AppSizes.screenPadding,
+                  AppSizes.lg,
+                  AppSizes.screenPadding,
+                  AppSizes.sm,
+                ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -100,6 +103,7 @@ class DashboardScreen extends ConsumerWidget {
                     AppSizes.screenPadding,
                   ),
                   children: [
+                    const SizedBox(height: AppSizes.md),
                     Row(
                       children: [
                         Text(

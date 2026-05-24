@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
+import 'package:zyro/src/core/constants/app_sizes.dart';
 
 class AppBottomNavigation extends StatelessWidget {
   const AppBottomNavigation({required this.currentIndex, super.key});
@@ -43,6 +44,7 @@ class AppBottomNavigation extends StatelessWidget {
           selectedIndex: currentIndex,
           indicatorColor: Colors.transparent,
           backgroundColor: AppColors.background,
+          height: AppSizes.radius6xl,
           elevation: 0,
           onDestinationSelected: (index) => context.go(_routes[index]),
           destinations: [

@@ -15,21 +15,20 @@ class OrderYourCardInfo extends StatelessWidget {
           title: "A safer way to pay online",
           description:
               "Replace or delete your card details instantly if you're worried about a transaction",
-          showTrailingIcon: true,
-        ),
-        _InfoRow(
-          icon: HugeIcons.strokeRoundedShield01,
-          title: "A safer way to pay online",
-          description:
-              "Replace or delete your card details instantly if you're worried about a transaction",
           showTrailingIcon: false,
         ),
         _InfoRow(
-          icon: HugeIcons.strokeRoundedShield01,
+          icon: HugeIcons.strokeRoundedInternet,
           title: "A safer way to pay online",
           description:
               "Replace or delete your card details instantly if you're worried about a transaction",
           showTrailingIcon: true,
+        ),
+        _InfoRow(
+          icon: HugeIcons.strokeRoundedWifi02,
+          title: "Pay with Apple Pay",
+          description: "Add the card to Apple Wallet and spend instantly.",
+          showTrailingIcon: false,
         ),
       ],
     );
@@ -54,11 +53,15 @@ class _InfoRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSizes.sm),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          HugeIcon(
-            icon: icon,
-            color: AppColors.black,
-            size: 20,
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: HugeIcon(
+              icon: icon,
+              color: AppColors.black,
+              size: 20,
+            ),
           ),
           const SizedBox(width: AppSizes.md),
           Expanded(
@@ -67,7 +70,10 @@ class _InfoRow extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: Theme.of(context).textTheme.titleSmall,
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w500),
                 ),
                 const SizedBox(height: AppSizes.xs),
                 Text(
@@ -79,10 +85,13 @@ class _InfoRow extends StatelessWidget {
           ),
           if (showTrailingIcon) ...[
             const SizedBox(width: AppSizes.md),
-            const HugeIcon(
-              icon: HugeIcons.strokeRoundedHelpCircle,
-              color: AppColors.black,
-              size: 20,
+            const Padding(
+              padding: EdgeInsets.only(top: 6.0),
+              child: HugeIcon(
+                icon: HugeIcons.strokeRoundedHelpCircle,
+                color: AppColors.black,
+                size: 20,
+              ),
             ),
           ],
         ],

@@ -1,12 +1,37 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
 import 'package:zyro/src/core/widgets/primary_button.dart';
 import 'package:zyro/src/features/cards/ui/widgets/order_your_card_info.dart';
 
-class OrderYourCard extends StatelessWidget {
+class OrderYourCard extends StatefulWidget {
   const OrderYourCard({super.key});
+
+  @override
+  State<OrderYourCard> createState() => _OrderYourCardState();
+}
+
+class _OrderYourCardState extends State<OrderYourCard> {
+  late final TapGestureRecognizer _termsRecognizer;
+  late final TapGestureRecognizer _privacyRecognizer;
+
+  @override
+  void initState() {
+    super.initState();
+    _termsRecognizer = TapGestureRecognizer()..onTap = _openTermsOfUse;
+    _privacyRecognizer = TapGestureRecognizer()..onTap = _openPrivacyPolicy;
+  }
+
+  @override
+  void dispose() {
+    _termsRecognizer.dispose();
+    _privacyRecognizer.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -22,13 +47,6 @@ class OrderYourCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'Choose your debit card',
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                ),
-                const SizedBox(height: AppSizes.lg),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
@@ -60,8 +78,55 @@ class OrderYourCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: AppSizes.lg),
-                OrderYourCardInfo()
+                const SizedBox(height: AppSizes.xxl),
+                const OrderYourCardInfo(),
+                const SizedBox(height: AppSizes.md),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Center(
+                    child: Text.rich(
+                      TextSpan(
+                        style: Theme.of(context).textTheme.bodyMedium,
+                        children: [
+                          const TextSpan(
+                            text: 'By ordering your card, you accept our ',
+                          ),
+                          TextSpan(
+                            text: 'Terms of Use ',
+                            recognizer: _termsRecognizer,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  color: AppColors.black,
+                                  decoration: TextDecoration.underline,
+                                  decorationColor: AppColors.black,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                          ),
+                          const TextSpan(text: ' and '),
+                          TextSpan(
+                            text: 'Privacy Policy.',
+                            recognizer: _privacyRecognizer,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  color: AppColors.black,
+                                  decoration: TextDecoration.underline,
+                                  decorationColor: AppColors.black,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                          ),
+                          const TextSpan(
+                            text: ' The card is issued by Zyro.',
+                          ),
+                        ],
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
@@ -92,5 +157,13 @@ class OrderYourCard extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  void _openTermsOfUse() {
+    context.push(AppRoutes.terms);
+  }
+
+  void _openPrivacyPolicy() {
+    context.push(AppRoutes.privacy);
   }
 }

@@ -44,7 +44,7 @@ class YourCardWidget extends StatelessWidget {
                 Text(
                   description,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppColors.bgGray500,
+                        color: AppColors.textSecondary,
                       ),
                 ),
                 const SizedBox(height: AppSizes.lg),

@@ -14,14 +14,14 @@ class OrderYourCardInfo extends StatelessWidget {
           icon: HugeIcons.strokeRoundedShield01,
           title: "A safer way to pay online",
           description:
-              "Replace or delete your card details instantly if you're worried about a transaction",
+              "Replace or delete your card details instantly if you're worried about a transaction.",
           showTrailingIcon: false,
         ),
         _InfoRow(
           icon: HugeIcons.strokeRoundedInternet,
-          title: "A safer way to pay online",
+          title: "Spend easily, everywhere you go",
           description:
-              "Replace or delete your card details instantly if you're worried about a transaction",
+              "And if you don't have the right currency, we'll do the conversion for you.",
           showTrailingIcon: true,
         ),
         _InfoRow(

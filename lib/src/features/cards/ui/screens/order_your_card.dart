@@ -151,7 +151,12 @@ class _OrderYourCardState extends State<OrderYourCard> {
               Text("Get it instantly",
                   style: Theme.of(context).textTheme.bodyMedium),
               const SizedBox(height: AppSizes.md),
-              PrimaryButton(label: "Order your digital card", onPressed: () {}),
+              PrimaryButton(
+                label: "Order your digital card",
+                onPressed: () {
+                  context.push(AppRoutes.customizeYourCard);
+                },
+              ),
             ],
           ),
         ),

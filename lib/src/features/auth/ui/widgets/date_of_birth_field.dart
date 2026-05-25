@@ -237,21 +237,21 @@ class _DateOfBirthFieldState extends State<DateOfBirthField> {
               GestureDetector(
                 onTap: () => _showMonthPicker(context),
                 child: InputDecorator(
-                  decoration: InputDecoration(
+                  decoration: const InputDecoration(
                     labelText: '',
                     isDense: true,
-                    contentPadding: const EdgeInsets.symmetric(
+                    contentPadding: EdgeInsets.symmetric(
                       horizontal: 14,
                       vertical: 12,
                     ),
-                    labelStyle: const TextStyle(color: AppColors.black),
-                    floatingLabelStyle: const TextStyle(color: AppColors.black),
+                    labelStyle: TextStyle(color: AppColors.black),
+                    floatingLabelStyle: TextStyle(color: AppColors.black),
                     filled: false,
                     enabledBorder: inactiveBorder,
                     disabledBorder: inactiveBorder,
                     border: inactiveBorder,
                     focusedBorder: activeBorder,
-                    suffixIcon: const Icon(
+                    suffixIcon: Icon(
                       Icons.keyboard_arrow_down,
                       color: AppColors.black,
                     ),

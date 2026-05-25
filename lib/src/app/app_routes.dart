@@ -23,6 +23,7 @@ class AppRoutes {
   // cards
   static const cards = '/cards';
   static const chooseYourCard = '/cards/choose-your-card';
+  static const orderYourCard = '/cards/order-your-card';
 
   static const transfer = '/transfer';
   static const payment = '/payment';

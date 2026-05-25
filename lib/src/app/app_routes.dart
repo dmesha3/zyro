@@ -2,6 +2,8 @@ class AppRoutes {
   const AppRoutes._();
 
   static const splash = '/';
+
+  // auth
   static const onboarding = '/onboarding';
   static const register = '/register';
   static const phone = '/phone';
@@ -12,10 +14,16 @@ class AppRoutes {
   static const personalInfoRegistration = '/personal-info-registration';
   static const setupPin = '/setup-pin';
   static const pinLogin = '/pin-login';
+
+  // home
   static const home = '/home';
   static const main = '/main';
   static const wallet = '/wallet';
+
+  // cards
   static const cards = '/cards';
+  static const chooseYourCard = '/cards/choose-your-card';
+
   static const transfer = '/transfer';
   static const payment = '/payment';
   static const statistics = '/statistics';

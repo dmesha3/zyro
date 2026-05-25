@@ -41,6 +41,7 @@ flutter:
     - assets/images/
     - assets/images/types/
     - assets/images/flags/
+    - assets/images/visa/
 
   fonts:
     - family: Outfit

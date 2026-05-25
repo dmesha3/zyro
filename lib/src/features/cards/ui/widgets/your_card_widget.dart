@@ -27,6 +27,16 @@ class YourCardWidget extends StatelessWidget {
                   color: AppColors.bgGray500,
                 ),
           ),
+          Container(
+            child: Text(
+              "Free",
+            ),
+          ),
+          const SizedBox(height: AppSizes.xl),
+          Image.asset(
+            "assets/images/visa/zyro_visa_green_card.png",
+            fit: BoxFit.contain,
+          ),
         ],
       ),
     );

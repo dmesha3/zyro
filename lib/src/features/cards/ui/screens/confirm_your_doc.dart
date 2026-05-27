@@ -5,14 +5,14 @@ import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
 import 'package:zyro/src/core/widgets/primary_button.dart';
 
-class ConfimYourDoc extends StatefulWidget {
-  const ConfimYourDoc({super.key});
+class ConfirmYourDoc extends StatefulWidget {
+  const ConfirmYourDoc({super.key});
 
   @override
-  State<ConfimYourDoc> createState() => _ConfimYourDocState();
+  State<ConfirmYourDoc> createState() => _ConfirmYourDocState();
 }
 
-class _ConfimYourDocState extends State<ConfimYourDoc> {
+class _ConfirmYourDocState extends State<ConfirmYourDoc> {
   final ScrollController _scrollController = ScrollController();
   bool _showAppBarTitle = false;
 

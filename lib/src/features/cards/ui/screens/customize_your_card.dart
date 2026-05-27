@@ -6,7 +6,6 @@ import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
 import 'package:zyro/src/core/widgets/primary_button.dart';
-import 'package:zyro/src/features/cards/ui/widgets/your_card_widget.dart';
 
 class CustomizeYourCard extends StatefulWidget {
   const CustomizeYourCard({super.key});

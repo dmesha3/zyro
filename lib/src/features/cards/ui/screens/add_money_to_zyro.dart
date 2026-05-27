@@ -6,6 +6,7 @@ import 'package:zyro/src/core/widgets/app_label_field.dart';
 import 'package:zyro/src/core/widgets/app_money_field.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
 import 'package:zyro/src/core/widgets/primary_button.dart';
+import 'package:zyro/src/features/cards/ui/widgets/add_payment_method.dart';
 
 class AddMoneyToZyro extends StatefulWidget {
   const AddMoneyToZyro({super.key});
@@ -53,6 +54,66 @@ class _AddMoneyToZyroState extends State<AddMoneyToZyro> {
                 onCurrencyChanged: (c) {
                   setState(() => fromCurrency = c);
                 },
+              ),
+              const SizedBox(height: AppSizes.xl),
+              const Text("Paying with"),
+              const SizedBox(height: AppSizes.md),
+              Container(
+                padding: const EdgeInsets.all(AppSizes.md),
+                decoration: BoxDecoration(
+                    color: AppColors.gray,
+                    borderRadius: BorderRadius.circular(AppSizes.md)),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const CircleAvatar(
+                          backgroundColor: AppColors.bgGray200,
+                          child: HugeIcon(
+                            icon: HugeIcons.strokeRoundedPlusSign,
+                            color: AppColors.black,
+                            size: 20,
+                          ),
+                        ),
+                        const SizedBox(
+                          width: AppSizes.md,
+                        ),
+                        Text(
+                          "Payment method",
+                          style: Theme.of(context)
+                              .textTheme
+                              .titleMedium
+                              ?.copyWith(fontWeight: FontWeight.w400),
+                        ),
+                      ],
+                    ),
+                    ElevatedButton(
+                      onPressed: () {
+                        showModalBottomSheet(
+                          context: context,
+                          isScrollControlled: true,
+                          backgroundColor: AppColors.background,
+                          shape: const RoundedRectangleBorder(
+                            borderRadius: BorderRadius.vertical(
+                              top: Radius.circular(AppSizes.radiusSm),
+                            ),
+                          ),
+                          builder: (_) => const AddPaymentMethod(),
+                        );
+                      },
+                      style: ElevatedButton.styleFrom(
+                          elevation: 0, backgroundColor: AppColors.bgGray200),
+                      child: Text(
+                        "Add",
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: AppColors.textPrimary,
+                            fontWeight: FontWeight.w400),
+                      ),
+                    ),
+                  ],
+                ),
               ),
               const Spacer(),
               PrimaryButton(label: "Continue", onPressed: () {}),

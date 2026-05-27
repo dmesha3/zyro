@@ -5,6 +5,8 @@ import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/hugeicon_close_button.dart';
 
+// TODO: implement error validation for txn less 30
+
 class AppMoneyField extends StatelessWidget {
   const AppMoneyField({
     required this.currency,

@@ -147,16 +147,13 @@ class _TransferCalculatorState extends State<TransferCalculator> {
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 14,
             vertical:
-                18, // Adjusted slightly for better alignment with the icon
+                18,
           ),
           hintText: '0.00',
           hintStyle: const TextStyle(color: AppColors.textSecondary),
-
-          // 1. Change 'suffix' to 'suffixIcon'
           suffixIcon: GestureDetector(
             onTap: () => _pickCurrency(isFrom),
             child: Padding(
-              // 2. Add padding here to keep the icon away from the edges
               padding: const EdgeInsets.only(right: 12),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -182,7 +179,6 @@ class _TransferCalculatorState extends State<TransferCalculator> {
               ),
             ),
           ),
-          // 3. This ensures the suffixIcon doesn't take more space than needed
           suffixIconConstraints: const BoxConstraints(
             minWidth: 0,
             minHeight: 0,

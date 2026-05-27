@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
 import 'package:zyro/src/core/widgets/primary_button.dart';
+import 'package:zyro/src/features/cards/ui/widgets/your_card_widget.dart';
 
 class CustomizeYourCard extends StatefulWidget {
   const CustomizeYourCard({super.key});
@@ -68,7 +71,12 @@ class _CustomizeYourCardState extends State<CustomizeYourCard> {
                 ),
               ),
               const Spacer(),
-              PrimaryButton(label: "Confirm", onPressed: () {}),
+              PrimaryButton(
+                label: "Confirm",
+                onPressed: () {
+                  context.push(AppRoutes.addMoneyToZyro);
+                },
+              ),
             ],
           ),
         ),

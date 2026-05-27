@@ -15,6 +15,7 @@ import 'package:zyro/src/features/cards/ui/screens/choose_your_card.dart';
 import 'package:zyro/src/features/cards/ui/screens/customize_your_card.dart';
 import 'package:zyro/src/features/cards/ui/screens/order_your_card.dart';
 import 'package:zyro/src/features/cards/ui/screens/verification_ways.dart';
+import 'package:zyro/src/features/cards/ui/screens/verify_your_identity.dart';
 import 'package:zyro/src/features/home/ui/screens/home_screen.dart';
 import 'package:zyro/src/features/legal/ui/screens/terms_of_use_screen.dart';
 import 'package:zyro/src/features/main/ui/screens/main_screen.dart';
@@ -116,6 +117,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.verificationWays,
         builder: (context, state) => const VerificationWays(),
+      ),
+      GoRoute(
+        path: AppRoutes.verifyYourIdentity,
+        builder: (context, state) => const VerifyYourIdentity(),
       ),
       GoRoute(
         path: AppRoutes.transfer,

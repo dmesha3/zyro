@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
@@ -27,6 +28,7 @@ class VerificationWays extends StatelessWidget {
                       fontWeight: FontWeight.w600,
                     ),
               ),
+              
               const SizedBox(height: AppSizes.md),
               const Text("Recommendation Option"),
               const SizedBox(height: AppSizes.xs),
@@ -34,7 +36,7 @@ class VerificationWays extends StatelessWidget {
                 icon: HugeIcons.strokeRoundedLogin01,
                 title: "Verify instantly using Singpass",
                 description: "Log into MyInfo with Singpass",
-                onTap: () => context.pop(),
+                onTap: () => context.push(AppRoutes.verifyYourIdentity),
               ),
               const SizedBox(height: AppSizes.xxl),
               const Text("Other ways of verifying"),
@@ -43,7 +45,7 @@ class VerificationWays extends StatelessWidget {
                 icon: HugeIcons.strokeRoundedDoc01,
                 title: "Verify using other documents",
                 description: "Upload your ID which includes your nationality.",
-                onTap: () => context.pop(),
+                onTap: () => context.push(AppRoutes.verifyYourIdentity),
               ),
             ],
           ),

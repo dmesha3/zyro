@@ -3,9 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
+import 'package:zyro/src/core/widgets/hugeicon_close_button.dart';
 import 'package:zyro/src/core/widgets/primary_button.dart';
-
-// TODO: Opening modal
 
 class TransferCalculator extends StatefulWidget {
   const TransferCalculator({super.key});
@@ -67,52 +66,92 @@ class _TransferCalculatorState extends State<TransferCalculator> {
 
   void _pickCurrency(bool isFrom) {
     final current = isFrom ? _fromCurrency : _toCurrency;
+    final title = isFrom ? 'From Currency' : 'To Currency';
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.background,
       shape: const RoundedRectangleBorder(
-        borderRadius:
-            BorderRadius.vertical(top: Radius.circular(AppSizes.radiusSm)),
-      ),
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const SizedBox(height: AppSizes.md),
-            Text(
-              isFrom ? 'From Currency' : 'To Currency',
-              style: Theme.of(context)
-                  .textTheme
-                  .titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(height: AppSizes.sm),
-            ..._currencies.map(
-              (c) => ListTile(
-                leading: Image.asset(_flag(c), width: 28, height: 28),
-                title: Text(c,
-                    style: const TextStyle(fontWeight: FontWeight.w500)),
-                trailing: c == current
-                    ? const Icon(Icons.check,
-                        size: 20, color: AppColors.primary)
-                    : null,
-                onTap: () {
-                  setState(() {
-                    if (isFrom) {
-                      _fromCurrency = c;
-                    } else {
-                      _toCurrency = c;
-                    }
-                    final amount = double.tryParse(_fromController.text) ?? 0;
-                    _toController.text = (amount * _rate).toStringAsFixed(2);
-                  });
-                  Navigator.pop(ctx);
-                },
-              ),
-            ),
-            const SizedBox(height: AppSizes.md),
-          ],
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppSizes.radiusSm),
         ),
       ),
+      builder: (sheetContext) {
+        return DraggableScrollableSheet(
+          initialChildSize: 0.4,
+          minChildSize: 0.3,
+          maxChildSize: 0.95,
+          expand: false,
+          builder: (_, scrollController) {
+            return SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSizes.screenPadding,
+                  vertical: AppSizes.md,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    HugeIconCloseButton(
+                      icon: HugeIcons.strokeRoundedCancel01,
+                      tooltip:
+                          MaterialLocalizations.of(context).closeButtonTooltip,
+                      color: AppColors.textPrimary,
+                      size: 22,
+                      strokeWidth: 2,
+                      onPressed: () => Navigator.maybePop(context),
+                    ),
+                    const SizedBox(
+                      height: AppSizes.lg,
+                    ),
+                    Text(
+                      title,
+                      textAlign: TextAlign.start,
+                      style: Theme.of(context)
+                          .textTheme
+                          .headlineMedium
+                          ?.copyWith(fontWeight: FontWeight.w500),
+                    ),
+                    Expanded(
+                      child: ListView.builder(
+                        controller: scrollController,
+                        itemCount: _currencies.length,
+                        itemBuilder: (_, i) {
+                          final c = _currencies[i];
+                          final selected = c == current;
+                          return ListTile(
+                            contentPadding: EdgeInsets.zero,
+                            leading:
+                                Image.asset(_flag(c), width: 28, height: 28),
+                            title: Text(c),
+                            trailing: selected
+                                ? const Icon(Icons.check, size: 20)
+                                : null,
+                            onTap: () {
+                              setState(() {
+                                if (isFrom) {
+                                  _fromCurrency = c;
+                                } else {
+                                  _toCurrency = c;
+                                }
+                                final amount =
+                                    double.tryParse(_fromController.text) ?? 0;
+                                _toController.text =
+                                    (amount * _rate).toStringAsFixed(2);
+                              });
+                              Navigator.pop(sheetContext);
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
     );
   }
 
@@ -146,8 +185,7 @@ class _TransferCalculatorState extends State<TransferCalculator> {
           border: InputBorder.none,
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 14,
-            vertical:
-                18,
+            vertical: 18,
           ),
           hintText: '0.00',
           hintStyle: const TextStyle(color: AppColors.textSecondary),

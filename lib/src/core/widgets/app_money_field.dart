@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
+import 'package:zyro/src/core/widgets/hugeicon_close_button.dart';
 
 class AppMoneyField extends StatelessWidget {
   const AppMoneyField({
@@ -12,6 +13,7 @@ class AppMoneyField extends StatelessWidget {
     required this.onChanged,
     required this.onCurrencyChanged,
     this.title = 'Select Currency',
+    this.label = '',
     super.key,
   });
 
@@ -21,6 +23,7 @@ class AppMoneyField extends StatelessWidget {
   final ValueChanged<String> onChanged;
   final ValueChanged<String> onCurrencyChanged;
   final String title;
+  final String label;
 
   String _flag(String currency) {
     final name = currency == 'SGD' ? 'singapore' : 'usa';
@@ -30,44 +33,87 @@ class AppMoneyField extends StatelessWidget {
   void _pickCurrency(BuildContext context) {
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.background,
       shape: const RoundedRectangleBorder(
-        borderRadius:
-            BorderRadius.vertical(top: Radius.circular(AppSizes.radiusSm)),
-      ),
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const SizedBox(height: AppSizes.md),
-            Text(
-              title,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(height: AppSizes.sm),
-            ...currencies.map(
-              (c) => ListTile(
-                leading: Image.asset(_flag(c), width: 28, height: 28),
-                title: Text(
-                  c,
-                  style: const TextStyle(fontWeight: FontWeight.w500),
-                ),
-                trailing: c == currency
-                    ? const Icon(Icons.check,
-                        size: 20, color: AppColors.primary)
-                    : null,
-                onTap: () {
-                  onCurrencyChanged(c);
-                  Navigator.pop(ctx);
-                },
-              ),
-            ),
-            const SizedBox(height: AppSizes.md),
-          ],
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppSizes.radiusSm),
         ),
       ),
+      builder: (sheetContext) {
+        return DraggableScrollableSheet(
+          initialChildSize: 0.4,
+          minChildSize: 0.3,
+          maxChildSize: 0.95,
+          expand: false,
+          builder: (_, scrollController) {
+            return SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSizes.screenPadding,
+                  vertical: AppSizes.md,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    HugeIconCloseButton(
+                      icon: HugeIcons.strokeRoundedCancel01,
+                      tooltip:
+                          MaterialLocalizations.of(context).closeButtonTooltip,
+                      color: AppColors.textPrimary,
+                      size: 22,
+                      strokeWidth: 2,
+                      onPressed: () => Navigator.maybePop(context),
+                    ),
+                    const SizedBox(
+                      height: AppSizes.lg,
+                    ),
+                    Text(
+                      title,
+                      textAlign: TextAlign.start,
+                      style: Theme.of(context)
+                          .textTheme
+                          .headlineMedium
+                          ?.copyWith(fontWeight: FontWeight.w500),
+                    ),
+                    if (label.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8, bottom: 4),
+                        child: Text(
+                          label,
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                      ),
+                    Expanded(
+                      child: ListView.builder(
+                        controller: scrollController,
+                        itemCount: currencies.length,
+                        itemBuilder: (_, i) {
+                          final c = currencies[i];
+                          final selected = c == currency;
+                          return ListTile(
+                            contentPadding: EdgeInsets.zero,
+                            leading:
+                                Image.asset(_flag(c), width: 28, height: 28),
+                            title: Text(c),
+                            trailing: selected
+                                ? const Icon(Icons.check, size: 20)
+                                : null,
+                            onTap: () {
+                              onCurrencyChanged(c);
+                              Navigator.pop(sheetContext);
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
     );
   }
 

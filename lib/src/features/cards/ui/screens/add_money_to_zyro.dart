@@ -16,7 +16,6 @@ class AddMoneyToZyro extends StatefulWidget {
 
 class _AddMoneyToZyroState extends State<AddMoneyToZyro> {
   String fromCurrency = 'SGD';
-  String toCurrency = 'USD';
   final TextEditingController fromController = TextEditingController();
 
   @override
@@ -33,7 +32,7 @@ class _AddMoneyToZyroState extends State<AddMoneyToZyro> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Add money to your new SDG balance',
+                'Add money to your new $fromCurrency balance',
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),

@@ -4,20 +4,45 @@ import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
 import 'package:zyro/src/core/widgets/primary_button.dart';
-import 'package:zyro/src/core/widgets/secondary_button.dart';
 
-class ConfimYourDoc extends StatelessWidget {
+class ConfimYourDoc extends StatefulWidget {
   const ConfimYourDoc({super.key});
+
+  @override
+  State<ConfimYourDoc> createState() => _ConfimYourDocState();
+}
+
+class _ConfimYourDocState extends State<ConfimYourDoc> {
+  final ScrollController _scrollController = ScrollController();
+  bool _showAppBarTitle = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(() {
+      final show = _scrollController.offset > 80;
+      if (show != _showAppBarTitle) {
+        setState(() => _showAppBarTitle = show);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const CustomAppBar(
-        title: '',
+      appBar: CustomAppBar(
+        title: _showAppBarTitle ? 'Is everything okay?' : '',
         leadingType: CustomAppBarLeading.back,
       ),
       body: SafeArea(
         child: SingleChildScrollView(
+          controller: _scrollController,
           child: Padding(
             padding: const EdgeInsets.all(AppSizes.screenPadding),
             child: Column(
@@ -71,20 +96,6 @@ class ConfimYourDoc extends StatelessWidget {
                 const SizedBox(height: AppSizes.xxl),
                 PrimaryButton(
                   label: "Submit",
-                  onPressed: () {
-                    context.push(AppRoutes.verificationWays);
-                  },
-                ),
-                const SizedBox(height: AppSizes.md),
-                SecondaryButton(
-                  label: "Retake front side",
-                  onPressed: () {
-                    context.push(AppRoutes.verificationWays);
-                  },
-                ),
-                const SizedBox(height: AppSizes.md),
-                SecondaryButton(
-                  label: "Retake back side",
                   onPressed: () {
                     context.push(AppRoutes.verificationWays);
                   },

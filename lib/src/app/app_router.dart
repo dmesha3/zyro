@@ -130,7 +130,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.confirmYourDoc,
-        builder: (context, state) => const ConfimYourDoc(),
+        builder: (context, state) {
+          final extra = state.extra;
+          final data = extra is Map ? extra : const {};
+
+          return ConfimYourDoc();
+        },
       ),
       GoRoute(
         path: AppRoutes.transfer,

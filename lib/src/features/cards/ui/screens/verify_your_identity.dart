@@ -82,7 +82,7 @@ class _VerifyYourIdentityState extends State<VerifyYourIdentity> {
               PrimaryButton(
                 label: "Next",
                 onPressed: () {
-                  context.push(AppRoutes.verificationWays);
+                  context.push(AppRoutes.takeYourPhoto);
                 },
               ),
             ],

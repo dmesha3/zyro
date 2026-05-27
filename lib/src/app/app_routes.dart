@@ -28,6 +28,7 @@ class AppRoutes {
   static const addMoneyToZyro = '/cards/add-money-to-zyro';
   static const verificationWays = '/cards/verification-ways';
   static const verifyYourIdentity = '/cards/verify-your-identity';
+  static const takeYourPhoto = '/cards/take-your-photo';
 
   static const transfer = '/transfer';
   static const payment = '/payment';

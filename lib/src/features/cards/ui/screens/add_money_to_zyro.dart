@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/app_label_field.dart';
@@ -116,7 +118,12 @@ class _AddMoneyToZyroState extends State<AddMoneyToZyro> {
                 ),
               ),
               const Spacer(),
-              PrimaryButton(label: "Continue", onPressed: () {}),
+              PrimaryButton(
+                label: "Continue",
+                onPressed: () {
+                  context.push(AppRoutes.verificationWays);
+                },
+              ),
             ],
           ),
         ),

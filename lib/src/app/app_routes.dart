@@ -29,6 +29,7 @@ class AppRoutes {
   static const verificationWays = '/cards/verification-ways';
   static const verifyYourIdentity = '/cards/verify-your-identity';
   static const takeYourPhoto = '/cards/take-your-photo';
+  static const confirmYourDoc = '/cards/confirm-your-doc';
 
   static const transfer = '/transfer';
   static const payment = '/payment';

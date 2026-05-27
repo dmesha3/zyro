@@ -68,10 +68,12 @@ class TakeYourPhoto extends StatelessWidget {
               ),
               const SizedBox(height: AppSizes.xs),
               const Spacer(),
+
+              // TODO: real camera screens
               PrimaryButton(
                 label: "Take photo",
                 onPressed: () {
-                  context.push(AppRoutes.verificationWays);
+                  context.push(AppRoutes.confirmYourDoc);
                 },
               ),
             ],

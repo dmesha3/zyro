@@ -12,6 +12,7 @@ import 'package:zyro/src/features/auth/ui/screens/splash_screen.dart';
 import 'package:zyro/src/features/cards/ui/screens/add_money_to_zyro.dart';
 import 'package:zyro/src/features/cards/ui/screens/card_screen.dart';
 import 'package:zyro/src/features/cards/ui/screens/choose_your_card.dart';
+import 'package:zyro/src/features/cards/ui/screens/confim_your_doc.dart';
 import 'package:zyro/src/features/cards/ui/screens/customize_your_card.dart';
 import 'package:zyro/src/features/cards/ui/screens/order_your_card.dart';
 import 'package:zyro/src/features/cards/ui/screens/take_your_photo.dart';
@@ -126,6 +127,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.takeYourPhoto,
         builder: (context, state) => const TakeYourPhoto(),
+      ),
+      GoRoute(
+        path: AppRoutes.confirmYourDoc,
+        builder: (context, state) => const ConfimYourDoc(),
       ),
       GoRoute(
         path: AppRoutes.transfer,

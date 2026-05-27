@@ -28,7 +28,6 @@ class VerificationWays extends StatelessWidget {
                       fontWeight: FontWeight.w600,
                     ),
               ),
-              
               const SizedBox(height: AppSizes.md),
               const Text("Recommendation Option"),
               const SizedBox(height: AppSizes.xs),

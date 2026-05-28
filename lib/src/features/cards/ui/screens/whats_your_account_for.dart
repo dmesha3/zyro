@@ -35,41 +35,39 @@ class _WhatsYourAccountForState extends State<WhatsYourAccountFor> {
         leadingType: CustomAppBarLeading.back,
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(AppSizes.screenPadding),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "What's your account for",
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                ),
-                const SizedBox(height: AppSizes.xl),
-                const AppLabelField("Select one that fits you best"),
-                const SizedBox(height: AppSizes.xs),
-                AppSelectField<String>(
-                  label: '',
-                  title: 'Select one that fits you best',
-                  items: _options,
-                  value: _selectedOption,
-                  displayItem: (c) => c,
-                  onChanged: (value) => setState(() {
-                    _selectedOption = value;
-                  }),
-                ),
-                const SizedBox(height: AppSizes.xxl),
-                PrimaryButton(
-                  label: "Submit",
-                  onPressed: () {
-                    context.push(AppRoutes.whatsYourAccountFor);
-                  },
-                ),
-                const SizedBox(height: AppSizes.md),
-              ],
-            ),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSizes.screenPadding),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "What's your account for",
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+              ),
+              const SizedBox(height: AppSizes.xl),
+              const AppLabelField("Select one that fits you best"),
+              const SizedBox(height: AppSizes.xs),
+              AppSelectField<String>(
+                label: '',
+                title: 'Select one that fits you best',
+                items: _options,
+                value: _selectedOption,
+                displayItem: (c) => c,
+                onChanged: (value) => setState(() {
+                  _selectedOption = value;
+                }),
+              ),
+              const SizedBox(height: AppSizes.xxl),
+              const Spacer(),
+              PrimaryButton(
+                label: "Continue",
+                onPressed: () {
+                  context.push(AppRoutes.yearlyVolume);
+                },
+              ),
+            ],
           ),
         ),
       ),

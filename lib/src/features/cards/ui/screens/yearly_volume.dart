@@ -41,7 +41,7 @@ class _YearlyVolumeState extends State<YearlyVolume> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "How much do you plan to move with Zyro each year",
+                "How much do you plan to move with Zyro each year?",
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -69,7 +69,7 @@ class _YearlyVolumeState extends State<YearlyVolume> {
               PrimaryButton(
                 label: "Continue",
                 onPressed: () {
-                  context.push(AppRoutes.whatsYourAccountFor);
+                  context.push(AppRoutes.sourceOfIncome);
                 },
               ),
             ],

@@ -15,6 +15,7 @@ import 'package:zyro/src/features/cards/ui/screens/choose_your_card.dart';
 import 'package:zyro/src/features/cards/ui/screens/confirm_your_doc.dart';
 import 'package:zyro/src/features/cards/ui/screens/customize_your_card.dart';
 import 'package:zyro/src/features/cards/ui/screens/order_your_card.dart';
+import 'package:zyro/src/features/cards/ui/screens/source_of_income.dart';
 import 'package:zyro/src/features/cards/ui/screens/take_your_photo.dart';
 import 'package:zyro/src/features/cards/ui/screens/verification_ways.dart';
 import 'package:zyro/src/features/cards/ui/screens/verify_your_identity.dart';
@@ -141,6 +142,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.yearlyVolume,
         builder: (context, state) => const YearlyVolume(),
+      ),
+       GoRoute(
+        path: AppRoutes.sourceOfIncome,
+        builder: (context, state) => const SourceOfIncome(),
       ),
       GoRoute(
         path: AppRoutes.transfer,

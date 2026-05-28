@@ -209,17 +209,29 @@ class _PickerContentState<T> extends State<_PickerContent<T>> {
                   TextField(
                     controller: _searchController,
                     onChanged: (v) => setState(() => _query = v),
-                    decoration: InputDecoration(
-                      hintText: 'Search...',
-                      prefixIcon: const HugeIcon(
-                        icon: HugeIcons.strokeRoundedSearch01,
-                        color: AppColors.textSecondary,
-                        size: 20,
+                    cursorColor: AppColors.textPrimary,
+                    decoration: const InputDecoration(
+                      prefixIcon: CircleAvatar(
+                        backgroundColor: Colors.transparent,
+                        child: HugeIcon(
+                          icon: HugeIcons.strokeRoundedSearch01,
+                          color: AppColors.textSecondary,
+                          size: 20,
+                        ),
                       ),
                       isDense: true,
-                      contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                      contentPadding: EdgeInsets.symmetric(vertical: 12),
                       border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(AppSizes.radiusSm),
+                        borderRadius: BorderRadius.all(
+                            Radius.circular(AppSizes.radiusXl)),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.all(
+                            Radius.circular(AppSizes.radiusXl)),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.all(
+                            Radius.circular(AppSizes.radiusXl)),
                       ),
                     ),
                   ),

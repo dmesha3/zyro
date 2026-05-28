@@ -95,7 +95,7 @@ class _SourceOfIncomeState extends State<SourceOfIncome> {
               PrimaryButton(
                 label: "Continue",
                 onPressed: () {
-                  context.push(AppRoutes.whatsYourAccountFor);
+                  context.push(AppRoutes.payWithNewCard);
                 },
               ),
             ],

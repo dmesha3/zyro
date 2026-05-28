@@ -33,6 +33,7 @@ class AppRoutes {
   static const whatsYourAccountFor = '/cards/whats-your-account-for';
   static const yearlyVolume = '/cards/yearly-volume';
   static const sourceOfIncome = '/cards/source-of-income';
+  static const payWithNewCard = '/cards/pay-with-new-card';
 
   static const transfer = '/transfer';
   static const payment = '/payment';

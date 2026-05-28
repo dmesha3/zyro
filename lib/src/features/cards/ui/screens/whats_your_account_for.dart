@@ -54,6 +54,7 @@ class _WhatsYourAccountForState extends State<WhatsYourAccountFor> {
                 title: 'Select one that fits you best',
                 items: _options,
                 value: _selectedOption,
+                showSearch: true,
                 displayItem: (c) => c,
                 onChanged: (value) => setState(() {
                   _selectedOption = value;

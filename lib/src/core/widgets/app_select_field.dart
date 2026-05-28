@@ -15,6 +15,7 @@ class AppSelectField<T> extends StatelessWidget {
     this.prefixIcon,
     this.errorText,
     this.title = "Select",
+    this.showSearch = false,
     super.key,
   });
 
@@ -27,6 +28,7 @@ class AppSelectField<T> extends StatelessWidget {
   final IconData? prefixIcon;
   final String title;
   final String? errorText;
+  final bool showSearch;
 
   void _showPicker(BuildContext context) {
     showModalBottomSheet(
@@ -39,75 +41,14 @@ class AppSelectField<T> extends StatelessWidget {
         ),
       ),
       builder: (sheetContext) {
-        return DraggableScrollableSheet(
-          initialChildSize: 0.92,
-          minChildSize: 0.5,
-          maxChildSize: 0.95,
-          expand: false,
-          builder: (_, scrollController) {
-            return SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSizes.screenPadding,
-                  vertical: AppSizes.md,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    HugeIconCloseButton(
-                      icon: HugeIcons.strokeRoundedCancel01,
-                      tooltip:
-                          MaterialLocalizations.of(context).closeButtonTooltip,
-                      color: AppColors.textPrimary,
-                      size: 22,
-                      strokeWidth: 2,
-                      onPressed: () => Navigator.maybePop(context),
-                    ),
-                    const SizedBox(
-                      height: AppSizes.lg,
-                    ),
-                    Text(
-                      title,
-                      textAlign: TextAlign.start,
-                      style: Theme.of(context)
-                          .textTheme
-                          .headlineMedium
-                          ?.copyWith(fontWeight: FontWeight.w500),
-                    ),
-                    if (label.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 8, bottom: 4),
-                        child: Text(
-                          label,
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                      ),
-                    Expanded(
-                      child: ListView.builder(
-                        controller: scrollController,
-                        itemCount: items.length,
-                        itemBuilder: (_, i) {
-                          final item = items[i];
-                          final selected = item == value;
-                          return ListTile(
-                            contentPadding: EdgeInsets.zero,
-                            title: Text(displayItem(item)),
-                            trailing: selected
-                                ? const Icon(Icons.check, size: 20)
-                                : null,
-                            onTap: () {
-                              Navigator.pop(sheetContext);
-                              onChanged?.call(item);
-                            },
-                          );
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
+        return _PickerContent<T>(
+          items: items,
+          value: value,
+          title: title,
+          label: label,
+          showSearch: showSearch,
+          displayItem: displayItem,
+          onChanged: onChanged,
         );
       },
     );
@@ -172,6 +113,142 @@ class AppSelectField<T> extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _PickerContent<T> extends StatefulWidget {
+  final List<T> items;
+  final T? value;
+  final String title;
+  final String label;
+  final bool showSearch;
+  final String Function(T) displayItem;
+  final ValueChanged<T?>? onChanged;
+
+  const _PickerContent({
+    required this.items,
+    required this.value,
+    required this.title,
+    required this.label,
+    required this.showSearch,
+    required this.displayItem,
+    required this.onChanged,
+  });
+
+  @override
+  State<_PickerContent<T>> createState() => _PickerContentState<T>();
+}
+
+class _PickerContentState<T> extends State<_PickerContent<T>> {
+  final _searchController = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  List<T> get _filtered {
+    if (!widget.showSearch || _query.isEmpty) return widget.items;
+    return widget.items
+        .where(
+          (item) => widget
+              .displayItem(item)
+              .toLowerCase()
+              .contains(_query.toLowerCase()),
+        )
+        .toList();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return DraggableScrollableSheet(
+      initialChildSize: 0.92,
+      minChildSize: 0.5,
+      maxChildSize: 0.95,
+      expand: false,
+      builder: (_, scrollController) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSizes.screenPadding,
+              vertical: AppSizes.md,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                HugeIconCloseButton(
+                  icon: HugeIcons.strokeRoundedCancel01,
+                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                  color: AppColors.textPrimary,
+                  size: 22,
+                  strokeWidth: 2,
+                  onPressed: () => Navigator.maybePop(context),
+                ),
+                const SizedBox(height: AppSizes.lg),
+                Text(
+                  widget.title,
+                  textAlign: TextAlign.start,
+                  style: Theme.of(context)
+                      .textTheme
+                      .headlineMedium
+                      ?.copyWith(fontWeight: FontWeight.w500),
+                ),
+                if (widget.label.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8, bottom: 4),
+                    child: Text(
+                      widget.label,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                  ),
+                if (widget.showSearch) ...[
+                  const SizedBox(height: AppSizes.sm),
+                  TextField(
+                    controller: _searchController,
+                    onChanged: (v) => setState(() => _query = v),
+                    decoration: InputDecoration(
+                      hintText: 'Search...',
+                      prefixIcon: const HugeIcon(
+                        icon: HugeIcons.strokeRoundedSearch01,
+                        color: AppColors.textSecondary,
+                        size: 20,
+                      ),
+                      isDense: true,
+                      contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(AppSizes.radiusSm),
+                      ),
+                    ),
+                  ),
+                ],
+                Expanded(
+                  child: ListView.builder(
+                    controller: scrollController,
+                    itemCount: _filtered.length,
+                    itemBuilder: (_, i) {
+                      final item = _filtered[i];
+                      final selected = item == widget.value;
+                      return ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(widget.displayItem(item)),
+                        trailing:
+                            selected ? const Icon(Icons.check, size: 20) : null,
+                        onTap: () {
+                          Navigator.pop(context);
+                          widget.onChanged?.call(item);
+                        },
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

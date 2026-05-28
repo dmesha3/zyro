@@ -4,6 +4,7 @@ import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
 import 'package:zyro/src/core/widgets/primary_button.dart';
+import 'package:zyro/src/core/widgets/secondary_button.dart';
 
 class ConfirmYourDoc extends StatefulWidget {
   const ConfirmYourDoc({super.key});
@@ -97,7 +98,21 @@ class _ConfirmYourDocState extends State<ConfirmYourDoc> {
                 PrimaryButton(
                   label: "Submit",
                   onPressed: () {
-                    context.push(AppRoutes.verificationWays);
+                    context.push(AppRoutes.whatsYourAccountFor);
+                  },
+                ),
+                const SizedBox(height: AppSizes.md),
+                SecondaryButton(
+                  label: "Retake front side",
+                  onPressed: () {
+                    // context.push(AppRoutes.verificationWays);
+                  },
+                ),
+                const SizedBox(height: AppSizes.md),
+                SecondaryButton(
+                  label: "Retake back side",
+                  onPressed: () {
+                    // context.push(AppRoutes.verificationWays);
                   },
                 ),
               ],

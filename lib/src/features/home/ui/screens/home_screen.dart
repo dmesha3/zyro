@@ -14,11 +14,16 @@ import 'package:zyro/src/features/home/ui/widgets/section_header.dart';
 import 'package:zyro/src/features/home/ui/widgets/transaction_tile.dart';
 import 'package:zyro/src/features/home/ui/widgets/transfer_calculator.dart';
 
-class HomeScreen extends ConsumerWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  @override
+  Widget build(BuildContext context) {
     final summary = ref.watch(dashboardControllerProvider);
     return Scaffold(
       body: SafeArea(
@@ -98,7 +103,7 @@ class HomeScreen extends ConsumerWidget {
               Expanded(
                 child: CustomRefreshIndicator(
                   onRefresh: () async {
-                    ref.refresh(dashboardControllerProvider.future);
+                    ref.invalidate(dashboardControllerProvider);
                   },
                   builder: (context, child, controller) {
                     return Stack(

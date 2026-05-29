@@ -158,7 +158,7 @@ class _PayWithNewCardState extends State<PayWithNewCard> {
               PrimaryButton(
                 label: "Continue",
                 onPressed: () {
-                  context.push(AppRoutes.sourceOfIncome);
+                  context.pushReplacement(AppRoutes.main);
                 },
               ),
             ],

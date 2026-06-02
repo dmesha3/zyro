@@ -22,6 +22,8 @@ class HomeScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
+  bool showBalance = false;
+
   @override
   Widget build(BuildContext context) {
     final summary = ref.watch(dashboardControllerProvider);
@@ -88,9 +90,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             shape: BoxShape.circle,
                           ),
                           child: IconButton(
-                            onPressed: () {},
-                            icon: const HugeIcon(
-                              icon: HugeIcons.strokeRoundedViewOff,
+                            onPressed: () {
+                              setState(() => showBalance = !showBalance);
+                            },
+                            icon: HugeIcon(
+                              icon: showBalance
+                                  ? HugeIcons.strokeRoundedEye
+                                  : HugeIcons.strokeRoundedViewOff,
                               size: 18,
                             ),
                           ),
@@ -145,28 +151,47 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     children: [
                       const SizedBox(height: AppSizes.md),
                       Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          Text(
-                            "Welcome to Zyro",
-                            style: Theme.of(context)
-                                .textTheme
-                                .headlineMedium
-                                ?.copyWith(fontWeight: FontWeight.w600),
-                          ),
+                          if (showBalance)
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text("Total balance"),
+                                Text(
+                                  "27.42 SGD",
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineMedium
+                                      ?.copyWith(fontWeight: FontWeight.w600),
+                                ),
+                              ],
+                            )
+                          else
+                            Text(
+                              "Welcome to Zyro",
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .headlineMedium
+                                  ?.copyWith(fontWeight: FontWeight.w600),
+                            ),
                           const SizedBox(width: AppSizes.md),
                           SizedBox(
                             width: 36,
                             height: 36,
                             child: Container(
-                              decoration: const BoxDecoration(
-                                color: AppColors.gray,
+                              decoration: BoxDecoration(
                                 shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: AppColors.bgGray300.withOpacity(0.6),
+                                ),
                               ),
                               child: IconButton(
                                 onPressed: () {},
                                 padding: EdgeInsets.zero,
                                 icon: const HugeIcon(
                                   icon: HugeIcons.strokeRoundedAnalytics03,
+                                  color: AppColors.textPrimary,
                                   size: 18,
                                 ),
                               ),

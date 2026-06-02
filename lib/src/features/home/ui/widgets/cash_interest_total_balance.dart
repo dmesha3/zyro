@@ -19,7 +19,9 @@ class CashInterestTotalBalance extends StatelessWidget {
           iconColor: AppColors.white,
           label: "Interest",
           amount: "99.14 SGD",
-          onTap: () {},
+          onTap: () {
+            context.push(AppRoutes.interestBalacne);
+          },
         ),
         const SizedBox(height: AppSizes.xl),
         _BalanceRow(

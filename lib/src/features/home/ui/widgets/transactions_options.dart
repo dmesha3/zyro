@@ -1,9 +1,9 @@
-import 'package:custom_sliding_segmented_control/custom_sliding_segmented_control.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
+import 'package:zyro/src/core/widgets/app_segmented_control.dart';
 import 'package:zyro/src/features/home/domain/entities/finance_entities.dart';
 import 'package:zyro/src/features/home/ui/widgets/transaction_tile.dart';
 
@@ -26,8 +26,8 @@ class _TransactionsOptionsState extends State<TransactionsOptions> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        CustomSlidingSegmentedControl<int>(
-          initialValue: _selectedIndex,
+        AppSegmentedControl<int>(
+          selectedIndex: _selectedIndex,
           children: {
             0: Padding(
               padding: const EdgeInsets.symmetric(vertical: 6),
@@ -50,17 +50,6 @@ class _TransactionsOptionsState extends State<TransactionsOptions> {
               ),
             ),
           },
-          decoration: const BoxDecoration(
-            color: AppColors.bgGray100,
-            borderRadius: BorderRadius.all(Radius.circular(AppSizes.radiusXl)),
-          ),
-          thumbDecoration: const BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.all(Radius.circular(AppSizes.radiusXl)),
-          ),
-          isStretch: true,
-          height: 40,
-          innerPadding: const EdgeInsets.all(AppSizes.xs),
           onValueChanged: (v) => setState(() => _selectedIndex = v),
         ),
         const SizedBox(height: AppSizes.lg),

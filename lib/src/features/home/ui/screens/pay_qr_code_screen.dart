@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
+import 'package:zyro/src/core/widgets/primary_button.dart';
 
 class PayQrCodeScreen extends StatelessWidget {
   const PayQrCodeScreen({super.key});
@@ -70,6 +73,40 @@ class PayQrCodeScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      bottomNavigationBar: Container(
+        decoration: const BoxDecoration(
+          border: Border(
+            top: BorderSide(color: AppColors.bgGray200, width: 0.8),
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSizes.screenPadding,
+            AppSizes.md,
+            AppSizes.screenPadding,
+            AppSizes.lg,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              PrimaryButton(
+                label: "I have already paid",
+                onPressed: () {
+                  context.push(AppRoutes.customizeYourCard);
+                },
+              ),
+              const SizedBox(height: AppSizes.md),
+              PrimaryButton(
+                label: "I will pay later",
+                backgroundColor: AppColors.primary.withOpacity(0.3),
+                onPressed: () {
+                  context.push(AppRoutes.customizeYourCard);
+                },
               ),
             ],
           ),

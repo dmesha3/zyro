@@ -28,6 +28,8 @@ class AppColors {
   static const warning = Color(0xFFD9911F);
   static const error = Color(0xFFCB3A31);
 
+  static const transparent = Colors.transparent;
+
   static const brandGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,

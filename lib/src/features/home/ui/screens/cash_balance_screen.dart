@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:hugeicons/hugeicons.dart';
+import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
 
@@ -40,13 +42,116 @@ class CashBalanceScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(
-                  height: AppSizes.xxl,
+                const SizedBox(height: AppSizes.xl),
+                Center(
+                  child: IntrinsicWidth(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSizes.md,
+                        vertical: AppSizes.xs,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.secondary.withOpacity(0.12),
+                        borderRadius: BorderRadius.circular(AppSizes.radius4xl),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const CircleAvatar(
+                            radius: 16,
+                            backgroundColor: AppColors.transparent,
+                            child: HugeIcon(
+                              icon: HugeIcons.strokeRoundedBank,
+                              color: AppColors.secondary,
+                              size: 18,
+                            ),
+                          ),
+                          const SizedBox(width: AppSizes.sm),
+                          Text(
+                            "999***120",
+                            style: Theme.of(context).textTheme.bodyMedium,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppSizes.xxl),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    _ActionButton(
+                      icon: HugeIcons.strokeRoundedPlusSign,
+                      label: "Add",
+                      onTap: () {},
+                    ),
+                    _ActionButton(
+                      icon: HugeIcons.strokeRoundedArrowLeftRight,
+                      label: "Covert",
+                      onTap: () {},
+                    ),
+                    _ActionButton(
+                      icon: HugeIcons.strokeRoundedArrowUp02,
+                      label: "Send",
+                      onTap: () {},
+                    ),
+                    _ActionButton(
+                      icon: HugeIcons.strokeRoundedArrowDown02,
+                      label: "Request",
+                      onTap: () {},
+                    ),
+                  ],
                 ),
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _ActionButton extends StatelessWidget {
+  const _ActionButton({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final List<List<dynamic>> icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Ink(
+            width: 56,
+            height: 56,
+            decoration: const BoxDecoration(
+              color: AppColors.primary,
+              shape: BoxShape.circle,
+            ),
+            child: InkWell(
+              onTap: onTap,
+              customBorder: const CircleBorder(),
+              child: Center(
+                child: HugeIcon(
+                  icon: icon,
+                  color: AppColors.black,
+                  size: 24,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSizes.xs),
+          Text(label, style: Theme.of(context).textTheme.bodySmall),
+        ],
       ),
     );
   }

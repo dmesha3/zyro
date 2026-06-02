@@ -46,6 +46,9 @@ class TotalBalanceScreen extends StatelessWidget {
                           )
                         ],
                       ),
+                      const SizedBox(
+                        height: AppSizes.xs,
+                      ),
                       Text(
                         "129.14 SGD",
                         style:

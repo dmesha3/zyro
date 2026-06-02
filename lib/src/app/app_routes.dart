@@ -20,6 +20,7 @@ class AppRoutes {
   static const main = '/main';
   static const wallet = '/wallet';
   static const totalBalance = '/total-balance';
+  static const cashBalance = '/cash-balance';
 
   // cards
   static const cards = '/cards';

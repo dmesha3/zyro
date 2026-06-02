@@ -198,7 +198,10 @@ class _AppBarTitle extends StatelessWidget {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         textAlign: textAlign,
-        style: titleStyle,
+        style: titleStyle ??
+            Theme.of(context).textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w400,
+                ),
       );
     }
 

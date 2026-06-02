@@ -4,6 +4,7 @@ import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
 import 'package:zyro/src/features/home/ui/widgets/cash_interest_total_balance.dart';
+import 'package:zyro/src/features/home/ui/widgets/spending.dart';
 import 'package:zyro/src/features/home/ui/widgets/total_returns.dart';
 
 class TotalBalanceScreen extends StatelessWidget {
@@ -63,6 +64,10 @@ class TotalBalanceScreen extends StatelessWidget {
                   height: AppSizes.xxl,
                 ),
                 const TotalReturns(),
+                const SizedBox(
+                  height: AppSizes.xxl,
+                ),
+                const Spending(),
               ],
             ),
           ),

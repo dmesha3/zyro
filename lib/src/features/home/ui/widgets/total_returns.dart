@@ -12,7 +12,9 @@ class TotalReturns extends StatelessWidget {
       children: [
         Text(
           "Total returns",
-          style: Theme.of(context).textTheme.titleMedium,
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w500,
+              ),
         ),
         const SizedBox(
           height: AppSizes.sm,

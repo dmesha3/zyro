@@ -22,10 +22,11 @@ import 'package:zyro/src/features/cards/ui/screens/verification_ways.dart';
 import 'package:zyro/src/features/cards/ui/screens/verify_your_identity.dart';
 import 'package:zyro/src/features/cards/ui/screens/whats_your_account_for.dart';
 import 'package:zyro/src/features/cards/ui/screens/yearly_volume.dart';
-import 'package:zyro/src/features/home/ui/screens/add_cash_balance.dart';
+import 'package:zyro/src/features/home/ui/screens/add_cash_balance_screen.dart';
 import 'package:zyro/src/features/home/ui/screens/cash_balance_screen.dart';
 import 'package:zyro/src/features/home/ui/screens/home_screen.dart';
 import 'package:zyro/src/features/home/ui/screens/interest_screen.dart';
+import 'package:zyro/src/features/home/ui/screens/pay_qr_code_screen.dart';
 import 'package:zyro/src/features/home/ui/screens/total_balance_screen.dart';
 import 'package:zyro/src/features/legal/ui/screens/terms_of_use_screen.dart';
 import 'package:zyro/src/features/main/ui/screens/main_screen.dart';
@@ -112,9 +113,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.cashBalance,
         builder: (context, state) => const CashBalanceScreen(),
       ),
-       GoRoute(
+      GoRoute(
         path: AppRoutes.addCashBalance,
-        builder: (context, state) => const AddCashBalance(),
+        builder: (context, state) => const AddCashBalanceScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.payQrCode,
+        builder: (context, state) => const PayQrCodeScreen(),
       ),
       GoRoute(
         path: AppRoutes.interestBalacne,

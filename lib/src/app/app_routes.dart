@@ -22,6 +22,7 @@ class AppRoutes {
   static const totalBalance = '/total-balance';
   static const cashBalance = '/cash-balance';
   static const addCashBalance = '/add-cash-balance';
+  static const payQrCode = '/pay-qr-code';
   static const interestBalacne = '/interest-balance';
 
   // cards

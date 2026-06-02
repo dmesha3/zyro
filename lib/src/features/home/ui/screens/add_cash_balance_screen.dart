@@ -9,14 +9,14 @@ import 'package:zyro/src/core/mixins/keyboard_done_overlay_mixin.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
 import 'package:zyro/src/core/widgets/primary_button.dart';
 
-class AddCashBalance extends StatefulWidget {
-  const AddCashBalance({super.key});
+class AddCashBalanceScreen extends StatefulWidget {
+  const AddCashBalanceScreen({super.key});
 
   @override
-  State<AddCashBalance> createState() => _AddCashBalanceState();
+  State<AddCashBalanceScreen> createState() => _AddCashBalanceScreenState();
 }
 
-class _AddCashBalanceState extends State<AddCashBalance>
+class _AddCashBalanceScreenState extends State<AddCashBalanceScreen>
     with KeyboardDoneOverlayMixin {
   final TextEditingController _amountController = TextEditingController();
 
@@ -109,7 +109,7 @@ class _AddCashBalanceState extends State<AddCashBalance>
                 child: PrimaryButton(
                   label: "Continue",
                   onPressed: () {
-                    // context.push(AppRoutes.sourceOfIncome);
+                    context.push(AppRoutes.payQrCode);
                   },
                 ),
               ),

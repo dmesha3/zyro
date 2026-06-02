@@ -1,0 +1,80 @@
+import 'package:flutter/material.dart';
+import 'package:hugeicons/hugeicons.dart';
+import 'package:zyro/src/core/constants/app_colors.dart';
+import 'package:zyro/src/core/constants/app_sizes.dart';
+import 'package:zyro/src/core/widgets/custom_app_bar.dart';
+
+class PayQrCodeScreen extends StatelessWidget {
+  const PayQrCodeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: const CustomAppBar(
+        title: '',
+        leadingType: CustomAppBarLeading.back,
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(AppSizes.screenPadding),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Pay with a QR Code",
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+              ),
+              const SizedBox(height: AppSizes.md),
+              Text(
+                "Save and upload this QR code to your banking apps Scan & Pay to complete this transfer",
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(),
+              ),
+              Image.asset(
+                "assets/images/pay_qr_code.png",
+                fit: BoxFit.contain,
+              ),
+              Center(
+                child: IntrinsicWidth(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSizes.md,
+                      vertical: AppSizes.xs,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary.withOpacity(0.5),
+                      borderRadius: BorderRadius.circular(AppSizes.radius4xl),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const CircleAvatar(
+                          radius: 16,
+                          backgroundColor: AppColors.transparent,
+                          child: HugeIcon(
+                            icon: HugeIcons.strokeRoundedDownload01,
+                            color: AppColors.secondary,
+                            size: 18,
+                          ),
+                        ),
+                        Text(
+                          "Save",
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(color: AppColors.secondary),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

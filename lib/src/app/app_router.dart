@@ -23,6 +23,7 @@ import 'package:zyro/src/features/cards/ui/screens/verify_your_identity.dart';
 import 'package:zyro/src/features/cards/ui/screens/whats_your_account_for.dart';
 import 'package:zyro/src/features/cards/ui/screens/yearly_volume.dart';
 import 'package:zyro/src/features/home/ui/screens/home_screen.dart';
+import 'package:zyro/src/features/home/ui/screens/total_balance_screen.dart';
 import 'package:zyro/src/features/legal/ui/screens/terms_of_use_screen.dart';
 import 'package:zyro/src/features/main/ui/screens/main_screen.dart';
 import 'package:zyro/src/features/onboarding/ui/screens/onboarding_screen.dart';
@@ -99,6 +100,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.wallet,
         builder: (context, state) => const WalletScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.totalBalance,
+        builder: (context, state) => const TotalBalanceScreen(),
       ),
       GoRoute(
         path: AppRoutes.cards,

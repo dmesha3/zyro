@@ -187,7 +187,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 ),
                               ),
                               child: IconButton(
-                                onPressed: () {},
+                                onPressed: () {
+                                  context.push(AppRoutes.totalBalance);
+                                },
                                 padding: EdgeInsets.zero,
                                 icon: const HugeIcon(
                                   icon: HugeIcons.strokeRoundedAnalytics03,

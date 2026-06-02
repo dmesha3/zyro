@@ -42,7 +42,7 @@ class _AddCashBalanceState extends State<AddCashBalance>
                     keyboardType:
                         const TextInputType.numberWithOptions(decimal: true),
                     inputFormatters: [
-                      FilteringTextInputFormatter.allow(RegExp(r'[\d.]')),
+                      _ThousandsFormatter(),
                     ],
                     textAlign: TextAlign.end,
                     style: Theme.of(context).textTheme.headlineLarge?.copyWith(
@@ -67,6 +67,48 @@ class _AddCashBalanceState extends State<AddCashBalance>
           ),
         ),
       ),
+    );
+  }
+}
+
+class _ThousandsFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    final text = newValue.text.replaceAll(RegExp(r'[^\d.]'), '');
+    if (text.isEmpty) return TextEditingValue.empty;
+
+    final dotIndex = text.indexOf('.');
+    String intPart;
+    String? decPart;
+
+    if (dotIndex == -1) {
+      intPart = text;
+    } else {
+      intPart = text.substring(0, dotIndex);
+      decPart = text.substring(dotIndex + 1);
+    }
+
+    if (intPart.isEmpty) intPart = '0';
+    final buffer = StringBuffer();
+    for (var i = 0; i < intPart.length; i++) {
+      if (i > 0 && (intPart.length - i) % 3 == 0) buffer.write(',');
+      buffer.write(intPart[i]);
+    }
+
+    final formatted = buffer.toString();
+    final suffix = decPart != null ? '.$decPart' : '';
+    final result = '$formatted$suffix';
+
+    final commaCount = formatted.length - intPart.length;
+    final cursorPos = newValue.selection.end + commaCount;
+    final clamped = cursorPos.clamp(0, result.length);
+
+    return TextEditingValue(
+      text: result,
+      selection: TextSelection.collapsed(offset: clamped),
     );
   }
 }

@@ -1,4 +1,3 @@
-import 'package:custom_refresh_indicator/custom_refresh_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,6 +5,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
+import 'package:zyro/src/core/widgets/app_refresh_indicator.dart';
 import 'package:zyro/src/core/widgets/loading_view.dart';
 import 'package:zyro/src/features/home/ui/controllers/dashboard_controller.dart';
 
@@ -107,39 +107,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ),
               Expanded(
-                child: CustomRefreshIndicator(
+                child: AppRefreshIndicator(
                   onRefresh: () async {
                     ref.invalidate(dashboardControllerProvider);
-                  },
-                  builder: (context, child, controller) {
-                    return Stack(
-                      children: [
-                        if (!controller.isIdle)
-                          Positioned(
-                            top: 35.0 * controller.value,
-                            left: 0,
-                            right: 0,
-                            child: Center(
-                              child: Opacity(
-                                opacity: controller.value.clamp(0.0, 1.0),
-                                child: Transform.rotate(
-                                  angle: controller.value *
-                                      6.28, // Rotates 360 deg
-                                  child: const HugeIcon(
-                                    icon: HugeIcons.strokeRoundedLoading03,
-                                    color: AppColors.textPrimary,
-                                    size: 30,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        Transform.translate(
-                          offset: Offset(0, 80.0 * controller.value),
-                          child: child,
-                        ),
-                      ],
-                    );
                   },
                   child: ListView(
                     padding: const EdgeInsets.fromLTRB(

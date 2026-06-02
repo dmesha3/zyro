@@ -92,6 +92,31 @@ class MockDashboardRepository implements DashboardRepository {
           date: now.subtract(const Duration(days: 2)),
           icon: Icons.play_circle_fill_rounded,
         ),
+        TransactionItem(
+          id: 'electricity',
+          title: 'Electricity',
+          subtitle: 'Bill payment',
+          amount: -50000,
+          date: now.subtract(const Duration(days: 1)),
+          icon: Icons.bolt_rounded,
+        ),
+        TransactionItem(
+          id: 'salary',
+          title: 'Receive transfer',
+          subtitle: 'Money in',
+          amount: 334000,
+          date: now.subtract(const Duration(hours: 4)),
+          icon: Icons.call_received_rounded,
+          isCredit: true,
+        ),
+        TransactionItem(
+          id: 'netflix',
+          title: 'Netflix Premium',
+          subtitle: 'Subscription',
+          amount: -22990,
+          date: now.subtract(const Duration(days: 2)),
+          icon: Icons.play_circle_fill_rounded,
+        ),
       ],
       contacts: const [
         QuickContact(

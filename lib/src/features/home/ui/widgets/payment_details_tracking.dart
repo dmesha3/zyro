@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
+
+enum _TrackingStepStatus { done, current, future }
 
 class PaymentDetailsTracking extends StatelessWidget {
   const PaymentDetailsTracking({super.key});
@@ -13,16 +16,24 @@ class PaymentDetailsTracking extends StatelessWidget {
         _TrackingItem(
           date: "Tuesday, May 6 at 5:53 PM",
           description: "You set up your transfer",
+          status: _TrackingStepStatus.done,
+          isFirst: true,
+        ),
+        _TrackingItem(
+          date: "Tuesday, May 6 at 5:56 PM",
+          description: "We received your TZS",
+          status: _TrackingStepStatus.done,
           isFirst: true,
         ),
         _TrackingItem(
           date: "Wednesday, May 7 at 9:15 AM",
           description: "Payment processing",
-          isDashed: true,
+          status: _TrackingStepStatus.current,
         ),
         _TrackingItem(
           date: "Thursday, May 8 at 2:30 PM",
           description: "Transfer completed",
+          status: _TrackingStepStatus.future,
           isLast: true,
         ),
       ],
@@ -34,16 +45,57 @@ class _TrackingItem extends StatelessWidget {
   const _TrackingItem({
     required this.date,
     required this.description,
+    required this.status,
     this.isFirst = false,
     this.isLast = false,
-    this.isDashed = false,
   });
 
   final String date;
   final String description;
+  final _TrackingStepStatus status;
   final bool isFirst;
   final bool isLast;
-  final bool isDashed;
+
+  Widget _buildIndicator() {
+    switch (status) {
+      case _TrackingStepStatus.done:
+        return Container(
+          width: 20,
+          height: 20,
+          decoration: const BoxDecoration(
+            color: AppColors.background,
+            shape: BoxShape.circle,
+          ),
+          child: const HugeIcon(
+            icon: HugeIcons.strokeRoundedTick01,
+            color: AppColors.secondary,
+            size: 12,
+          ),
+        );
+      case _TrackingStepStatus.current:
+        return Container(
+          width: 12,
+          height: 12,
+          decoration: const BoxDecoration(
+            color: AppColors.primary,
+            shape: BoxShape.circle,
+          ),
+        );
+      case _TrackingStepStatus.future:
+        return Container(
+          width: 12,
+          height: 12,
+          decoration: BoxDecoration(
+            color: AppColors.transparent,
+            shape: BoxShape.circle,
+            border: Border.all(
+              color: AppColors.primary.withOpacity(0.4),
+              width: 1.5,
+            ),
+          ),
+        );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -55,16 +107,9 @@ class _TrackingItem extends StatelessWidget {
             width: 20,
             child: Column(
               children: [
-                if (!isFirst) _ConnectorLine(isDashed: isDashed),
-                Container(
-                  width: 12,
-                  height: 12,
-                  decoration: const BoxDecoration(
-                    color: AppColors.primary,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                if (!isLast) _ConnectorLine(isDashed: isDashed),
+                if (!isFirst) _ConnectorLine(status: status),
+                _buildIndicator(),
+                if (!isLast) _ConnectorLine(status: status),
               ],
             ),
           ),
@@ -97,12 +142,13 @@ class _TrackingItem extends StatelessWidget {
 }
 
 class _ConnectorLine extends StatelessWidget {
-  const _ConnectorLine({this.isDashed = false});
+  const _ConnectorLine({required this.status});
 
-  final bool isDashed;
+  final _TrackingStepStatus status;
 
   @override
   Widget build(BuildContext context) {
+    final isDashed = status == _TrackingStepStatus.future;
     return Expanded(
       child: isDashed
           ? CustomPaint(

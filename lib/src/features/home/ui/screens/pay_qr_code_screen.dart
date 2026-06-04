@@ -18,63 +18,67 @@ class PayQrCodeScreen extends StatelessWidget {
         leadingType: CustomAppBarLeading.back,
       ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSizes.screenPadding),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "Pay with a QR Code",
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-              ),
-              const SizedBox(height: AppSizes.md),
-              Text(
-                "Save and upload this QR code to your banking apps Scan & Pay to complete this transfer",
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(),
-              ),
-              Image.asset(
-                "assets/images/pay_qr_code.png",
-                fit: BoxFit.contain,
-              ),
-              Center(
-                child: IntrinsicWidth(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSizes.md,
-                      vertical: AppSizes.xs,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.primary.withOpacity(0.5),
-                      borderRadius: BorderRadius.circular(AppSizes.radius4xl),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const CircleAvatar(
-                          radius: 16,
-                          backgroundColor: AppColors.transparent,
-                          child: HugeIcon(
-                            icon: HugeIcons.strokeRoundedDownload01,
-                            color: AppColors.secondary,
-                            size: 18,
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(AppSizes.screenPadding),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Pay with a QR Code",
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                ),
+                const SizedBox(height: AppSizes.md),
+                Text(
+                  "Save and upload this QR code to your banking apps Scan & Pay to complete this transfer",
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(),
+                ),
+                Image.asset(
+                  "assets/images/pay_qr_code.png",
+                  fit: BoxFit.contain,
+                ),
+                Center(
+                  child: IntrinsicWidth(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSizes.md,
+                        vertical: AppSizes.xs,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withOpacity(0.5),
+                        borderRadius: BorderRadius.circular(AppSizes.radius4xl),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const CircleAvatar(
+                            radius: 16,
+                            backgroundColor: AppColors.transparent,
+                            child: HugeIcon(
+                              icon: HugeIcons.strokeRoundedDownload01,
+                              color: AppColors.secondary,
+                              size: 18,
+                            ),
                           ),
-                        ),
-                        Text(
-                          "Save",
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium
-                              ?.copyWith(color: AppColors.secondary),
-                        ),
-                      ],
+                          Text(
+                            "Save",
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(color: AppColors.secondary),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
+                const SizedBox(height: AppSizes.xxl),
+                _disclamer()
+              ],
+            ),
           ),
         ),
       ),
@@ -114,4 +118,28 @@ class PayQrCodeScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget _disclamer() {
+  return Container(
+    padding: const EdgeInsets.symmetric(
+      horizontal: AppSizes.lg,
+      vertical: AppSizes.lg,
+    ),
+    decoration: BoxDecoration(
+      color: AppColors.gray,
+    ),
+    child: Row(
+      children: [
+        CircleAvatar(
+          backgroundColor: AppColors.warning.withOpacity(0.4),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedExclamationMark,
+            color: AppColors.black,
+            size: 20,
+          ),
+        ),
+      ],
+    ),
+  );
 }

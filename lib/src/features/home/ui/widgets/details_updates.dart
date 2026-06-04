@@ -4,7 +4,6 @@ import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/app_segmented_control.dart';
 import 'package:zyro/src/features/home/domain/entities/finance_entities.dart';
 import 'package:zyro/src/features/home/ui/widgets/payment_details_tracking.dart';
-import 'package:zyro/src/features/home/ui/widgets/transaction_tile.dart';
 
 class DetailsUpdates extends StatefulWidget {
   const DetailsUpdates({
@@ -24,6 +23,7 @@ class _DetailsUpdatesState extends State<DetailsUpdates> {
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AppSegmentedControl<int>(
           selectedIndex: _selectedIndex,
@@ -53,9 +53,11 @@ class _DetailsUpdatesState extends State<DetailsUpdates> {
         ),
         const SizedBox(height: AppSizes.lg),
         if (_selectedIndex == 0)
-          const Padding(
-            padding: EdgeInsets.only(bottom: AppSizes.md),
-            child: PaymentDetailsTracking(),
+          const Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              PaymentDetailsTracking(),
+            ],
           )
         else
           Column(

@@ -32,7 +32,13 @@ class PaymentDetailsTracking extends StatelessWidget {
         ),
         _TrackingItem(
           date: "Thursday, May 8 at 2:30 PM",
-          description: "Transfer completed",
+          description: "We pay out your TZS",
+          status: _TrackingStepStatus.future,
+          isLast: true,
+        ),
+        _TrackingItem(
+          date: "Thursday, May 8 at 2:30 PM",
+          description: "9998880000 receives your TZS",
           status: _TrackingStepStatus.future,
           isLast: true,
         ),
@@ -133,10 +139,10 @@ class _TrackingItem extends StatelessWidget {
                 Text(
                   description,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontWeight: status == _TrackingStepStatus.current
-                        ? FontWeight.w600
-                        : null,
-                  ),
+                        fontWeight: status == _TrackingStepStatus.current
+                            ? FontWeight.w600
+                            : null,
+                      ),
                 ),
                 const SizedBox(height: AppSizes.lg),
               ],

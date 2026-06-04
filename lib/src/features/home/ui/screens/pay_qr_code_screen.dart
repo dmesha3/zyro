@@ -76,10 +76,14 @@ class PayQrCodeScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: AppSizes.xxl),
-                _disclaimer(),
+                const _Disclaimer(),
                 const SizedBox(height: AppSizes.md),
-                const Text(
+                Text(
                   "Or manually enter these details into your bank app",
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyLarge
+                      ?.copyWith(color: AppColors.textSecondary),
                 ),
                 const SizedBox(height: AppSizes.xl),
                 const PaymentDetailRow(
@@ -149,35 +153,44 @@ class PayQrCodeScreen extends StatelessWidget {
   }
 }
 
-Widget _disclaimer() {
-  return Container(
-    padding: const EdgeInsets.symmetric(
-      horizontal: AppSizes.lg,
-      vertical: AppSizes.lg,
-    ),
-    decoration: BoxDecoration(
-        color: AppColors.gray,
-        borderRadius: BorderRadius.circular(AppSizes.lg)),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        CircleAvatar(
-          backgroundColor: AppColors.warning.withOpacity(0.4),
-          child: const HugeIcon(
-            icon: HugeIcons.strokeRoundedExclamationMark,
-            color: AppColors.black,
-            size: 20,
+class _Disclaimer extends StatelessWidget {
+  const _Disclaimer();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSizes.lg,
+        vertical: AppSizes.lg,
+      ),
+      decoration: BoxDecoration(
+          color: AppColors.gray,
+          borderRadius: BorderRadius.circular(AppSizes.lg)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CircleAvatar(
+            backgroundColor: AppColors.warning.withOpacity(0.4),
+            child: const HugeIcon(
+              icon: HugeIcons.strokeRoundedExclamationMark,
+              color: AppColors.black,
+              size: 20,
+            ),
           ),
-        ),
-        const SizedBox(width: AppSizes.md),
-        const Expanded(
-          child: Text(
-            "For your payment to be accepted, you must pay from a bank account in the same name as your Zyro account: 9000999",
+          const SizedBox(width: AppSizes.md),
+          Expanded(
+            child: Text(
+              "For your payment to be accepted, you must pay from a bank account in the same name as your Zyro account: 9000999",
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyLarge
+                  ?.copyWith(color: AppColors.textSecondary),
+            ),
           ),
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }
 
 class PaymentDetail {
@@ -198,7 +211,13 @@ class PaymentDetailRow extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(detail.label, style: Theme.of(context).textTheme.bodyMedium),
+          Text(
+            detail.label,
+            style: Theme.of(context)
+                .textTheme
+                .bodyLarge
+                ?.copyWith(color: AppColors.textSecondary),
+          ),
           const SizedBox(height: AppSizes.xs),
           Text(
             detail.value,

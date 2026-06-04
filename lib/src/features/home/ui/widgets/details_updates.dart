@@ -1,6 +1,4 @@
-import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/app_segmented_control.dart';
@@ -32,7 +30,7 @@ class _DetailsUpdatesState extends State<DetailsUpdates> {
             0: Padding(
               padding: const EdgeInsets.symmetric(vertical: 6),
               child: Text(
-                "Transactions",
+                "Details",
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: _selectedIndex == 0 ? AppColors.textPrimary : null,
                       fontWeight: _selectedIndex == 0 ? FontWeight.w500 : null,
@@ -42,7 +40,7 @@ class _DetailsUpdatesState extends State<DetailsUpdates> {
             1: Padding(
               padding: const EdgeInsets.symmetric(vertical: 6),
               child: Text(
-                "Options",
+                "Updates",
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: _selectedIndex == 1 ? AppColors.textPrimary : null,
                       fontWeight: _selectedIndex == 1 ? FontWeight.w500 : null,
@@ -61,19 +59,50 @@ class _DetailsUpdatesState extends State<DetailsUpdates> {
             )
         else
           Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _OptionTile(
-                icon: HugeIcons.strokeRoundedMoney01,
-                title: "Earn a return",
-                description: "Earn up to 3.7% interest p.a. on your cash",
-                onTap: () {},
+              Text(
+                "Transaction details",
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w500,
+                    ),
               ),
-              const SizedBox(height: AppSizes.md),
-              _OptionTile(
-                icon: HugeIcons.strokeRoundedMoneyExchange01,
-                title: "Auto conversion",
-                description: "Set a rule to automatically convert currencies",
-                onTap: () {},
+              const SizedBox(
+                height: AppSizes.lg,
+              ),
+              const _TransactionDetailRow(
+                label: "You'll pay",
+                value: "10,000 TZS",
+              ),
+              const SizedBox(
+                height: AppSizes.md,
+              ),
+              const _TransactionDetailRow(
+                label: "Zyro's fees",
+                value: "0 TZS",
+              ),
+              const SizedBox(
+                height: AppSizes.md,
+              ),
+              const Divider(),
+              const SizedBox(
+                height: AppSizes.md,
+              ),
+              const _TransactionDetailRow(
+                label: "Amount to be added",
+                value: "10,000 TZS",
+                bold: true,
+              ),
+              const SizedBox(
+                height: AppSizes.md,
+              ),
+              const Divider(),
+              const SizedBox(
+                height: AppSizes.md,
+              ),
+              const _TransactionDetailRow(
+                label: "Transaction number",
+                value: "#134820053829",
               ),
             ],
           ),
@@ -82,87 +111,37 @@ class _DetailsUpdatesState extends State<DetailsUpdates> {
   }
 }
 
-class _OptionTile extends StatelessWidget {
-  const _OptionTile({
-    required this.icon,
-    required this.title,
-    required this.description,
-    required this.onTap,
+class _TransactionDetailRow extends StatelessWidget {
+  const _TransactionDetailRow({
+    required this.label,
+    required this.value,
+    this.bold = false,
   });
 
-  final List<List<dynamic>> icon;
-  final String title;
-  final String description;
-  final VoidCallback onTap;
+  final String label;
+  final String value;
+  final bool bold;
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: DottedBorder(
-        color: AppColors.black.withOpacity(0.2),
-        strokeWidth: 1.5,
-        dashPattern: const [5, 4],
-        borderType: BorderType.RRect,
-        radius: const Radius.circular(AppSizes.radiusMd),
-        child: Container(
-          padding: const EdgeInsets.all(AppSizes.md),
-          decoration: BoxDecoration(
-            color: AppColors.background,
-            borderRadius: BorderRadius.circular(AppSizes.radiusMd),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: AppColors.textPrimary.withOpacity(0.2),
-                    width: 1.5,
-                  ),
-                ),
-                child: Center(
-                  child: HugeIcon(
-                    icon: icon,
-                    color: AppColors.textPrimary.withOpacity(0.5),
-                    size: 20,
-                  ),
-                ),
-              ),
-              const SizedBox(width: AppSizes.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: Theme.of(context)
-                          .textTheme
-                          .bodyMedium
-                          ?.copyWith(fontWeight: FontWeight.w500),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      description,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: AppColors.textPrimary.withOpacity(0.5),
-                          ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: AppSizes.sm),
-              const HugeIcon(
-                icon: HugeIcons.strokeRoundedArrowRight01,
-                color: AppColors.textPrimary,
-                size: 20,
-              ),
-            ],
-          ),
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          label,
+          style: Theme.of(context)
+              .textTheme
+              .bodyLarge
+              ?.copyWith(color: AppColors.textSecondary),
         ),
-      ),
+        Text(
+          value,
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                fontWeight: bold ? FontWeight.w600 : FontWeight.w400,
+                color: AppColors.textPrimary,
+              ),
+        ),
+      ],
     );
   }
 }

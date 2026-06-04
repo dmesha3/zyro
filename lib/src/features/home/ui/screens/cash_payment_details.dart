@@ -18,9 +18,28 @@ class CashPaymentDetails extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final summary = ref.watch(dashboardControllerProvider);
     return Scaffold(
-      appBar: const CustomAppBar(
+      appBar: CustomAppBar(
         title: '',
         leadingType: CustomAppBarLeading.back,
+        actions: [
+          GestureDetector(
+            onTap: () {},
+            child: const HugeIcon(
+              icon: HugeIcons.strokeRoundedHelpCircle,
+              color: AppColors.black,
+              size: 22,
+            ),
+          ),
+          const SizedBox(width: AppSizes.sm),
+          GestureDetector(
+            onTap: () {},
+            child: const HugeIcon(
+              icon: HugeIcons.strokeRoundedMoreHorizontal,
+              color: AppColors.black,
+              size: 22,
+            ),
+          ),
+        ],
       ),
       body: SafeArea(
         child: summary.when(

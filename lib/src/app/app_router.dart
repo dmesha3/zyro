@@ -24,6 +24,7 @@ import 'package:zyro/src/features/cards/ui/screens/whats_your_account_for.dart';
 import 'package:zyro/src/features/cards/ui/screens/yearly_volume.dart';
 import 'package:zyro/src/features/home/ui/screens/add_cash_balance_screen.dart';
 import 'package:zyro/src/features/home/ui/screens/cash_balance_screen.dart';
+import 'package:zyro/src/features/home/ui/screens/cash_payment_details.dart';
 import 'package:zyro/src/features/home/ui/screens/home_screen.dart';
 import 'package:zyro/src/features/home/ui/screens/interest_screen.dart';
 import 'package:zyro/src/features/home/ui/screens/pay_qr_code_screen.dart';
@@ -120,6 +121,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.payQrCode,
         builder: (context, state) => const PayQrCodeScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.cashPaymentDetails,
+        builder: (context, state) => const CashPaymentDetails(),
       ),
       GoRoute(
         path: AppRoutes.interestBalacne,

@@ -130,7 +130,7 @@ class PayQrCodeScreen extends StatelessWidget {
               PrimaryButton(
                 label: "I have already paid",
                 onPressed: () {
-                  context.push(AppRoutes.customizeYourCard);
+                  context.push(AppRoutes.cashPaymentDetails);
                 },
               ),
               const SizedBox(height: AppSizes.md),
@@ -138,7 +138,7 @@ class PayQrCodeScreen extends StatelessWidget {
                 label: "I will pay later",
                 backgroundColor: AppColors.primary.withOpacity(0.3),
                 onPressed: () {
-                  context.push(AppRoutes.customizeYourCard);
+                  context.push(AppRoutes.cashPaymentDetails);
                 },
               ),
             ],

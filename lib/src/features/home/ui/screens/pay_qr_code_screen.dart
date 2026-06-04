@@ -76,7 +76,15 @@ class PayQrCodeScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: AppSizes.xxl),
-                _disclamer()
+                _disclamer(),
+                const SizedBox(height: AppSizes.md),
+                Text(
+                  "Or manually enter these details into your bank app",
+                ),
+                const SizedBox(height: AppSizes.xl),
+
+                // items
+                
               ],
             ),
           ),
@@ -127,16 +135,23 @@ Widget _disclamer() {
       vertical: AppSizes.lg,
     ),
     decoration: BoxDecoration(
-      color: AppColors.gray,
-    ),
+        color: AppColors.gray,
+        borderRadius: BorderRadius.circular(AppSizes.lg)),
     child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CircleAvatar(
           backgroundColor: AppColors.warning.withOpacity(0.4),
-          child: HugeIcon(
+          child: const HugeIcon(
             icon: HugeIcons.strokeRoundedExclamationMark,
             color: AppColors.black,
             size: 20,
+          ),
+        ),
+        const SizedBox(width: AppSizes.md),
+        const Expanded(
+          child: Text(
+            "For your payment to be accepted, you must pay from a bank account in the same name as your Zyro account: 9000999",
           ),
         ),
       ],

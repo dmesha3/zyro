@@ -33,7 +33,7 @@ class PayQrCodeScreen extends StatelessWidget {
                 const SizedBox(height: AppSizes.md),
                 Text(
                   "Save and upload this QR code to your banking apps Scan & Pay to complete this transfer",
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(),
+                  style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 Image.asset(
                   "assets/images/pay_qr_code.png",
@@ -76,15 +76,36 @@ class PayQrCodeScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: AppSizes.xxl),
-                _disclamer(),
+                _disclaimer(),
                 const SizedBox(height: AppSizes.md),
-                Text(
+                const Text(
                   "Or manually enter these details into your bank app",
                 ),
                 const SizedBox(height: AppSizes.xl),
-
-                // items
-                
+                const PaymentDetailRow(
+                  detail: PaymentDetail(
+                    "Virtual Payment Address (VPA)",
+                    "UE12KJ9MP29IN#ZYRO",
+                  ),
+                ),
+                const PaymentDetailRow(
+                  detail: PaymentDetail(
+                    "Entity name",
+                    "ZYRO EAST-AFRICAN CO LTD",
+                  ),
+                ),
+                const PaymentDetailRow(
+                  detail: PaymentDetail(
+                    "Amount",
+                    "10,000 TZS",
+                  ),
+                ),
+                const PaymentDetailRow(
+                  detail: PaymentDetail(
+                    "Reference",
+                    "P9988032828",
+                  ),
+                ),
               ],
             ),
           ),
@@ -128,7 +149,7 @@ class PayQrCodeScreen extends StatelessWidget {
   }
 }
 
-Widget _disclamer() {
+Widget _disclaimer() {
   return Container(
     padding: const EdgeInsets.symmetric(
       horizontal: AppSizes.lg,
@@ -157,4 +178,34 @@ Widget _disclamer() {
       ],
     ),
   );
+}
+
+class PaymentDetail {
+  const PaymentDetail(this.label, this.value);
+  final String label;
+  final String value;
+}
+
+class PaymentDetailRow extends StatelessWidget {
+  const PaymentDetailRow({required this.detail, super.key});
+
+  final PaymentDetail detail;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSizes.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(detail.label, style: Theme.of(context).textTheme.bodyMedium),
+          const SizedBox(height: AppSizes.xs),
+          Text(
+            detail.value,
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+        ],
+      ),
+    );
+  }
 }

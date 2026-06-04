@@ -132,7 +132,11 @@ class _TrackingItem extends StatelessWidget {
                   ),
                 Text(
                   description,
-                  style: Theme.of(context).textTheme.bodyMedium,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: status == _TrackingStepStatus.current
+                        ? FontWeight.w600
+                        : null,
+                  ),
                 ),
                 const SizedBox(height: AppSizes.lg),
               ],

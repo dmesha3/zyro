@@ -101,6 +101,8 @@ class CashPaymentDetails extends ConsumerWidget {
                 ),
                 child: PrimaryButton(
                   label: "Cancel transfer",
+                  backgroundColor: AppColors.error.withOpacity(0.2),
+                  textColor: AppColors.error,
                   onPressed: () {
                     context.push(AppRoutes.customizeYourCard);
                   },

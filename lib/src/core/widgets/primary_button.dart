@@ -7,6 +7,7 @@ class PrimaryButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.backgroundColor,
+    this.textColor,
     this.icon,
     this.prefix,
     this.suffix,
@@ -16,6 +17,7 @@ class PrimaryButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
   final Color? backgroundColor;
+  final Color? textColor;
   final IconData? icon;
   final Widget? prefix;
   final Widget? suffix;
@@ -31,7 +33,7 @@ class PrimaryButton extends StatelessWidget {
         onPressed: onPressed,
         style: FilledButton.styleFrom(
           backgroundColor: backgroundColor ?? AppColors.primary,
-          foregroundColor: AppColors.black,
+          foregroundColor: textColor ?? AppColors.black,
           disabledBackgroundColor: AppColors.border,
           disabledForegroundColor: AppColors.textSecondary,
           shape: RoundedRectangleBorder(

@@ -17,27 +17,25 @@ class PaymentDetailsTracking extends StatelessWidget {
           date: "Tuesday, May 6 at 5:53 PM",
           description: "You set up your transfer",
           status: _TrackingStepStatus.done,
-          isFirst: true,
         ),
+        _TrackingConnector(),
         _TrackingItem(
           date: "Tuesday, May 6 at 5:56 PM",
           description: "We received your TZS",
           status: _TrackingStepStatus.done,
-          isFirst: true,
         ),
+        _TrackingConnector(),
         _TrackingItem(
-          date: "Wednesday, May 7 at 9:15 AM",
           description: "Payment processing",
           status: _TrackingStepStatus.current,
         ),
+        _TrackingConnector(isDashed: true),
         _TrackingItem(
-          date: "Thursday, May 8 at 2:30 PM",
           description: "We pay out your TZS",
           status: _TrackingStepStatus.future,
-          isLast: true,
         ),
+        _TrackingConnector(isDashed: true),
         _TrackingItem(
-          date: "Thursday, May 8 at 2:30 PM",
           description: "9998880000 receives your TZS",
           status: _TrackingStepStatus.future,
           isLast: true,
@@ -49,17 +47,15 @@ class PaymentDetailsTracking extends StatelessWidget {
 
 class _TrackingItem extends StatelessWidget {
   const _TrackingItem({
-    required this.date,
+    this.date,
     required this.description,
     required this.status,
-    this.isFirst = false,
     this.isLast = false,
   });
 
-  final String date;
+  final String? date;
   final String description;
   final _TrackingStepStatus status;
-  final bool isFirst;
   final bool isLast;
 
   Widget _buildIndicator() {
@@ -105,73 +101,76 @@ class _TrackingItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 20,
-            child: Column(
-              children: [
-                if (!isFirst) _ConnectorLine(status: status),
-                _buildIndicator(),
-                if (!isLast) _ConnectorLine(status: status),
-              ],
-            ),
-          ),
-          const SizedBox(width: AppSizes.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 2),
-                if (status == _TrackingStepStatus.done)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 4),
-                    child: Text(
-                      date,
-                      style: Theme.of(context)
-                          .textTheme
-                          .bodySmall
-                          ?.copyWith(color: AppColors.textSecondary),
-                    ),
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        SizedBox(
+          width: 20,
+          child: Center(child: _buildIndicator()),
+        ),
+        const SizedBox(width: AppSizes.md),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 2),
+              Visibility(
+                visible: status == _TrackingStepStatus.done,
+                maintainState: true,
+                maintainSize: true,
+                maintainAnimation: true,
+                maintainSemantics: true,
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Text(
+                    date ?? ' ',
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyLarge
+                        ?.copyWith(color: AppColors.textSecondary),
                   ),
-                Text(
-                  description,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontWeight: status == _TrackingStepStatus.current
-                            ? FontWeight.w600
-                            : null,
-                      ),
                 ),
-                const SizedBox(height: AppSizes.lg),
-              ],
-            ),
+              ),
+              Text(
+                description,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      fontWeight: status == _TrackingStepStatus.current
+                          ? FontWeight.w600
+                          : null,
+                    ),
+              ),
+              if (!isLast) const SizedBox(height: AppSizes.lg),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
 
-class _ConnectorLine extends StatelessWidget {
-  const _ConnectorLine({required this.status});
+class _TrackingConnector extends StatelessWidget {
+  const _TrackingConnector({this.isDashed = false});
 
-  final _TrackingStepStatus status;
+  final bool isDashed;
 
   @override
   Widget build(BuildContext context) {
-    final isDashed = status == _TrackingStepStatus.future;
-    return Expanded(
-      child: isDashed
-          ? CustomPaint(
-              painter: _DashedLinePainter(),
-              child: const SizedBox(width: 1.5),
-            )
-          : Container(
-              width: 1.5,
-              color: AppColors.primary.withOpacity(0.4),
-            ),
+    return SizedBox(
+      height: AppSizes.xl,
+      width: 20,
+      child: Center(
+        child: SizedBox(
+          width: 1.5,
+          height: double.infinity,
+          child: isDashed
+              ? CustomPaint(
+                  painter: _DashedLinePainter(),
+                )
+              : ColoredBox(
+                  color: AppColors.primary.withOpacity(0.4),
+                ),
+        ),
+      ),
     );
   }
 }

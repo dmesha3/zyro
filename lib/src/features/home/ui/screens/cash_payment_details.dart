@@ -11,11 +11,18 @@ import 'package:zyro/src/core/widgets/primary_button.dart';
 import 'package:zyro/src/features/home/ui/controllers/dashboard_controller.dart';
 import 'package:zyro/src/features/home/ui/widgets/details_updates.dart';
 
-class CashPaymentDetails extends ConsumerWidget {
+class CashPaymentDetails extends ConsumerStatefulWidget {
   const CashPaymentDetails({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<CashPaymentDetails> createState() => _CashPaymentDetailsState();
+}
+
+class _CashPaymentDetailsState extends ConsumerState<CashPaymentDetails> {
+  int _selectedTab = 0;
+
+  @override
+  Widget build(BuildContext context) {
     final summary = ref.watch(dashboardControllerProvider);
     return Scaffold(
       appBar: CustomAppBar(
@@ -104,7 +111,11 @@ class CashPaymentDetails extends ConsumerWidget {
                           ),
                           const SizedBox(height: AppSizes.xxl),
                           const SizedBox(height: AppSizes.md),
-                          DetailsUpdates(transactions: data.transactions),
+                          DetailsUpdates(
+                            transactions: data.transactions,
+                            onTabChanged: (v) =>
+                                setState(() => _selectedTab = v),
+                          ),
                         ],
                       ),
                     ),
@@ -118,14 +129,19 @@ class CashPaymentDetails extends ConsumerWidget {
                   AppSizes.screenPadding,
                   AppSizes.lg,
                 ),
-                child: PrimaryButton(
-                  label: "Cancel transfer",
-                  backgroundColor: AppColors.error.withOpacity(0.2),
-                  textColor: AppColors.error,
-                  onPressed: () {
-                    context.push(AppRoutes.customizeYourCard);
-                  },
-                ),
+                child: _selectedTab == 0
+                    ? PrimaryButton(
+                        label: "Cancel transfer",
+                        backgroundColor: AppColors.error.withOpacity(0.2),
+                        textColor: AppColors.error,
+                        onPressed: () {
+                          context.push(AppRoutes.customizeYourCard);
+                        },
+                      )
+                    : PrimaryButton(
+                        label: "Get receipt",
+                        onPressed: () {},
+                      ),
               ),
             ],
           ),

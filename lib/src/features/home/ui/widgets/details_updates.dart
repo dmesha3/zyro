@@ -8,10 +8,12 @@ import 'package:zyro/src/features/home/ui/widgets/payment_details_tracking.dart'
 class DetailsUpdates extends StatefulWidget {
   const DetailsUpdates({
     required this.transactions,
+    this.onTabChanged,
     super.key,
   });
 
   final List<TransactionItem> transactions;
+  final ValueChanged<int>? onTabChanged;
 
   @override
   State<DetailsUpdates> createState() => _DetailsUpdatesState();
@@ -19,6 +21,11 @@ class DetailsUpdates extends StatefulWidget {
 
 class _DetailsUpdatesState extends State<DetailsUpdates> {
   int _selectedIndex = 0;
+
+  void _onValueChanged(int v) {
+    setState(() => _selectedIndex = v);
+    widget.onTabChanged?.call(v);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +56,7 @@ class _DetailsUpdatesState extends State<DetailsUpdates> {
               ),
             ),
           },
-          onValueChanged: (v) => setState(() => _selectedIndex = v),
+          onValueChanged: _onValueChanged,
         ),
         const SizedBox(height: AppSizes.lg),
         if (_selectedIndex == 0)

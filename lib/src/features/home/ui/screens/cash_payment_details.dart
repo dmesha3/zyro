@@ -25,6 +25,7 @@ class _CashPaymentDetailsState extends ConsumerState<CashPaymentDetails> {
   Widget build(BuildContext context) {
     final summary = ref.watch(dashboardControllerProvider);
     return Scaffold(
+      extendBodyBehindAppBar: true,
       appBar: CustomAppBar(
         title: '',
         leadingType: CustomAppBarLeading.back,

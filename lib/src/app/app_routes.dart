@@ -6,6 +6,7 @@ class AppRoutes {
   // auth
   static const onboarding = '/onboarding';
   static const register = '/register';
+  static const login = '/login';
   static const phone = '/phone';
   static const terms = '/terms';
   static const privacy = '/privacy';

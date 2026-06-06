@@ -100,7 +100,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                   .completeOnboarding();
 
                               if (context.mounted) {
-                                context.go(AppRoutes.pinLogin);
+                                context.go(AppRoutes.login);
                               }
                             },
                           ),

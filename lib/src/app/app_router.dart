@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/features/auth/ui/screens/create_password_screen.dart';
+import 'package:zyro/src/features/auth/ui/screens/login_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/otp_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/personal_info_registration.dart';
 import 'package:zyro/src/features/auth/ui/screens/phone_number_screen.dart';
@@ -41,7 +42,7 @@ import 'package:zyro/src/features/wallet/ui/screens/wallet_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: AppRoutes.splash,
+    initialLocation: AppRoutes.onboarding,
     routes: [
       GoRoute(
         path: AppRoutes.splash,
@@ -54,6 +55,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.register,
         builder: (context, state) => const RegisterEmailPhoneScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.login,
+        builder: (context, state) => const LoginScreen(),
       ),
       GoRoute(
         path: AppRoutes.phone,

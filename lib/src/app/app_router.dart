@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zyro/src/app/app_routes.dart';
+import 'package:zyro/src/features/auth/ui/screens/choose_verification_method.dart';
 import 'package:zyro/src/features/auth/ui/screens/create_password_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/login_screen.dart';
 import 'package:zyro/src/features/auth/ui/screens/otp_screen.dart';
@@ -59,6 +60,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.login,
         builder: (context, state) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.chooseVerificationMethod,
+        builder: (context, state) => const ChooseVerificationMethod(),
       ),
       GoRoute(
         path: AppRoutes.phone,

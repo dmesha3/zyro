@@ -7,6 +7,7 @@ class AppRoutes {
   static const onboarding = '/onboarding';
   static const register = '/register';
   static const login = '/login';
+  static const chooseVerificationMethod = '/choose-verification-method';
   static const phone = '/phone';
   static const terms = '/terms';
   static const privacy = '/privacy';

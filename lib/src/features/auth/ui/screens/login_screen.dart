@@ -86,7 +86,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 label: 'Log in',
                 onPressed: () {
                   context.push(
-                    AppRoutes.otp,
+                    AppRoutes.chooseVerificationMethod,
                   );
                 },
               ),

@@ -5,6 +5,16 @@ import 'package:zyro/src/core/errors/app_exception.dart';
 import 'package:zyro/src/core/network/api_endpoints.dart';
 import 'package:zyro/src/core/storage/secure_storage_service.dart';
 
+extension JsonParser on Map<String, dynamic> {
+  T field<T>(String key) {
+    final value = this[key];
+    if (value is T) return value;
+    throw const AppException('Something went wrong. Please try again.');
+  }
+
+  T? fieldOrNull<T>(String key) => this[key] as T?;
+}
+
 final dioProvider = Provider<Dio>((ref) {
   final storage = ref.watch(secureStorageProvider);
   final dio = Dio(

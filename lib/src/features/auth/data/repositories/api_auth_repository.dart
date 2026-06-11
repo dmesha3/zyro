@@ -18,8 +18,8 @@ class ApiAuthRepository implements AuthRepository {
       ApiEndpoints.exists,
       data: ContactExist(contact: contact).toMap(),
     );
-    final data = response['data'] as Map<String, dynamic>?;
-    return data?['existing'] as bool? ?? false;
+    final data = response.fieldOrNull<Map<String, dynamic>>('data');
+    return data?.fieldOrNull<bool>('existing') ?? false;
   }
 
   @override
@@ -36,10 +36,10 @@ class ApiAuthRepository implements AuthRepository {
       ApiEndpoints.verifyOtp,
       data: {'phone': phoneNumber, 'otp': otp},
     );
-    final data = response['data'] as Map<String, dynamic>;
+    final data = response.field<Map<String, dynamic>>('data');
     final session = AuthSession(
-      accessToken: data['accessToken'] as String,
-      refreshToken: data['refreshToken'] as String,
+      accessToken: data.field<String>('accessToken'),
+      refreshToken: data.field<String>('refreshToken'),
     );
     await _storage.saveTokens(
       accessToken: session.accessToken,
@@ -55,12 +55,10 @@ class ApiAuthRepository implements AuthRepository {
       data: LoginRequest(contact: contact, password: password).toMap(),
     );
 
-    print("response: $response");
-
-    final data = response['data'] as Map<String, dynamic>;
+    final data = response.field<Map<String, dynamic>>('data');
     final session = AuthSession(
-      accessToken: data['access_token'] as String,
-      refreshToken: data['refresh_token'] as String,
+      accessToken: data.field<String>('access_token'),
+      refreshToken: data.field<String>('refresh_token'),
     );
     await _storage.saveTokens(
       accessToken: session.accessToken,
@@ -81,10 +79,10 @@ class ApiAuthRepository implements AuthRepository {
       ApiEndpoints.login,
       data: {'pin': pin},
     );
-    final data = response['data'] as Map<String, dynamic>;
+    final data = response.field<Map<String, dynamic>>('data');
     final session = AuthSession(
-      accessToken: data['accessToken'] as String,
-      refreshToken: data['refreshToken'] as String,
+      accessToken: data.field<String>('accessToken'),
+      refreshToken: data.field<String>('refreshToken'),
     );
     await _storage.saveTokens(
       accessToken: session.accessToken,

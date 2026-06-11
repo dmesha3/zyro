@@ -63,10 +63,10 @@ class _RegisterEmailPhoneScreenState
     }
     setState(() => _checking = true);
     try {
-      final existing = await ref.read(authRepositoryProvider).existsContact(contact);
+      final body = await ref.read(authRepositoryProvider).existsContact(contact);
       if (mounted) {
         setState(() {
-          _existing = existing;
+          _existing = body.data?['existing'] as bool? ?? false;
           _checking = false;
         });
       }

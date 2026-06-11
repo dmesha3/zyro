@@ -1,3 +1,5 @@
+import 'package:zyro/src/core/data/body_res.dart';
+import 'package:zyro/src/core/errors/app_exception.dart';
 import 'package:zyro/src/core/network/api_client.dart';
 import 'package:zyro/src/core/network/api_endpoints.dart';
 import 'package:zyro/src/core/storage/secure_storage_service.dart';
@@ -13,13 +15,11 @@ class ApiAuthRepository implements AuthRepository {
   final SecureStorageService _storage;
 
   @override
-  Future<bool> existsContact(String contact) async {
-    final response = await _apiClient.post(
+  Future<BodyRes> existsContact(String contact) async {
+    return _apiClient.post(
       ApiEndpoints.exists,
       data: ContactExist(contact: contact).toMap(),
     );
-    final data = response.fieldOrNull<Map<String, dynamic>>('data');
-    return data?.fieldOrNull<bool>('existing') ?? false;
   }
 
   @override
@@ -32,14 +32,14 @@ class ApiAuthRepository implements AuthRepository {
 
   @override
   Future<AuthSession> verifyOtp(String phoneNumber, String otp) async {
-    final response = await _apiClient.post(
+    final body = await _apiClient.post(
       ApiEndpoints.verifyOtp,
       data: {'phone': phoneNumber, 'otp': otp},
     );
-    final data = response.field<Map<String, dynamic>>('data');
+    final data = body.data!;
     final session = AuthSession(
-      accessToken: data.field<String>('accessToken'),
-      refreshToken: data.field<String>('refreshToken'),
+      accessToken: data['accessToken'] as String,
+      refreshToken: data['refreshToken'] as String,
     );
     await _storage.saveTokens(
       accessToken: session.accessToken,
@@ -50,15 +50,19 @@ class ApiAuthRepository implements AuthRepository {
 
   @override
   Future<AuthSession> login(String contact, String password) async {
-    final response = await _apiClient.post(
+    final body = await _apiClient.post(
       ApiEndpoints.login,
       data: LoginRequest(contact: contact, password: password).toMap(),
     );
 
-    final data = response.field<Map<String, dynamic>>('data');
+    if (body.error != null) {
+      throw AppException(body.error!.message);
+    }
+
+    final data = body.data!;
     final session = AuthSession(
-      accessToken: data.field<String>('access_token'),
-      refreshToken: data.field<String>('refresh_token'),
+      accessToken: data['access_token'] as String,
+      refreshToken: data['refresh_token'] as String,
     );
     await _storage.saveTokens(
       accessToken: session.accessToken,
@@ -75,14 +79,14 @@ class ApiAuthRepository implements AuthRepository {
 
   @override
   Future<AuthSession> loginWithPin(String pin) async {
-    final response = await _apiClient.post(
+    final body = await _apiClient.post(
       ApiEndpoints.login,
       data: {'pin': pin},
     );
-    final data = response.field<Map<String, dynamic>>('data');
+    final data = body.data!;
     final session = AuthSession(
-      accessToken: data.field<String>('accessToken'),
-      refreshToken: data.field<String>('refreshToken'),
+      accessToken: data['accessToken'] as String,
+      refreshToken: data['refreshToken'] as String,
     );
     await _storage.saveTokens(
       accessToken: session.accessToken,

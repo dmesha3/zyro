@@ -1,3 +1,4 @@
+import 'package:zyro/src/core/data/body_res.dart';
 import 'package:zyro/src/core/storage/secure_storage_service.dart';
 import 'package:zyro/src/features/auth/domain/entities/auth_session.dart';
 import 'package:zyro/src/features/auth/domain/repositories/auth_repository.dart';
@@ -8,9 +9,9 @@ class MockAuthRepository implements AuthRepository {
   final SecureStorageService _storage;
 
   @override
-  Future<bool> existsContact(String contact) async {
+  Future<BodyRes> existsContact(String contact) async {
     await Future<void>.delayed(const Duration(milliseconds: 300));
-    return false;
+    return const BodyRes(code: 200, data: {'existing': false});
   }
 
   @override

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:zyro/src/app/app_routes.dart';
@@ -9,15 +10,16 @@ import 'package:zyro/src/core/widgets/app_text_field.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
 import 'package:zyro/src/core/widgets/primary_button.dart';
 import 'package:zyro/src/core/widgets/secondary_button.dart';
+import 'package:zyro/src/features/auth/ui/controllers/login_controller.dart';
 
-class LoginScreen extends StatefulWidget {
+class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
+  ConsumerState<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
+class _LoginScreenState extends ConsumerState<LoginScreen> {
   late final TextEditingController _emailController;
   late final TextEditingController _passwordController;
   bool _obscurePassword = true;
@@ -36,8 +38,31 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
+  void _login() {
+    final contact = _emailController.text.trim();
+    final password = _passwordController.text;
+    if (contact.isEmpty || password.isEmpty) return;
+    ref.read(loginControllerProvider.notifier).login(contact, password);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final loginState = ref.watch(loginControllerProvider);
+    final loading = loginState.isLoading;
+
+    ref.listen(loginControllerProvider, (_, next) {
+      if (!next.isLoading && !next.hasError && next.hasValue) {
+        context.go(AppRoutes.main);
+      } else if (next.hasError) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(next.error.toString()),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    });
+
     return Scaffold(
       appBar: const CustomAppBar(
         leadingType: CustomAppBarLeading.close,
@@ -48,62 +73,79 @@ class _LoginScreenState extends State<LoginScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                "Login",
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-              ),
-              const SizedBox(height: AppSizes.sm),
-              const AppLabelField("Your email"),
-              AppTextField(
-                label: "",
-                controller: _emailController,
-                keyboardType: TextInputType.emailAddress,
-              ),
-              const SizedBox(height: AppSizes.xs),
-              const AppLabelField('Password'),
-              const SizedBox(height: AppSizes.xs),
-              AppTextField(
-                label: '',
-                controller: _passwordController,
-                obscureText: _obscurePassword,
-                keyboardType: TextInputType.visiblePassword,
-                suffix: IconButton(
-                  onPressed: _togglePasswordVisibility,
-                  tooltip: _obscurePassword ? 'Show password' : 'Hide password',
-                  icon: HugeIcon(
-                    icon: _obscurePassword
-                        ? HugeIcons.strokeRoundedView
-                        : HugeIcons.strokeRoundedViewOff,
-                    color: AppColors.black,
-                    size: 22,
-                  ),
-                ),
-              ),
-              const SizedBox(height: AppSizes.xl),
-              PrimaryButton(
-                label: 'Log in',
-                onPressed: () {
-                  context.push(
-                    AppRoutes.chooseVerificationMethod,
-                  );
-                },
-              ),
-              const SizedBox(height: AppSizes.sm),
-              Center(
-                child: TextButton(
-                  onPressed: () {},
-                  child: Text(
-                    "Trouble logging in?",
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppColors.secondary,
-                        decoration: TextDecoration.underline),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "Login",
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineSmall
+                            ?.copyWith(fontWeight: FontWeight.w600),
+                      ),
+                      const SizedBox(height: AppSizes.sm),
+                      const AppLabelField("Your email"),
+                      AppTextField(
+                        label: "",
+                        controller: _emailController,
+                        keyboardType: TextInputType.emailAddress,
+                      ),
+                      const SizedBox(height: AppSizes.xs),
+                      const AppLabelField('Password'),
+                      const SizedBox(height: AppSizes.xs),
+                      AppTextField(
+                        label: '',
+                        controller: _passwordController,
+                        obscureText: _obscurePassword,
+                        keyboardType: TextInputType.visiblePassword,
+                        suffix: IconButton(
+                          onPressed: _togglePasswordVisibility,
+                          tooltip: _obscurePassword
+                              ? 'Show password'
+                              : 'Hide password',
+                          icon: HugeIcon(
+                            icon: _obscurePassword
+                                ? HugeIcons.strokeRoundedView
+                                : HugeIcons.strokeRoundedViewOff,
+                            color: AppColors.black,
+                            size: 22,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: AppSizes.xl),
+                      PrimaryButton(
+                        label: 'Log in',
+                        onPressed: loading ? null : _login,
+                      ),
+                      if (loading)
+                        const Padding(
+                          padding: EdgeInsets.only(top: AppSizes.sm),
+                          child: Center(child: CircularProgressIndicator()),
+                        ),
+                      const SizedBox(height: AppSizes.sm),
+                      Center(
+                        child: TextButton(
+                          onPressed: () {
+                            context.push(AppRoutes.chooseVerificationMethod);
+                          },
+                          child: Text(
+                            "Trouble logging in?",
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                    color: AppColors.secondary,
+                                    decoration: TextDecoration.underline),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
               const SizedBox(height: AppSizes.md),
-              const Spacer(),
               Center(
                 child: Column(
                   children: [
@@ -126,9 +168,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             onPressed: () async {},
                           ),
                         ),
-                        const SizedBox(
-                          width: AppSizes.lg,
-                        ),
+                        const SizedBox(width: AppSizes.lg),
                         Expanded(
                           child: SecondaryButton(
                             label: '',
@@ -141,9 +181,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             onPressed: () async {},
                           ),
                         ),
-                        const SizedBox(
-                          width: AppSizes.lg,
-                        ),
+                        const SizedBox(width: AppSizes.lg),
                         Expanded(
                           child: SecondaryButton(
                             label: '',
@@ -159,7 +197,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     )
                   ],
                 ),
-              )
+              ),
             ],
           ),
         ),

@@ -38,6 +38,20 @@ class MockAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<AuthSession> login(String contact, String password) async {
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    final session = AuthSession(
+      accessToken: 'mock-access-$contact',
+      refreshToken: 'mock-refresh-$contact',
+    );
+    await _storage.saveTokens(
+      accessToken: session.accessToken,
+      refreshToken: session.refreshToken,
+    );
+    return session;
+  }
+
+  @override
   Future<AuthSession> loginWithPin(String pin) async {
     const session = AuthSession(
       accessToken: 'mock-returning-access',

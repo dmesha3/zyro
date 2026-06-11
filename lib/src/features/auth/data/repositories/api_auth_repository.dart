@@ -2,6 +2,7 @@ import 'package:zyro/src/core/network/api_client.dart';
 import 'package:zyro/src/core/network/api_endpoints.dart';
 import 'package:zyro/src/core/storage/secure_storage_service.dart';
 import 'package:zyro/src/features/auth/data/models/contact_exist.dart';
+import 'package:zyro/src/features/auth/data/models/login_request.dart';
 import 'package:zyro/src/features/auth/domain/entities/auth_session.dart';
 import 'package:zyro/src/features/auth/domain/repositories/auth_repository.dart';
 
@@ -39,6 +40,24 @@ class ApiAuthRepository implements AuthRepository {
     final session = AuthSession(
       accessToken: data['accessToken'] as String,
       refreshToken: data['refreshToken'] as String,
+    );
+    await _storage.saveTokens(
+      accessToken: session.accessToken,
+      refreshToken: session.refreshToken,
+    );
+    return session;
+  }
+
+  @override
+  Future<AuthSession> login(String contact, String password) async {
+    final response = await _apiClient.post(
+      ApiEndpoints.login,
+      data: LoginRequest(contact: contact, password: password),
+    );
+    final data = response['data'] as Map<String, dynamic>;
+    final session = AuthSession(
+      accessToken: data['access_token'] as String,
+      refreshToken: data['refresh_token'] as String,
     );
     await _storage.saveTokens(
       accessToken: session.accessToken,

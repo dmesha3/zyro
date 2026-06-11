@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zyro/src/app/app_routes.dart';
 import 'package:zyro/src/core/constants/app_colors.dart';
@@ -8,40 +11,92 @@ import 'package:zyro/src/core/widgets/app_label_field.dart';
 import 'package:zyro/src/core/widgets/app_text_field.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
 import 'package:zyro/src/core/widgets/primary_button.dart';
+import 'package:zyro/src/features/auth/data/repositories/auth_repository_provider.dart';
 
 enum _RegisterOption { email, phone }
 
-class RegisterEmailPhoneScreen extends StatefulWidget {
+class RegisterEmailPhoneScreen extends ConsumerStatefulWidget {
   const RegisterEmailPhoneScreen({super.key});
 
   @override
-  State<RegisterEmailPhoneScreen> createState() =>
+  ConsumerState<RegisterEmailPhoneScreen> createState() =>
       _RegisterEmailPhoneScreenState();
 }
 
-class _RegisterEmailPhoneScreenState extends State<RegisterEmailPhoneScreen> {
+class _RegisterEmailPhoneScreenState
+    extends ConsumerState<RegisterEmailPhoneScreen> {
   late final TextEditingController _emailController;
   late final TextEditingController _phoneController;
   late final TapGestureRecognizer _termsRecognizer;
   late final TapGestureRecognizer _privacyRecognizer;
   _RegisterOption _registerOption = _RegisterOption.email;
+  bool? _existing;
+  bool _checking = false;
+  Timer? _debounceTimer;
 
   @override
   void initState() {
     super.initState();
-    _emailController = TextEditingController();
-    _phoneController = TextEditingController();
+    _emailController = TextEditingController()..addListener(_onContactChanged);
+    _phoneController = TextEditingController()..addListener(_onContactChanged);
     _termsRecognizer = TapGestureRecognizer()..onTap = _openTermsOfUse;
     _privacyRecognizer = TapGestureRecognizer()..onTap = _openPrivacyPolicy;
   }
 
   @override
   void dispose() {
+    _debounceTimer?.cancel();
     _emailController.dispose();
     _phoneController.dispose();
     _termsRecognizer.dispose();
     _privacyRecognizer.dispose();
     super.dispose();
+  }
+
+  Future<void> _checkContact(String contact) async {
+    if (contact.isEmpty) {
+      setState(() {
+        _existing = null;
+        _checking = false;
+      });
+      return;
+    }
+    setState(() => _checking = true);
+    try {
+      final existing = await ref.read(authRepositoryProvider).existsContact(contact);
+      if (mounted) {
+        setState(() {
+          _existing = existing;
+          _checking = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _existing = null;
+          _checking = false;
+        });
+      }
+    }
+  }
+
+  void _onContactChanged() {
+    _debounceTimer?.cancel();
+    final controller =
+        _registerOption == _RegisterOption.email
+            ? _emailController
+            : _phoneController;
+    final contact = controller.text.trim();
+    if (contact.isEmpty) {
+      setState(() {
+        _existing = null;
+        _checking = false;
+      });
+      return;
+    }
+    _debounceTimer = Timer(const Duration(milliseconds: 500), () {
+      _checkContact(contact);
+    });
   }
 
   @override
@@ -54,6 +109,27 @@ class _RegisterEmailPhoneScreenState extends State<RegisterEmailPhoneScreen> {
     final keyboardType =
         isEmail ? TextInputType.emailAddress : TextInputType.phone;
     final alternateLabel = isEmail ? 'Use phone instead' : 'Use email instead';
+
+    Widget? suffix;
+    if (_checking) {
+      suffix = const SizedBox(
+        width: 20,
+        height: 20,
+        child: Center(
+          child: SizedBox(
+            width: 16,
+            height: 16,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ),
+        ),
+      );
+    } else if (_existing == true) {
+      suffix = const Icon(Icons.close, color: Colors.red, size: 20);
+    } else if (_existing == false) {
+      suffix = const Icon(Icons.check, color: Colors.green, size: 20);
+    }
+
+    final canContinue = _existing != true;
 
     return Scaffold(
       appBar: const CustomAppBar(
@@ -102,7 +178,16 @@ class _RegisterEmailPhoneScreenState extends State<RegisterEmailPhoneScreen> {
                 label: '',
                 controller: controller,
                 keyboardType: keyboardType,
+                suffix: suffix,
               ),
+              if (_existing == true)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(
+                    'This ${isEmail ? 'email' : 'phone number'} is already registered',
+                    style: const TextStyle(color: Colors.red, fontSize: 12),
+                  ),
+                ),
               const Spacer(),
               Center(
                 child: Text.rich(
@@ -141,15 +226,17 @@ class _RegisterEmailPhoneScreenState extends State<RegisterEmailPhoneScreen> {
               const SizedBox(height: AppSizes.sm),
               PrimaryButton(
                 label: 'Continue',
-                onPressed: () {
-                  context.push(
-                    AppRoutes.otp,
-                    extra: {
-                      'contact': controller.text.trim(),
-                      'method': isEmail ? 'email' : 'phone',
-                    },
-                  );
-                },
+                onPressed: canContinue
+                    ? () {
+                        context.push(
+                          AppRoutes.otp,
+                          extra: {
+                            'contact': controller.text.trim(),
+                            'method': isEmail ? 'email' : 'phone',
+                          },
+                        );
+                      }
+                    : null,
               ),
             ],
           ),
@@ -168,10 +255,20 @@ class _RegisterEmailPhoneScreenState extends State<RegisterEmailPhoneScreen> {
 
   void _toggleRegisterOption() {
     FocusScope.of(context).unfocus();
+    _debounceTimer?.cancel();
     setState(() {
       _registerOption = _registerOption == _RegisterOption.email
           ? _RegisterOption.phone
           : _RegisterOption.email;
+      _existing = null;
+      _checking = false;
     });
+    final controller =
+        _registerOption == _RegisterOption.email
+            ? _emailController
+            : _phoneController;
+    if (controller.text.trim().isNotEmpty) {
+      _onContactChanged();
+    }
   }
 }

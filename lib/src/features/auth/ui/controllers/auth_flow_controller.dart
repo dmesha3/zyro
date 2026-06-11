@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zyro/src/app/app_routes.dart';
-import 'package:zyro/src/features/auth/data/repositories/mock_auth_repository.dart';
+import 'package:zyro/src/features/auth/data/repositories/auth_repository_provider.dart';
 import 'package:zyro/src/features/auth/domain/repositories/auth_repository.dart';
 
 final authFlowControllerProvider =

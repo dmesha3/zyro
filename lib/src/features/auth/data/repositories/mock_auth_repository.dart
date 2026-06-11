@@ -1,16 +1,17 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zyro/src/core/storage/secure_storage_service.dart';
 import 'package:zyro/src/features/auth/domain/entities/auth_session.dart';
 import 'package:zyro/src/features/auth/domain/repositories/auth_repository.dart';
-
-final authRepositoryProvider = Provider<AuthRepository>((ref) {
-  return MockAuthRepository(ref.watch(secureStorageProvider));
-});
 
 class MockAuthRepository implements AuthRepository {
   const MockAuthRepository(this._storage);
 
   final SecureStorageService _storage;
+
+  @override
+  Future<bool> existsContact(String contact) async {
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    return false;
+  }
 
   @override
   Future<void> requestOtp(String phoneNumber) async {

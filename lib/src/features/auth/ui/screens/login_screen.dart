@@ -9,6 +9,7 @@ import 'package:zyro/src/core/widgets/app_label_field.dart';
 import 'package:zyro/src/core/widgets/app_text_field.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
 import 'package:zyro/src/core/widgets/primary_button.dart';
+import 'package:zyro/src/core/widgets/primary_response.dart';
 import 'package:zyro/src/core/widgets/secondary_button.dart';
 import 'package:zyro/src/features/auth/ui/controllers/login_controller.dart';
 
@@ -54,11 +55,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       if (!next.isLoading && !next.hasError && next.hasValue) {
         context.go(AppRoutes.main);
       } else if (next.hasError) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(next.error.toString()),
-            backgroundColor: Colors.red,
-          ),
+        showPrimaryResponse(
+          context: context,
+          title: 'Login Failed',
+          message: next.error.toString(),
+          primaryLabel: 'Try Again',
+          onPrimary: () => Navigator.maybePop(context),
         );
       }
     });

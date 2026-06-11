@@ -16,7 +16,7 @@ class ApiAuthRepository implements AuthRepository {
   Future<bool> existsContact(String contact) async {
     final response = await _apiClient.post(
       ApiEndpoints.exists,
-      data: ContactExist(contact: contact),
+      data: ContactExist(contact: contact).toMap(),
     );
     final data = response['data'] as Map<String, dynamic>?;
     return data?['existing'] as bool? ?? false;
@@ -52,8 +52,11 @@ class ApiAuthRepository implements AuthRepository {
   Future<AuthSession> login(String contact, String password) async {
     final response = await _apiClient.post(
       ApiEndpoints.login,
-      data: LoginRequest(contact: contact, password: password),
+      data: LoginRequest(contact: contact, password: password).toMap(),
     );
+
+    print("response: $response");
+
     final data = response['data'] as Map<String, dynamic>;
     final session = AuthSession(
       accessToken: data['access_token'] as String,

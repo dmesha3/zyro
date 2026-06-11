@@ -43,7 +43,7 @@ import 'package:zyro/src/features/wallet/ui/screens/wallet_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: AppRoutes.onboarding,
+    initialLocation: AppRoutes.register,
     routes: [
       GoRoute(
         path: AppRoutes.splash,

@@ -1,3 +1,5 @@
+import 'package:zyro/src/core/data/body_res.dart';
+import 'package:zyro/src/core/errors/app_exception.dart';
 import 'package:zyro/src/core/network/api_client.dart';
 import 'package:zyro/src/core/network/api_endpoints.dart';
 import 'package:zyro/src/core/storage/secure_storage_service.dart';
@@ -13,30 +15,28 @@ class ApiAuthRepository implements AuthRepository {
   final SecureStorageService _storage;
 
   @override
-  Future<bool> existsContact(String contact) async {
-    final response = await _apiClient.post(
+  Future<BodyRes> existsContact(String contact) async {
+    return _apiClient.post(
       ApiEndpoints.exists,
-      data: ContactExist(contact: contact),
+      data: ContactExist(contact: contact).toMap(),
     );
-    final data = response['data'] as Map<String, dynamic>?;
-    return data?['existing'] as bool? ?? false;
   }
 
   @override
-  Future<void> requestOtp(String phoneNumber) async {
-    await _apiClient.post(
+  Future<BodyRes> requestOtp(String contact) async {
+    return await _apiClient.post(
       ApiEndpoints.requestOtp,
-      data: {'phone': phoneNumber},
+      data: ContactExist(contact: contact).toMap(),
     );
   }
 
   @override
   Future<AuthSession> verifyOtp(String phoneNumber, String otp) async {
-    final response = await _apiClient.post(
+    final body = await _apiClient.post(
       ApiEndpoints.verifyOtp,
       data: {'phone': phoneNumber, 'otp': otp},
     );
-    final data = response['data'] as Map<String, dynamic>;
+    final data = body.data!;
     final session = AuthSession(
       accessToken: data['accessToken'] as String,
       refreshToken: data['refreshToken'] as String,
@@ -50,11 +50,16 @@ class ApiAuthRepository implements AuthRepository {
 
   @override
   Future<AuthSession> login(String contact, String password) async {
-    final response = await _apiClient.post(
+    final body = await _apiClient.post(
       ApiEndpoints.login,
-      data: LoginRequest(contact: contact, password: password),
+      data: LoginRequest(contact: contact, password: password).toMap(),
     );
-    final data = response['data'] as Map<String, dynamic>;
+
+    if (body.error != null) {
+      throw AppException(body.error!.message);
+    }
+
+    final data = body.data!;
     final session = AuthSession(
       accessToken: data['access_token'] as String,
       refreshToken: data['refresh_token'] as String,
@@ -74,11 +79,11 @@ class ApiAuthRepository implements AuthRepository {
 
   @override
   Future<AuthSession> loginWithPin(String pin) async {
-    final response = await _apiClient.post(
+    final body = await _apiClient.post(
       ApiEndpoints.login,
       data: {'pin': pin},
     );
-    final data = response['data'] as Map<String, dynamic>;
+    final data = body.data!;
     final session = AuthSession(
       accessToken: data['accessToken'] as String,
       refreshToken: data['refreshToken'] as String,

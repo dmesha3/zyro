@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zyro/src/core/constants/app_strings.dart';
+import 'package:zyro/src/core/data/body_res.dart';
 import 'package:zyro/src/core/errors/app_exception.dart';
 import 'package:zyro/src/core/network/api_endpoints.dart';
 import 'package:zyro/src/core/storage/secure_storage_service.dart';
@@ -13,6 +14,7 @@ final dioProvider = Provider<Dio>((ref) {
       connectTimeout: const Duration(seconds: 20),
       receiveTimeout: const Duration(seconds: 20),
       sendTimeout: const Duration(seconds: 20),
+      validateStatus: (status) => status != null && status >= 200 && status < 300,
       headers: const {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
@@ -31,8 +33,6 @@ final dioProvider = Provider<Dio>((ref) {
       },
       onError: (error, handler) async {
         if (error.response?.statusCode == 401) {
-          // Placeholder for refresh flow. The stored refresh token is available
-          // through SecureStorageService and can be exchanged at refreshToken.
           await storage.readRefreshToken();
           ApiEndpoints.refreshToken;
         }
@@ -53,17 +53,17 @@ class ApiClient {
 
   final Dio _dio;
 
-  Future<Map<String, dynamic>> get(
+  Future<BodyRes> get(
     String path, {
     Map<String, dynamic>? query,
   }) async {
     final response = await _guard(() => _dio.get(path, queryParameters: query));
-    return _mapResponse(response);
+    return _toBodyRes(response);
   }
 
-  Future<Map<String, dynamic>> post(String path, {Object? data}) async {
+  Future<BodyRes> post(String path, {Object? data}) async {
     final response = await _guard(() => _dio.post(path, data: data));
-    return _mapResponse(response);
+    return _toBodyRes(response);
   }
 
   Future<Response<dynamic>> _guard(
@@ -72,9 +72,11 @@ class ApiClient {
     try {
       return await request();
     } on DioException catch (error) {
-      final message = error.response?.data is Map<String, dynamic>
-          ? error.response?.data['message']?.toString()
-          : null;
+      String? message;
+      if (error.response?.data is Map<String, dynamic>) {
+        final body = BodyRes.fromMap(error.response!.data as Map<String, dynamic>);
+        message = body.error?.message;
+      }
       throw AppException(
         message ?? error.message ?? 'Something went wrong.',
         code: error.response?.statusCode?.toString(),
@@ -82,10 +84,10 @@ class ApiClient {
     }
   }
 
-  Map<String, dynamic> _mapResponse(Response<dynamic> response) {
+  BodyRes _toBodyRes(Response<dynamic> response) {
     if (response.data is Map<String, dynamic>) {
-      return response.data as Map<String, dynamic>;
+      return BodyRes.fromMap(response.data as Map<String, dynamic>);
     }
-    return {'data': response.data};
+    return BodyRes(code: 200, data: {'data': response.data});
   }
 }

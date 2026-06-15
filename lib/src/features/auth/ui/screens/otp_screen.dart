@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:zyro/src/app/app_routes.dart';
@@ -7,8 +8,9 @@ import 'package:zyro/src/core/constants/app_colors.dart';
 import 'package:zyro/src/core/constants/app_sizes.dart';
 import 'package:zyro/src/core/widgets/custom_app_bar.dart';
 import 'package:zyro/src/core/widgets/primary_button.dart';
+import 'package:zyro/src/features/auth/ui/controllers/otp_controller.dart';
 
-class OtpScreen extends StatefulWidget {
+class OtpScreen extends ConsumerStatefulWidget {
   const OtpScreen({
     required this.contact,
     required this.method,
@@ -19,11 +21,12 @@ class OtpScreen extends StatefulWidget {
   final String method;
 
   @override
-  State<OtpScreen> createState() => _OtpScreenState();
+  ConsumerState<OtpScreen> createState() => _OtpScreenState();
 }
 
-class _OtpScreenState extends State<OtpScreen> {
+class _OtpScreenState extends ConsumerState<OtpScreen> {
   late final TextEditingController _codeController;
+  late final OtpController _otpController;
   String _code = '';
 
   bool get _isEmail => widget.method == 'email';
@@ -33,6 +36,7 @@ class _OtpScreenState extends State<OtpScreen> {
   void initState() {
     super.initState();
     _codeController = TextEditingController();
+    _otpController = OtpController(ref: ref, contact: widget.contact);
   }
 
   @override
@@ -111,7 +115,7 @@ class _OtpScreenState extends State<OtpScreen> {
               const SizedBox(height: AppSizes.md),
               Center(
                 child: TextButton(
-                  onPressed: () {},
+                  onPressed: () => _otpController.resendOTP(context),
                   style: TextButton.styleFrom(
                     foregroundColor: AppColors.black,
                     textStyle: Theme.of(context).textTheme.bodyMedium,

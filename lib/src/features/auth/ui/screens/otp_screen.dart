@@ -37,8 +37,8 @@ class _OtpScreenState extends State<OtpScreen> {
 
   @override
   void dispose() {
-    _codeController.dispose();
     super.dispose();
+    _codeController.dispose();
   }
 
   @override

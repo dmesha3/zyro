@@ -2,8 +2,8 @@ class ApiEndpoints {
   const ApiEndpoints._();
 
   static const exists = 'auth/exists';
-  static const requestOtp = 'auth/request-otp';
-  static const verifyOtp = 'auth/verify-otp';
+  static const requestOtp = 'auth/register/request-otp';
+  static const verifyOtp = 'auth/register/verify-otp';
   static const setupPin = 'auth/setup-pin';
   static const login = 'auth/login';
   static const refreshToken = 'auth/refresh-token';

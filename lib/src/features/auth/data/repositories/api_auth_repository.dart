@@ -23,10 +23,10 @@ class ApiAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<void> requestOtp(String phoneNumber) async {
-    await _apiClient.post(
+  Future<BodyRes> requestOtp(String contact) async {
+    return await _apiClient.post(
       ApiEndpoints.requestOtp,
-      data: {'phone': phoneNumber},
+      data: ContactExist(contact: contact).toMap(),
     );
   }
 

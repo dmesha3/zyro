@@ -149,31 +149,37 @@ class AppMoneyField extends StatelessWidget {
           ),
           hintText: '0.00',
           hintStyle: const TextStyle(color: AppColors.textSecondary),
-          suffixIcon: GestureDetector(
-            onTap: () => _pickCurrency(context),
-            child: Padding(
-              padding: const EdgeInsets.only(right: 12),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Image.asset(_flag(currency), width: 24, height: 24),
-                  const SizedBox(width: AppSizes.xs),
-                  Text(
-                    currency,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textPrimary,
-                      fontSize: 14,
-                    ),
+          suffixIcon: Semantics(
+            button: true,
+            label: 'Select currency, $currency',
+            child: GestureDetector(
+              onTap: () => _pickCurrency(context),
+              child: ExcludeSemantics(
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 12),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Image.asset(_flag(currency), width: 24, height: 24),
+                      const SizedBox(width: AppSizes.xs),
+                      Text(
+                        currency,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textPrimary,
+                          fontSize: 14,
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      const HugeIcon(
+                        icon: HugeIcons.strokeRoundedArrowDown01,
+                        size: 16,
+                        color: AppColors.textSecondary,
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 4),
-                  const HugeIcon(
-                    icon: HugeIcons.strokeRoundedArrowDown01,
-                    size: 16,
-                    color: AppColors.textSecondary,
-                  ),
-                ],
+                ),
               ),
             ),
           ),

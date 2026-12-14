@@ -66,31 +66,29 @@ class _AddMoneyToZyroState extends State<AddMoneyToZyro> {
                     color: AppColors.gray,
                     borderRadius: BorderRadius.circular(AppSizes.md)),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const CircleAvatar(
-                          backgroundColor: AppColors.bgGray200,
-                          child: HugeIcon(
-                            icon: HugeIcons.strokeRoundedPlusSign,
-                            color: AppColors.black,
-                            size: 20,
-                          ),
-                        ),
-                        const SizedBox(
-                          width: AppSizes.md,
-                        ),
-                        Text(
-                          "Payment method",
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleMedium
-                              ?.copyWith(fontWeight: FontWeight.w400),
-                        ),
-                      ],
+                    const CircleAvatar(
+                      backgroundColor: AppColors.bgGray200,
+                      child: HugeIcon(
+                        icon: HugeIcons.strokeRoundedPlusSign,
+                        color: AppColors.black,
+                        size: 20,
+                      ),
                     ),
+                    const SizedBox(
+                      width: AppSizes.md,
+                    ),
+                    Expanded(
+                      child: Text(
+                        "Payment method",
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context)
+                            .textTheme
+                            .titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w400),
+                      ),
+                    ),
+                    const SizedBox(width: AppSizes.sm),
                     ElevatedButton(
                       onPressed: () {
                         showModalBottomSheet(
